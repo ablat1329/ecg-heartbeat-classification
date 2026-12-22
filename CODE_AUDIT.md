@@ -66,7 +66,7 @@ Notes (non-blocking):
 | `knn_0_trim10.ipynb` | STATIC PASS; heavy cells not run | Same as above with 176 features. |
 | `SHAP_analysis_XGboost.ipynb` | STATIC PASS; heavy cells not run | UMAP/t-SNE heavy; **caution:** cell 27 (`joblib.dump`) would overwrite `models/explainer.joblib` and `models/shap_values_ytest.joblib` if re-run in place — intentionally not executed. No undefined names. |
 
-All notebooks containing `joblib`/CSV paths were verified to use the new `DATA_DIR` / `MODELS_DIR` bootstrap and no old `C:\Users\Surface`/`C:\Users\T14\AA_DS_Heartbeat` paths remain in code cells (one old path remains only inside a stored warning output in `LSTM.CNN.ipynb`, not code).
+All notebooks containing `joblib`/CSV paths were verified to use the new `DATA_DIR` / `MODELS_DIR` bootstrap and no old machine-specific user paths remain in code cells (one old path remains only inside a stored warning output in `LSTM.CNN.ipynb`, not code).
 
 ---
 

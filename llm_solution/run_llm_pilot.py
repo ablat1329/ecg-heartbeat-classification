@@ -16,7 +16,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import shutil
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -30,7 +32,8 @@ RAW = RESULTS / "raw"
 BATCHES = RESULTS / "batches"
 CALL_CWD = HERE / "_call_cwd"   # empty working dir for CLI invocations
 
-OPENCODE_EXE = Path(r"C:\Users\T14\AppData\Roaming\npm\node_modules\@opencode\cli\bin\opencode.exe")
+# Resolve the CLI from $OPENCODE_EXE or PATH (no machine-specific absolute path).
+OPENCODE_EXE = Path(os.environ["OPENCODE_EXE"]) if os.environ.get("OPENCODE_EXE") else Path(shutil.which("opencode") or "opencode")
 ALLOWED_MODEL = "opencode-go/deepseek-v4.1-flash"
 CLASS_NAMES = {0: "Normal", 1: "Supraventricular ectopic (SVEB)", 2: "Ventricular ectopic (VEB)", 3: "Fusion"}
 

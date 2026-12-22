@@ -108,15 +108,10 @@ than re-hosted. GitHub blocks any single file >100 MB.
 
 ## 3. Privacy / hygiene checklist before first push
 
-- **Fix the hardcoded local path** in `llm_solution/run_llm_pilot.py`:
-
-  ```python
-  OPENCODE_EXE = Path(r"C:\Users\T14\AppData\Roaming\npm\node_modules\@opencode\cli\bin\opencode.exe")
-  ```
-
-  Replace with `shutil.which("opencode")` or an environment variable. Also check
-  any other `C:\Users\...` / `D:\HeartBeat_project` paths in docs/scripts; make
-  example commands relative where possible.
+- **Check for machine-specific paths** in scripts/docs (e.g., a hardcoded
+  `C:\Users\<name>\...` OpenCode CLI location). `llm_solution/run_llm_pilot.py`
+  now resolves the CLI from `OPENCODE_EXE` or `PATH` via `shutil.which("opencode")`.
+  Make example commands relative where possible.
 - Search for secrets before committing: `.env`, API keys, tokens, passwords,
   `ANTHROPIC_API_KEY`, etc. (none should be committed).
 - Strip notebook outputs & metadata (`nbstripout notebooks/*.ipynb`); outputs can
