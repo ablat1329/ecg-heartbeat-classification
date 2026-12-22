@@ -1,0 +1,68 @@
+{
+  "batch_index": 16,
+  "cases": [
+    "case_0129",
+    "case_0130",
+    "case_0131",
+    "case_0132",
+    "case_0133",
+    "case_0134",
+    "case_0135",
+    "case_0136"
+  ],
+  "predictions": {
+    "case_0129": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Early sharp peak plus distinct later peak matches fusion exemplar A"
+    },
+    "case_0130": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Low-energy noisy two-peak variant resembling Normal example with tall late peak"
+    },
+    "case_0131": {
+      "predicted_class": 1,
+      "confidence": 0.55,
+      "reason": "Early spike plus late main peak and elevated mid, matching SVEB exemplar"
+    },
+    "case_0132": {
+      "predicted_class": 1,
+      "confidence": 0.8,
+      "reason": "High-energy narrow spike with multiple elevated components, matches high-energy SVEB"
+    },
+    "case_0133": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Early QRS with distinct later peak and intermediate plateau, fusion morphology"
+    },
+    "case_0134": {
+      "predicted_class": 0,
+      "confidence": 0.4,
+      "reason": "Low-energy multi-peaked variant within Normal energy/area range, absent VEB breadth"
+    },
+    "case_0135": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "Broad high-energy plateau with abnormal secondary peaks and low zero crossings"
+    },
+    "case_0136": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Very wide, high-energy broad complex with large area matching VEB exemplar"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3281,
+    "output": 311,
+    "reasoning": 14413
+  },
+  "cost": 0.0,
+  "time_sec": 97.47433137893677,
+  "sessions": [
+    "ses_d64fcad2cffem85rqrcmpIJKUb"
+  ],
+  "prompt_chars": 16287
+}

@@ -1,0 +1,68 @@
+{
+  "batch_index": 16,
+  "cases": [
+    "case_0129",
+    "case_0130",
+    "case_0131",
+    "case_0132",
+    "case_0133",
+    "case_0134",
+    "case_0135",
+    "case_0136"
+  ],
+  "predictions": {
+    "case_0129": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Early sharp QRS plus late 0.88 peak; retrieval strongly Fusion, matches pattern A"
+    },
+    "case_0130": {
+      "predicted_class": 0,
+      "confidence": 0.6,
+      "reason": "Two narrow normal-looking peaks, retrieval Normal 0.62; late boundary beat"
+    },
+    "case_0131": {
+      "predicted_class": 2,
+      "confidence": 0.62,
+      "reason": "Sustained broad mid elevation then late peak; VEB retrieval 0.64"
+    },
+    "case_0132": {
+      "predicted_class": 1,
+      "confidence": 0.8,
+      "reason": "High-energy narrow multi-peaked, matches SVEB exemplar and retrieval 0.70"
+    },
+    "case_0133": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Early sharp QRS plus mid 0.86 peak; Fusion retrieval 0.92, all nearest Fusion"
+    },
+    "case_0134": {
+      "predicted_class": 2,
+      "confidence": 0.8,
+      "reason": "Early sharp peak, plateau, late sharp peak; VEB retrieval 1.00"
+    },
+    "case_0135": {
+      "predicted_class": 0,
+      "confidence": 0.75,
+      "reason": "High-energy multi-peaked narrow complex, matches Normal exemplar c0_04; Normal 0.64"
+    },
+    "case_0136": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Very wide high-energy classic VEB, matches exemplar; VEB retrieval 1.00"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4505,
+    "output": 349,
+    "reasoning": 3099
+  },
+  "cost": 0.0,
+  "time_sec": 21.92743992805481,
+  "sessions": [
+    "ses_d64e02c60ffeWOgRfaA0XsjFrB"
+  ],
+  "prompt_chars": 30044
+}

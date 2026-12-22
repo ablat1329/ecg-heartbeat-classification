@@ -1,0 +1,68 @@
+{
+  "batch_index": 8,
+  "cases": [
+    "case_0065",
+    "case_0066",
+    "case_0067",
+    "case_0068",
+    "case_0069",
+    "case_0070",
+    "case_0071",
+    "case_0072"
+  ],
+  "predictions": {
+    "case_0065": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Early sharp QRS plus distinct late peak matches fusion examples"
+    },
+    "case_0066": {
+      "predicted_class": 3,
+      "confidence": 0.78,
+      "reason": "Early complex followed by distinct second broad peak, hybrid morphology"
+    },
+    "case_0067": {
+      "predicted_class": 0,
+      "confidence": 0.75,
+      "reason": "Low-energy narrow normal variant closely matching class-0 example"
+    },
+    "case_0068": {
+      "predicted_class": 0,
+      "confidence": 0.72,
+      "reason": "Very low-amplitude noisy narrow beat, still normal morphology"
+    },
+    "case_0069": {
+      "predicted_class": 1,
+      "confidence": 0.8,
+      "reason": "Multiple early/mid components, elevated energy, matches SVEB exemplar"
+    },
+    "case_0070": {
+      "predicted_class": 0,
+      "confidence": 0.74,
+      "reason": "Single narrow late QRS, normal low-energy morphology and profile"
+    },
+    "case_0071": {
+      "predicted_class": 0,
+      "confidence": 0.64,
+      "reason": "Narrow main beat with prior boundary beat, likely normal sinus"
+    },
+    "case_0072": {
+      "predicted_class": 0,
+      "confidence": 0.72,
+      "reason": "Extremely low-energy narrow beat, benign normal variant"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 11301,
+    "output": 293,
+    "reasoning": 3488
+  },
+  "cost": 0.0,
+  "time_sec": 22.898317337036133,
+  "sessions": [
+    "ses_d64f06cfdffe6lVnvNQeCzjpoK"
+  ],
+  "prompt_chars": 24398
+}

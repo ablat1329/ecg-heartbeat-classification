@@ -1,0 +1,68 @@
+{
+  "batch_index": 12,
+  "cases": [
+    "case_0097",
+    "case_0098",
+    "case_0099",
+    "case_0100",
+    "case_0101",
+    "case_0102",
+    "case_0103",
+    "case_0104"
+  ],
+  "predictions": {
+    "case_0097": {
+      "predicted_class": 0,
+      "confidence": 0.68,
+      "reason": "Typical mid-window QRS and T-wave energy, matches Normal exemplar"
+    },
+    "case_0098": {
+      "predicted_class": 2,
+      "confidence": 0.97,
+      "reason": "Broad high-energy plateau with long width50, classic VEB"
+    },
+    "case_0099": {
+      "predicted_class": 1,
+      "confidence": 0.48,
+      "reason": "Low-energy bimodal early-plus-mid shape resembling subtle SVEB exemplar"
+    },
+    "case_0100": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Early sharp QRS plus distinct late peak, classic Fusion pattern"
+    },
+    "case_0101": {
+      "predicted_class": 1,
+      "confidence": 0.67,
+      "reason": "High-energy sustained elevated baseline with narrow spike, SVEB-like"
+    },
+    "case_0102": {
+      "predicted_class": 2,
+      "confidence": 0.83,
+      "reason": "Sustained broad elevated plateau, very high area, low zero crossings"
+    },
+    "case_0103": {
+      "predicted_class": 0,
+      "confidence": 0.74,
+      "reason": "Low-energy Normal variant with late peak, matches low-amplitude exemplar"
+    },
+    "case_0104": {
+      "predicted_class": 3,
+      "confidence": 0.56,
+      "reason": "Mixed broad early and mid-beat components, hybrid Fusion morphology"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3247,
+    "output": 308,
+    "reasoning": 14724
+  },
+  "cost": 0.0,
+  "time_sec": 55.73033785820007,
+  "sessions": [
+    "ses_d64fe766bffeFCvbgc7SSa6HS3"
+  ],
+  "prompt_chars": 16227
+}

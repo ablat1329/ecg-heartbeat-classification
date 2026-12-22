@@ -1,0 +1,68 @@
+{
+  "batch_index": 12,
+  "cases": [
+    "case_0097",
+    "case_0098",
+    "case_0099",
+    "case_0100",
+    "case_0101",
+    "case_0102",
+    "case_0103",
+    "case_0104"
+  ],
+  "predictions": {
+    "case_0097": {
+      "predicted_class": 2,
+      "confidence": 0.72,
+      "reason": "Summary unanimous VEB, waveform split VEB/Normal; broad plateau morphology"
+    },
+    "case_0098": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Both channels unanimous VEB, exact VEB nearest; wide high-energy complex"
+    },
+    "case_0099": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "Strong waveform SVEB vote and nearest3 over weak summary VEB; narrow low-energy beat"
+    },
+    "case_0100": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Both channels unanimous Normal with exact matches"
+    },
+    "case_0101": {
+      "predicted_class": 1,
+      "confidence": 0.75,
+      "reason": "Strong waveform SVEB vote with nearest3 SVEB despite split summary"
+    },
+    "case_0102": {
+      "predicted_class": 1,
+      "confidence": 0.92,
+      "reason": "Both channels unanimous SVEB, exact waveform matches"
+    },
+    "case_0103": {
+      "predicted_class": 0,
+      "confidence": 0.92,
+      "reason": "Both channels near-unanimous Normal; low-energy narrow beat"
+    },
+    "case_0104": {
+      "predicted_class": 2,
+      "confidence": 0.88,
+      "reason": "Strong waveform VEB plus unanimous summary VEB; early dominant VEB pattern"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4843,
+    "output": 303,
+    "reasoning": 424
+  },
+  "cost": 0.0,
+  "time_sec": 5.831206321716309,
+  "sessions": [
+    "ses_d64d79d7cffeizU7MzX00O1P6c"
+  ],
+  "prompt_chars": 31581
+}

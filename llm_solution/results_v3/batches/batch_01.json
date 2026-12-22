@@ -1,0 +1,68 @@
+{
+  "batch_index": 1,
+  "cases": [
+    "case_0009",
+    "case_0010",
+    "case_0011",
+    "case_0012",
+    "case_0013",
+    "case_0014",
+    "case_0015",
+    "case_0016"
+  ],
+  "predictions": {
+    "case_0009": {
+      "predicted_class": 0,
+      "confidence": 0.62,
+      "reason": "Boundary peak plus late narrow QRS; low baseline, fits normal with adjacent beat."
+    },
+    "case_0010": {
+      "predicted_class": 2,
+      "confidence": 0.68,
+      "reason": "Broad boundary complex, plateau, late sharp peak; high width/energy favors VEB."
+    },
+    "case_0011": {
+      "predicted_class": 1,
+      "confidence": 0.8,
+      "reason": "High-energy multi-peaked sustained morphology closely matches high-energy SVEB exemplar."
+    },
+    "case_0012": {
+      "predicted_class": 2,
+      "confidence": 0.62,
+      "reason": "Sustained plateau with late sharp peak, low sign changes; favors VEB over SVEB."
+    },
+    "case_0013": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Early sharp QRS plus broad mid-late peak closely matches Fusion exemplar."
+    },
+    "case_0014": {
+      "predicted_class": 0,
+      "confidence": 0.58,
+      "reason": "Low-energy boundary peak and narrow later QRS; noisy normal with adjacent-beat remnant."
+    },
+    "case_0015": {
+      "predicted_class": 2,
+      "confidence": 0.7,
+      "reason": "Broad bizarre early hump with late peak, high width and energy; VEB."
+    },
+    "case_0016": {
+      "predicted_class": 2,
+      "confidence": 0.62,
+      "reason": "Broad plateau with narrow late peak and high energy; disorganized VEB pattern."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 10776,
+    "output": 331,
+    "reasoning": 23918
+  },
+  "cost": 0.0,
+  "time_sec": 92.27304530143738,
+  "sessions": [
+    "ses_d64f4a642ffeTPEk1zaTBkv2kb"
+  ],
+  "prompt_chars": 24392
+}

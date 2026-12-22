@@ -1,0 +1,68 @@
+{
+  "batch_index": 11,
+  "cases": [
+    "case_0089",
+    "case_0090",
+    "case_0091",
+    "case_0092",
+    "case_0093",
+    "case_0094",
+    "case_0095",
+    "case_0096"
+  ],
+  "predictions": {
+    "case_0089": {
+      "predicted_class": 3,
+      "confidence": 0.97,
+      "reason": "Both channels unanimous Fusion, exact waveform match; early peak plus later wave"
+    },
+    "case_0090": {
+      "predicted_class": 0,
+      "confidence": 0.96,
+      "reason": "Unanimous Normal waveform match, low-energy narrow beat"
+    },
+    "case_0091": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Strong Normal waveform vote and typical Normal morphology"
+    },
+    "case_0092": {
+      "predicted_class": 1,
+      "confidence": 0.97,
+      "reason": "Both unanimous SVEB, matches wide aberrated SVEB exemplar"
+    },
+    "case_0093": {
+      "predicted_class": 2,
+      "confidence": 0.94,
+      "reason": "Unanimous VEB waveform retrieval, exact match, summary favors VEB"
+    },
+    "case_0094": {
+      "predicted_class": 1,
+      "confidence": 0.96,
+      "reason": "Both unanimous SVEB with near-identical waveform and summary"
+    },
+    "case_0095": {
+      "predicted_class": 1,
+      "confidence": 0.97,
+      "reason": "Both unanimous SVEB with exact waveform retrieval match"
+    },
+    "case_0096": {
+      "predicted_class": 1,
+      "confidence": 0.96,
+      "reason": "Both unanimous SVEB, exact waveform and close summary match"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13541,
+    "output": 292,
+    "reasoning": 360
+  },
+  "cost": 0.0,
+  "time_sec": 3.3392159938812256,
+  "sessions": [
+    "ses_d64d7aaa8ffeiWRyooL4WqzJmF"
+  ],
+  "prompt_chars": 31596
+}

@@ -1,0 +1,68 @@
+{
+  "batch_index": 2,
+  "cases": [
+    "case_0017",
+    "case_0018",
+    "case_0019",
+    "case_0020",
+    "case_0021",
+    "case_0022",
+    "case_0023",
+    "case_0024"
+  ],
+  "predictions": {
+    "case_0017": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "Two high peaks 70 samples apart, early deflection, elevated energy"
+    },
+    "case_0018": {
+      "predicted_class": 0,
+      "confidence": 0.45,
+      "reason": "Sustained flat elevated baseline with late peak, low threshold crossings"
+    },
+    "case_0019": {
+      "predicted_class": 1,
+      "confidence": 0.5,
+      "reason": "Moderate energy, multiple peaks, elevated early/mid shape vs normal"
+    },
+    "case_0020": {
+      "predicted_class": 0,
+      "confidence": 0.5,
+      "reason": "Low energy, single dominant peak at 129, clean narrow morphology"
+    },
+    "case_0021": {
+      "predicted_class": 3,
+      "confidence": 0.45,
+      "reason": "Early sharp peak plus distinct late narrow peak, low energy"
+    },
+    "case_0022": {
+      "predicted_class": 0,
+      "confidence": 0.45,
+      "reason": "Modest energy, regular low-amplitude activity, late secondary peak likely artifact"
+    },
+    "case_0023": {
+      "predicted_class": 3,
+      "confidence": 0.45,
+      "reason": "Hybrid early broad deflection plus sharp dominant peak at 45"
+    },
+    "case_0024": {
+      "predicted_class": 2,
+      "confidence": 0.5,
+      "reason": "Classic VEB pattern: early 0.53 peak, dominant late 1.00, elevated energy"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 10734,
+    "output": 314,
+    "reasoning": 0
+  },
+  "cost": 0.0,
+  "time_sec": 2.616072416305542,
+  "sessions": [
+    "ses_d64f4a652ffes5FWLg9rqhWwuM"
+  ],
+  "prompt_chars": 24333
+}

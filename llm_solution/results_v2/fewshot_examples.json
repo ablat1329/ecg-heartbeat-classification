@@ -1,0 +1,66 @@
+[
+  {
+    "example_id": "train_example_0_a",
+    "true_class": 0,
+    "label": "Normal",
+    "note": "low-energy Normal variant with mild multi-peak/noisy baseline \u2014 still Normal (do not call SVEB/VEB on minor fluctuations)",
+    "train_index": 47794,
+    "features_text": "CASE train_example_0_a\n  amplitude: peak=1.00@sample0, min=0.00, mean=0.08, std=0.14, energy=5.13, area=15.62\n  qrs_shape: samples_above_50%peak=5, samples_above_80%peak=4, contiguous_width50=2, contiguous_width80=2, peaks(idx:amp)=[31:0.27, 103:0.97, 107:0.10], later_peak=103:0.97\n  segments(mean): 0.14 0.17 0.10 0.09 0.15 0.00 0.00\n  segments(max):  1.00 0.27 0.12 0.13 0.97 0.06 0.00\n  slopes: max_up=+0.44@sample101, max_down=-0.68@sample1, zero_crossings=11\n  energy_share: early(0-45)=0.50, middle(46-120)=0.50, late(121-186)=0.00\n  condensed_profile_25=1.00, 0.05, 0.04, 0.11, 0.27, 0.14, 0.11, 0.12, 0.09, 0.08, 0.08, 0.11, 0.06, 0.12, 0.07, 0.03, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00"
+  },
+  {
+    "example_id": "train_example_0_b",
+    "true_class": 0,
+    "label": "Normal",
+    "note": "typical Normal with stronger R-peak/T-wave energy",
+    "train_index": 51569,
+    "features_text": "CASE train_example_0_b\n  amplitude: peak=1.00@sample74, min=0.00, mean=0.16, std=0.21, energy=12.83, area=30.26\n  qrs_shape: samples_above_50%peak=8, samples_above_80%peak=5, contiguous_width50=8, contiguous_width80=5, peaks(idx:amp)=[31:0.37, 74:1.00], later_peak=85:0.13\n  segments(mean): 0.31 0.33 0.28 0.33 0.01 0.00 0.00\n  segments(max):  0.49 0.37 0.62 1.00 0.07 0.00 0.00\n  slopes: max_up=+0.15@sample69, max_down=-0.26@sample77, zero_crossings=3\n  energy_share: early(0-45)=0.38, middle(46-120)=0.62, late(121-186)=0.00\n  condensed_profile_25=0.49, 0.27, 0.31, 0.32, 0.37, 0.34, 0.28, 0.25, 0.28, 0.58, 0.56, 0.12, 0.06, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00"
+  },
+  {
+    "example_id": "train_example_1_c",
+    "true_class": 1,
+    "label": "Supraventricular ectopic (SVEB)",
+    "note": "lower-energy, subtle SVEB overlapping Normal (abnormal early/mid shape despite modest energy)",
+    "train_index": 74593,
+    "features_text": "CASE train_example_1_c\n  amplitude: peak=1.00@sample90, min=0.00, mean=0.13, std=0.18, energy=9.34, area=25.17\n  qrs_shape: samples_above_50%peak=8, samples_above_80%peak=5, contiguous_width50=5, contiguous_width80=3, peaks(idx:amp)=[1:0.92, 32:0.29, 72:0.33, 90:1.00], later_peak=100:0.14\n  segments(mean): 0.22 0.20 0.22 0.35 0.05 0.00 0.00\n  segments(max):  0.92 0.29 0.30 1.00 0.14 0.00 0.00\n  slopes: max_up=+0.20@sample86, max_down=-0.54@sample91, zero_crossings=5\n  energy_share: early(0-45)=0.34, middle(46-120)=0.66, late(121-186)=0.00\n  condensed_profile_25=0.83, 0.15, 0.14, 0.13, 0.26, 0.22, 0.20, 0.19, 0.22, 0.29, 0.20, 0.38, 0.00, 0.14, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00"
+  },
+  {
+    "example_id": "train_example_1_d",
+    "true_class": 1,
+    "label": "Supraventricular ectopic (SVEB)",
+    "note": "higher-energy SVEB: narrow QRS spike with elevated multiple early/mid components; not every SVEB has high energy",
+    "train_index": 74452,
+    "features_text": "CASE train_example_1_d\n  amplitude: peak=1.00@sample0, min=0.00, mean=0.26, std=0.21, energy=20.99, area=49.53\n  qrs_shape: samples_above_50%peak=23, samples_above_80%peak=3, contiguous_width50=2, contiguous_width80=2, peaks(idx:amp)=[38:0.60, 89:0.91, 122:0.60], later_peak=89:0.91\n  segments(mean): 0.30 0.46 0.32 0.34 0.37 0.21 0.00\n  segments(max):  1.00 0.60 0.35 0.91 0.54 0.60 0.00\n  slopes: max_up=+0.23@sample87, max_down=-0.63@sample1, zero_crossings=7\n  energy_share: early(0-45)=0.40, middle(46-120)=0.47, late(121-186)=0.14\n  condensed_profile_25=1.00, 0.20, 0.33, 0.32, 0.49, 0.58, 0.33, 0.31, 0.33, 0.33, 0.33, 0.36, 0.15, 0.34, 0.33, 0.46, 0.53, 0.30, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00"
+  },
+  {
+    "example_id": "train_example_2_e",
+    "true_class": 2,
+    "label": "Ventricular ectopic (VEB)",
+    "note": "wide-complex VEB: many samples above 50%/80% peak, large energy/area and broad early deflection",
+    "train_index": 79924,
+    "features_text": "CASE train_example_2_e\n  amplitude: peak=1.00@sample86, min=0.00, mean=0.34, std=0.33, energy=42.19, area=63.42\n  qrs_shape: samples_above_50%peak=92, samples_above_80%peak=14, contiguous_width50=82, contiguous_width80=4, peaks(idx:amp)=[25:0.85, 86:1.00], later_peak=97:0.56\n  segments(mean): 0.54 0.72 0.61 0.64 0.11 0.00 0.00\n  segments(max):  0.80 0.85 0.63 1.00 0.56 0.00 0.00\n  slopes: max_up=+0.12@sample1, max_down=-0.56@sample100, zero_crossings=2\n  energy_share: early(0-45)=0.49, middle(46-120)=0.51, late(121-186)=0.00\n  condensed_profile_25=0.00, 0.51, 0.74, 0.83, 0.76, 0.63, 0.59, 0.60, 0.62, 0.60, 0.60, 0.95, 0.55, 0.14, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00"
+  },
+  {
+    "example_id": "train_example_2_f",
+    "true_class": 2,
+    "label": "Ventricular ectopic (VEB)",
+    "note": "VEB whose global peak is narrow/early (contiguous width small) but total energy/area and abnormal plateau still favor VEB \u2014 width50 alone can mislead",
+    "train_index": 79287,
+    "features_text": "CASE train_example_2_f\n  amplitude: peak=1.00@sample0, min=0.00, mean=0.17, std=0.19, energy=12.23, area=32.61\n  qrs_shape: samples_above_50%peak=5, samples_above_80%peak=3, contiguous_width50=5, contiguous_width80=3, peaks(idx:amp)=[49:0.37, 57:0.37], later_peak=49:0.37\n  segments(mean): 0.31 0.17 0.35 0.30 0.22 0.00 0.00\n  segments(max):  1.00 0.36 0.37 0.33 0.31 0.00 0.00\n  slopes: max_up=+0.05@sample32, max_down=-0.31@sample113, zero_crossings=5\n  energy_share: early(0-45)=0.42, middle(46-120)=0.58, late(121-186)=0.00\n  condensed_profile_25=1.00, 0.22, 0.10, 0.02, 0.10, 0.31, 0.36, 0.36, 0.35, 0.33, 0.31, 0.31, 0.30, 0.29, 0.30, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00"
+  },
+  {
+    "example_id": "train_example_3_g",
+    "true_class": 3,
+    "label": "Fusion",
+    "note": "Fusion pattern A: early sharp QRS plus distinct later peak (like the classic fused beat)",
+    "train_index": 80544,
+    "features_text": "CASE train_example_3_g\n  amplitude: peak=1.00@sample0, min=0.00, mean=0.10, std=0.17, energy=7.34, area=18.77\n  qrs_shape: samples_above_50%peak=6, samples_above_80%peak=3, contiguous_width50=3, contiguous_width80=2, peaks(idx:amp)=[30:0.37, 49:0.32, 64:0.90, 70:0.13], later_peak=64:0.90\n  segments(mean): 0.20 0.28 0.28 0.02 0.00 0.00 0.00\n  segments(max):  1.00 0.37 0.90 0.11 0.00 0.00 0.00\n  slopes: max_up=+0.27@sample62, max_down=-0.39@sample65, zero_crossings=5\n  energy_share: early(0-45)=0.58, middle(46-120)=0.42, late(121-186)=0.00\n  condensed_profile_25=1.00, 0.09, 0.06, 0.22, 0.37, 0.23, 0.28, 0.21, 0.43, 0.12, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00"
+  },
+  {
+    "example_id": "train_example_3_h",
+    "true_class": 3,
+    "label": "Fusion",
+    "note": "Fusion pattern B: higher-energy mixture with different peak timing/mid-beat activity",
+    "train_index": 80979,
+    "features_text": "CASE train_example_3_h\n  amplitude: peak=1.00@sample0, min=0.00, mean=0.12, std=0.19, energy=9.67, area=22.63\n  qrs_shape: samples_above_50%peak=13, samples_above_80%peak=1, contiguous_width50=2, contiguous_width80=1, peaks(idx:amp)=[29:0.31, 59:0.78], later_peak=59:0.78\n  segments(mean): 0.28 0.24 0.43 0.01 0.00 0.00 0.00\n  segments(max):  1.00 0.31 0.78 0.06 0.00 0.00 0.00\n  slopes: max_up=+0.10@sample55, max_down=-0.36@sample1, zero_crossings=1\n  energy_share: early(0-45)=0.41, middle(46-120)=0.59, late(121-186)=0.00\n  condensed_profile_25=1.00, 0.19, 0.20, 0.24, 0.28, 0.21, 0.21, 0.45, 0.62, 0.09, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00"
+  }
+]

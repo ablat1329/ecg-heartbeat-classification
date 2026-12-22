@@ -1,0 +1,67 @@
+{
+  "batch_index": 10,
+  "cases": [
+    "case_0081",
+    "case_0082",
+    "case_0083",
+    "case_0084",
+    "case_0085",
+    "case_0086",
+    "case_0087",
+    "case_0088"
+  ],
+  "predictions": {
+    "case_0081": {
+      "predicted_class": 0,
+      "confidence": 0.88,
+      "reason": "Narrow single QRS near center; low energy matches Normal prototype."
+    },
+    "case_0082": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Early peak plus distinct later component resembles fusion prototype."
+    },
+    "case_0083": {
+      "predicted_class": 2,
+      "confidence": 0.62,
+      "reason": "Sustained large-amplitude activity with multiple bizarre peaks suggests VEB."
+    },
+    "case_0084": {
+      "predicted_class": 3,
+      "confidence": 0.72,
+      "reason": "Two-component early and mid-late morphology resembles fusion beat."
+    },
+    "case_0085": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Very wide QRS, large energy and bizarre late peak indicate VEB."
+    },
+    "case_0086": {
+      "predicted_class": 1,
+      "confidence": 0.62,
+      "reason": "Broad elevated narrow-ish complex similar to SVEB prototype."
+    },
+    "case_0087": {
+      "predicted_class": 0,
+      "confidence": 0.66,
+      "reason": "Narrow QRS with modest elevated middle; likely Normal over rare SVEB."
+    },
+    "case_0088": {
+      "predicted_class": 0,
+      "confidence": 0.78,
+      "reason": "Low-energy isolated narrow beat without wide or bizarre features."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3339,
+    "output": 296,
+    "reasoning": 12595
+  },
+  "cost": 0.0,
+  "time_sec": 83.76640009880066,
+  "sessions": [
+    "ses_d6517472dffeMJKSbMSc329p5B"
+  ]
+}

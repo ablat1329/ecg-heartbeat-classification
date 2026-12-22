@@ -1,0 +1,68 @@
+{
+  "batch_index": 0,
+  "cases": [
+    "case_0001",
+    "case_0002",
+    "case_0003",
+    "case_0004",
+    "case_0005",
+    "case_0006",
+    "case_0007",
+    "case_0008"
+  ],
+  "predictions": {
+    "case_0001": {
+      "predicted_class": 3,
+      "confidence": 0.56,
+      "reason": "Low-energy early plus distinct later peak; mixed morphology suggests Fusion"
+    },
+    "case_0002": {
+      "predicted_class": 1,
+      "confidence": 0.62,
+      "reason": "Early spike, mid plateau and late peak resemble subtle SVEB"
+    },
+    "case_0003": {
+      "predicted_class": 0,
+      "confidence": 0.58,
+      "reason": "Very low-energy noisy multi-peak baseline; Normal variant"
+    },
+    "case_0004": {
+      "predicted_class": 1,
+      "confidence": 0.78,
+      "reason": "High-energy narrow multiple early/mid components like SVEB"
+    },
+    "case_0005": {
+      "predicted_class": 0,
+      "confidence": 0.57,
+      "reason": "Low-energy mildly noisy multi-peak trace; Normal variant"
+    },
+    "case_0006": {
+      "predicted_class": 3,
+      "confidence": 0.54,
+      "reason": "Sparse early spike plus distinct late peak; subtle Fusion"
+    },
+    "case_0007": {
+      "predicted_class": 2,
+      "confidence": 0.66,
+      "reason": "Broad sustained elevated plateau, high area, low zero-crossings: VEB"
+    },
+    "case_0008": {
+      "predicted_class": 2,
+      "confidence": 0.64,
+      "reason": "Broad high early QRS with elevated plateau and late peak: VEB"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 7667,
+    "output": 296,
+    "reasoning": 31421
+  },
+  "cost": 0.0,
+  "time_sec": 199.36148953437805,
+  "sessions": [
+    "ses_d6502c698ffeUmnDfU79JUXFPu"
+  ],
+  "prompt_chars": 16249
+}

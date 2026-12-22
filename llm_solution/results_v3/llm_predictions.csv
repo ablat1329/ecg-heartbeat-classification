@@ -1,0 +1,161 @@
+case_id,predicted_class,confidence,reason,valid
+case_0001,1,0.52,"Premature narrow second complex after short RR; subtle SVEB, not fusion.",1
+case_0002,2,0.55,"Boundary peak, broad elevated plateau, high energy/summary match ventricular ectopic pattern.",1
+case_0003,0,0.76,Low-energy noisy multi-peaked normal variant; no broad ventricular morphology.,1
+case_0004,1,0.82,Broad multiphasic early/mid activity with elevated energy matches high-energy SVEB.,1
+case_0005,3,0.72,Early sharp QRS plus slow mid ramp and later peak; fusion hybrid.,1
+case_0006,0,0.7,"Very low-amplitude sparse noisy normal variant, no convincing hybrid pattern.",1
+case_0007,2,0.66,"Sustained broad plateau, high amplitude_sum, low sign changes indicate bizarre VEB.",1
+case_0008,2,0.75,Boundary peak and late sharp complex with elevated energy fit VEB.,1
+case_0009,0,0.62,"Boundary peak plus late narrow QRS; low baseline, fits normal with adjacent beat.",1
+case_0010,2,0.68,"Broad boundary complex, plateau, late sharp peak; high width/energy favors VEB.",1
+case_0011,1,0.8,High-energy multi-peaked sustained morphology closely matches high-energy SVEB exemplar.,1
+case_0012,2,0.62,"Sustained plateau with late sharp peak, low sign changes; favors VEB over SVEB.",1
+case_0013,3,0.9,Early sharp QRS plus broad mid-late peak closely matches Fusion exemplar.,1
+case_0014,0,0.58,Low-energy boundary peak and narrow later QRS; noisy normal with adjacent-beat remnant.,1
+case_0015,2,0.7,"Broad bizarre early hump with late peak, high width and energy; VEB.",1
+case_0016,2,0.62,Broad plateau with narrow late peak and high energy; disorganized VEB pattern.,1
+case_0017,2,0.55,"Two high peaks 70 samples apart, early deflection, elevated energy",1
+case_0018,0,0.45,"Sustained flat elevated baseline with late peak, low threshold crossings",1
+case_0019,1,0.5,"Moderate energy, multiple peaks, elevated early/mid shape vs normal",1
+case_0020,0,0.5,"Low energy, single dominant peak at 129, clean narrow morphology",1
+case_0021,3,0.45,"Early sharp peak plus distinct late narrow peak, low energy",1
+case_0022,0,0.45,"Modest energy, regular low-amplitude activity, late secondary peak likely artifact",1
+case_0023,3,0.45,Hybrid early broad deflection plus sharp dominant peak at 45,1
+case_0024,2,0.5,"Classic VEB pattern: early 0.53 peak, dominant late 1.00, elevated energy",1
+case_0025,0,0.52,"Very low-energy small beat, narrow early peak, no abnormal components",1
+case_0026,3,0.74,Matches fusion exemplar: early sharp peak plus distinct later peak,1
+case_0027,2,0.6,Broad high-energy two-hump complex fitting VEB ranges,1
+case_0028,2,0.62,"Early peak plus low plateau and late peak, resembles VEB exemplar",1
+case_0029,3,0.74,Identical to fusion pattern A: early peak and later peak,1
+case_0030,3,0.7,"Early QRS with later broad peak, resembles fusion pattern B",1
+case_0031,2,0.74,"Very broad, high-energy, many samples above threshold, VEB morphology",1
+case_0032,3,0.52,Hybrid: sharp early normal-like peak plus later ventricular-like peak,1
+case_0033,3,0.65,"Early sharp QRS plus distinct later high peak, fusion-like hybrid",1
+case_0034,1,0.6,"Elevated early/mid activity, matches high-energy SVEB exemplar shape",1
+case_0035,2,0.9,"Very wide high-energy plateau, matches classic VEB exemplar",1
+case_0036,0,0.55,"Low-energy narrow early-plus-late peak, matches normal variant exemplar",1
+case_0037,3,0.65,"Early sharp peak plus second broad late peak, fusion morphology",1
+case_0038,0,0.85,"Very low energy narrow single early QRS, normal beat",1
+case_0039,3,0.9,Directly matches Fusion pattern A exemplar morphology,1
+case_0040,1,0.7,"High-energy multi-component early/mid pattern, close to SVEB exemplar",1
+case_0041,2,0.62,"Two broad slow peaks, low threshold crossings, high energy favor VEB",1
+case_0042,3,0.72,"Early sharp plus distinct mid peak, low energy matches fusion",1
+case_0043,3,0.72,Fused two-peak morphology with modest energy and width,1
+case_0044,2,0.55,Bizarre broad high-energy plateau with late peak and low crossings,1
+case_0045,0,0.75,Low-energy two-peak normal variant with quiet middle segment,1
+case_0046,2,0.74,"Matches VEB exemplar: low crossings, plateau, narrow late global peak",1
+case_0047,0,0.76,Low-energy mildly noisy normal variant matching class-0 exemplar,1
+case_0048,0,0.58,"Subtle two-peak pattern closest to normal exemplars, modest energy",1
+case_0049,1,0.72,Matches high-energy SVEB exemplar with multi-component early/mid morphology,1
+case_0050,2,0.75,Plateau morphology matches VEB exemplar with narrow secondary peak,1
+case_0051,3,0.82,Early sharp QRS plus distinct later peak matches Fusion pattern A,1
+case_0052,2,0.75,"Broad contiguous high-energy plateau resembles VEB exemplar, not structured BBB",1
+case_0053,0,0.58,"Low-energy narrow single QRS with preceding wave remnant, typical Normal",1
+case_0054,3,0.82,Early QRS and distinct later peak closely match Fusion exemplar,1
+case_0055,3,0.82,Sharp early QRS plus later component matches Fusion pattern A,1
+case_0056,3,0.66,"Early dominant QRS with distinct late hybrid components, fusion-like pattern",1
+case_0057,2,0.6,"Sustained high-energy wide plateau with bilateral peaks, markedly abnormal morphology",1
+case_0058,1,0.45,Elevated-energy multi-component early/mid complex; profile closer to SVEB than VEB/fusion,1
+case_0059,0,0.9,Typical narrow normal morphology matching class-0 exemplar,1
+case_0060,3,0.5,Early sharp component plus later distinct peak and mid plateau; fusion-like hybrid,1
+case_0061,2,0.42,Low-energy broad smooth single-hump complex; ventricular-like wide morphology,1
+case_0062,3,0.95,Classic fusion pattern matching class-3 exemplar closely,1
+case_0063,0,0.55,Low-energy narrow variant with modest width/sum; normal-like,1
+case_0064,1,0.6,High-energy multi-component premature beat with elevated mid activity; SVEB-like,1
+case_0065,3,0.82,Early sharp QRS plus distinct late peak matches fusion examples,1
+case_0066,3,0.78,"Early complex followed by distinct second broad peak, hybrid morphology",1
+case_0067,0,0.75,Low-energy narrow normal variant closely matching class-0 example,1
+case_0068,0,0.72,"Very low-amplitude noisy narrow beat, still normal morphology",1
+case_0069,1,0.8,"Multiple early/mid components, elevated energy, matches SVEB exemplar",1
+case_0070,0,0.74,"Single narrow late QRS, normal low-energy morphology and profile",1
+case_0071,0,0.64,"Narrow main beat with prior boundary beat, likely normal sinus",1
+case_0072,0,0.72,"Extremely low-energy narrow beat, benign normal variant",1
+case_0073,2,0.7,"Early peak plus flat plateau then late peak, matches VEB narrow-peak exemplar",1
+case_0074,3,0.62,"Sharp early QRS plus distinct mid-late peak near sample 53, fusion pattern",1
+case_0075,1,0.65,High-energy multi-component early-mid shape matches SVEB exemplar,1
+case_0076,1,0.52,"Early and late peaks with sustained elevated mid profile, SVEB-like",1
+case_0077,1,0.75,Nearly identical shape and energy to high-energy SVEB exemplar,1
+case_0078,0,0.48,Very wide high-energy but structured multi-peak plateau matches wide BBB Normal,1
+case_0079,3,0.88,Near-exact match to Fusion pattern A training exemplar,1
+case_0080,3,0.55,Low-energy sharp early QRS plus distinct later peak near sample 70,1
+case_0081,1,0.6,Early boundary peak with dominant late QRS; widths/energy match SVEB exemplar,1
+case_0082,3,0.82,Early sharp peak plus mid hump closely matches Fusion exemplar B,1
+case_0083,0,0.62,Sustained wide plateau with multiple structured peaks like wide BBB Normal,1
+case_0084,3,0.85,Early spike plus late broad hump matches Fusion exemplar A,1
+case_0085,0,0.55,"Very broad sustained high-energy plateau, structured like class-0 wide BBB beat",1
+case_0086,2,0.55,"Broad early deflection with plateau then sharp late peak, VEB-like profile",1
+case_0087,0,0.72,"Matches normal exemplar: early spike, small bump, dominant late QRS",1
+case_0088,0,0.65,Very low-amplitude beat with normal narrow early QRS and small later wave,1
+case_0089,3,0.88,Profile matches Fusion exemplar with early peak and mid-beat second wave.,1
+case_0090,0,0.8,Low-energy narrow two-QRS pattern matches low-amplitude Normal variant.,1
+case_0091,0,0.7,Low-energy boundary and late peaks match class-0 normal segmentation pattern.,1
+case_0092,2,0.87,Very broad high-energy monophasic complex with wide 80% plateau: VEB.,1
+case_0093,2,0.88,Matches VEB exemplar with boundary peak and broad low plateau.,1
+case_0094,1,0.85,Profile closely matches SVEB exemplar with multi-component elevated mid-beat activity.,1
+case_0095,2,0.9,"Broad high-energy early complex, wide plateau, matches ventricular ectopic morphology.",1
+case_0096,1,0.87,Matches SVEB exemplar with early and late peaks plus elevated mid-beat profile.,1
+case_0097,2,0.56,Broad plateau with late dominant peak and high above-80 width; VEB-like.,1
+case_0098,2,0.9,Classic wide high-energy ventricular plateau matching VEB morphology.,1
+case_0099,0,0.55,Modest-energy single dominant mid-beat QRS with normal-like contour.,1
+case_0100,3,0.72,Early sharp QRS plus distinct later peak; fusion-like energy profile.,1
+case_0101,1,0.52,Sustained multi-peak high-energy contour resembling SVEB exemplar.,1
+case_0102,2,0.6,"Broad sustained plateau, very high amplitude_sum, low threshold sign changes.",1
+case_0103,0,0.7,Low-energy sparse noisy variant with late narrow QRS; Normal.,1
+case_0104,3,0.62,Bifid sharp early component plus broad late peak; hybrid fusion morphology.,1
+case_0105,0,0.7,"Low-energy narrow normal with boundary peak and delayed QRS, matches class-0 variant",1
+case_0106,2,0.62,"Broad multi-peaked high-energy complex with wide above-50% span, VEB morphology",1
+case_0107,3,0.85,"Early sharp QRS plus distinct late peak, matches classic Fusion pattern A",1
+case_0108,1,0.48,"Low-energy beat with abnormal early/late contour, subtle SVEB-like pattern",1
+case_0109,0,0.65,"Low-energy single narrow QRS with modest pre-peak, normal morphology",1
+case_0110,2,0.68,"Early spike then sustained low plateau/late peak, matches VEB exemplar",1
+case_0111,1,0.85,"Multiple early/mid peaks with dominant late QRS, closely matches SVEB example",1
+case_0112,3,0.72,"Early sharp QRS plus distinct later peak with quiet mid, Fusion pattern B",1
+case_0113,0,0.8,Low-energy noisy narrow QRS matches normal variant exemplar,1
+case_0114,2,0.78,Early peak plus broad plateau and late narrow peak like VEB exemplar,1
+case_0115,2,0.7,Boundary peak with long mid-plateau resembles narrow-peak VEB exemplar,1
+case_0116,1,0.65,"Multiple early/mid peaks, elevated energy matching high-energy SVEB exemplar",1
+case_0117,0,0.9,Single narrow late QRS with modest energy matches typical normal,1
+case_0118,3,0.85,Early sharp peak plus distinct later peak matches fusion pattern A,1
+case_0119,3,0.55,Two separated sharp components with intermediate activity suggests hybrid fusion morphology,1
+case_0120,0,0.88,"Typical narrow normal QRS, modest energy and low width counts",1
+case_0121,2,0.55,"Broad plateau-shaped complex with late peak, low sign changes, elevated energy",1
+case_0122,1,0.62,Early/mid multi-component profile closely matches SVEB high-energy exemplar,1
+case_0123,3,0.55,Sharp early QRS plus distinct later broad hump; low energy fits Fusion,1
+case_0124,2,0.5,Sustained broad plateau with late sharp peak; high energy like VEB,1
+case_0125,3,0.68,Early sharp peak plus separate late peak; energy in Fusion range,1
+case_0126,0,0.55,"Modest energy, high sign changes, resembles class-0 two-beat Normal exemplar",1
+case_0127,1,0.52,Elevated early/mid activity with late dominant peak; SVEB-like profile,1
+case_0128,2,0.8,"Very wide high-energy broad complex, low sign changes, classic VEB",1
+case_0129,3,0.8,"Early sharp QRS plus distinct late peak, matches Fusion pattern A",1
+case_0130,0,0.7,"Dual-wave pattern with low energy, likely Normal beat",1
+case_0131,1,0.55,"Multiple mid components, elevated energy; SVEB-type morphology",1
+case_0132,1,0.65,"High energy, multi-peak early/mid activity, resembles SVEB example",1
+case_0133,3,0.7,Two-peak early/late pattern matching Fusion exemplar,1
+case_0134,0,0.5,"Ambig: early peak plus late peak; mild, no clear VEB",1
+case_0135,1,0.6,"Broad multi-component early/mid QRS, SVEB-like morphology",1
+case_0136,2,0.9,"Classic wide-complex VEB with high energy, broad plateau",1
+case_0137,2,0.55,High-energy broad plateau with late narrow peak; VEB-like morphology,1
+case_0138,0,0.62,Low-energy narrow double-peak pattern matches normal variant exemplar,1
+case_0139,0,0.55,Normal-range energy and width with normal double-beat pattern,1
+case_0140,3,0.8,Near-exact match to Fusion pattern A exemplar,1
+case_0141,2,0.72,Broad sustained high-energy plateau and low sign changes match classic VEB,1
+case_0142,2,0.55,High-energy broad plateau with late peak resembles VEB exemplar,1
+case_0143,1,0.65,Matches subtle SVEB exemplar with abnormal early/mid contour,1
+case_0144,1,0.5,High-energy multi-peaked sustained activity closest to high-energy SVEB exemplar,1
+case_0145,0,0.62,Low-energy noisy normal variant matching low-amplitude Normal exemplar,1
+case_0146,3,0.82,Early sharp peak plus separate mid-beat wave matches Fusion pattern B,1
+case_0147,3,0.87,Nearly identical early-plus-late double-peak morphology to Fusion pattern A,1
+case_0148,2,0.66,Sustained low plateau with late sharp peak matching narrow-boundary VEB exemplar,1
+case_0149,3,0.85,"Boundary peak, quiet gap, then broad mid peak matching Fusion B",1
+case_0150,2,0.9,Wide sustained high plateau and high energy matching classic VEB exemplar,1
+case_0151,2,0.58,Very broad high-energy plateau with terminal peak resembles Ventricular ectopic morphology,1
+case_0152,1,0.68,Multi-peaked elevated early/mid morphology matching higher-energy SVEB exemplar,1
+case_0153,2,0.55,"Wide high-energy beat, elevated above-80% count, broad mid-beat peak",1
+case_0154,2,0.55,"High-energy sustained plateau with late broad peak, VEB-like wide morphology",1
+case_0155,1,0.65,Matches high-energy SVEB exemplar with multi-component early/mid shape,1
+case_0156,3,0.8,Closely matches Fusion pattern A: early sharp plus distinct later peak,1
+case_0157,2,0.7,"Very wide sustained plateau, 60 above-50% samples, high energy VEB",1
+case_0158,1,0.5,"Premature multi-component beat, early and late peaks, SVEB-like",1
+case_0159,0,0.7,Low-energy noisy normal variant matching low-energy Normal exemplar,1
+case_0160,1,0.65,Matches high-energy SVEB exemplar with multiple early/mid components,1

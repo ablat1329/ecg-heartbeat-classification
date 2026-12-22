@@ -1,0 +1,67 @@
+{
+  "batch_index": 0,
+  "cases": [
+    "case_0001",
+    "case_0002",
+    "case_0003",
+    "case_0004",
+    "case_0005",
+    "case_0006",
+    "case_0007",
+    "case_0008"
+  ],
+  "predictions": {
+    "case_0001": {
+      "predicted_class": 0,
+      "confidence": 0.62,
+      "reason": "Narrow normal-like early QRS; low energy matches Normal, later beat at 44."
+    },
+    "case_0002": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Wide QRS (8/4) with large early deflection, abnormal morphology favors VEB."
+    },
+    "case_0003": {
+      "predicted_class": 0,
+      "confidence": 0.78,
+      "reason": "Very narrow QRS, low energy, normal-like despite small oscillatory peaks."
+    },
+    "case_0004": {
+      "predicted_class": 1,
+      "confidence": 0.9,
+      "reason": "Broad early elevation and elevated segments match SVEB example."
+    },
+    "case_0005": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Two narrow peaks with mixed mid-beat morphology, matches Fusion example."
+    },
+    "case_0006": {
+      "predicted_class": 0,
+      "confidence": 0.92,
+      "reason": "Narrow normal QRS, low amplitude T wave, typical Normal beat."
+    },
+    "case_0007": {
+      "predicted_class": 2,
+      "confidence": 0.8,
+      "reason": "Sustained broad early deflection and high energy/area favor VEB."
+    },
+    "case_0008": {
+      "predicted_class": 2,
+      "confidence": 0.86,
+      "reason": "Very wide early QRS (9/8) with large deflection, clearly VEB."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9113,
+    "output": 319,
+    "reasoning": 24674
+  },
+  "cost": 0.0,
+  "time_sec": 162.02385663986206,
+  "sessions": [
+    "ses_d651eea29ffe98Vb59cRN6CGq0"
+  ]
+}

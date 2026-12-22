@@ -1,0 +1,161 @@
+case_id,predicted_class,confidence,reason,valid
+case_0001,1,0.95,Waveform SVEB 1.00; summary SVEB 0.83 agrees,1
+case_0002,2,0.98,Both waveform and summary VEB 1.00,1
+case_0003,0,0.9,Waveform Normal 0.90; summary Normal 0.81 agrees,1
+case_0004,1,0.98,Both waveform and summary SVEB 1.00,1
+case_0005,3,0.9,Waveform Fusion 0.92; summary Fusion 0.66 top,1
+case_0006,0,0.88,Waveform Normal 0.89 above 0.80; summary SVEB weaker,1
+case_0007,2,0.9,Waveform VEB 0.81; summary VEB 0.81 agrees,1
+case_0008,2,0.98,Both waveform and summary VEB 1.00,1
+case_0009,2,0.95,"Waveform VEB 0.90, margin 0.85; summary disagrees but no rescue",1
+case_0010,2,0.99,Both waveform and summary VEB 1.00,1
+case_0011,0,0.95,Waveform Normal 1.00 authoritative; summary SVEB 0.90 fails wave_max<0.60,1
+case_0012,2,0.99,Both waveform and summary VEB 1.00,1
+case_0013,3,0.95,Both waveform and summary Fusion 1.00,1
+case_0014,3,0.5,Waveform Fusion 0.53 (margin 0.21); summary 0.61 no rescue,1
+case_0015,2,0.9,"Waveform VEB 0.86, margin 0.79; summary agrees",1
+case_0016,0,0.97,Both waveform and summary Normal strongly agree,1
+case_0017,2,0.99,Waveform and summary both unanimously VEB,1
+case_0018,2,0.99,Waveform and summary both unanimously VEB,1
+case_0019,2,0.98,"Waveform VEB 1.00, summary VEB 0.93 agree",1
+case_0020,1,0.45,Waveform SVEB 0.50; summary rescue fails at 0.89,1
+case_0021,1,0.88,Waveform SVEB 0.79 and summary SVEB 0.58 agree,1
+case_0022,1,0.55,Waveform SVEB 0.60 edge; no summary rescue,1
+case_0023,1,0.99,Waveform and summary both unanimously SVEB,1
+case_0024,2,0.99,Waveform and summary both unanimously VEB,1
+case_0025,3,0.75,Waveform Fusion 0.69; summary SVEB 0.55 no rescue,1
+case_0026,3,0.98,Both channels agree Fusion near-perfect,1
+case_0027,2,0.95,Waveform VEB 0.93; summary VEB 1.00 agree,1
+case_0028,2,0.85,Waveform VEB 0.92 dominates; summary split no rescue,1
+case_0029,3,0.96,Waveform Fusion 1.00; summary Fusion 0.89 supports,1
+case_0030,3,0.97,Both channels agree Fusion unanimously,1
+case_0031,1,0.98,Both channels agree SVEB unanimously,1
+case_0032,2,0.9,Waveform VEB 1.00; summary Normal 0.54 no rescue,1
+case_0033,3,0.97,Both retrievals unanimously Fusion with near-zero distances,1
+case_0034,1,0.97,Waveform and summary both unanimous SVEB,1
+case_0035,2,0.97,Waveform and summary both unanimous VEB,1
+case_0036,0,0.55,Waveform Normal top 0.58 margin 0.40; summary SVEB 0.79 no rescue,1
+case_0037,3,0.97,"Both retrievals unanimously Fusion, very close waveforms",1
+case_0038,2,0.45,Waveform VEB 0.49 margin 0.04; summary VEB 0.44 no rescue,1
+case_0039,3,0.97,Both retrievals unanimous Fusion with tiny distances,1
+case_0040,0,0.92,"Waveform Normal 0.77, summary Normal 0.72 both agree",1
+case_0041,2,0.99,Waveform and summary both strongly VEB (1.00),1
+case_0042,1,0.99,Waveform and summary both strongly SVEB (1.00),1
+case_0043,1,0.99,"Waveform SVEB 1.00, summary SVEB 0.93 agree",1
+case_0044,2,0.99,Waveform and summary both strongly VEB (1.00),1
+case_0045,0,0.99,"Waveform Normal 1.00, summary Normal 0.92 agree",1
+case_0046,2,0.99,Waveform and summary both strongly VEB (1.00),1
+case_0047,0,0.99,Waveform and summary both strongly Normal (1.00),1
+case_0048,0,0.95,Waveform Normal 1.00 authoritative despite weaker summary,1
+case_0049,1,0.96,Waveform and summary both strongly SVEB.,1
+case_0050,2,0.97,Both retrieval channels unanimously VEB.,1
+case_0051,3,0.93,"Waveform unanimous Fusion, summary strongly Fusion.",1
+case_0052,2,0.97,Both channels unanimous VEB.,1
+case_0053,0,0.93,"Waveform unanimous Normal, summary top Normal.",1
+case_0054,2,0.85,"Waveform VEB 0.72, summary VEB 0.83 agree.",1
+case_0055,3,0.9,"Waveform strongly Fusion, summary top Fusion.",1
+case_0056,2,0.96,Both channels unanimous VEB.,1
+case_0057,2,0.97,Waveform VEB 1.00 and summary VEB 0.52 agree; broad high-energy complex,1
+case_0058,0,0.55,Waveform weak Normal 0.43 margin 0.09; summary rescue Normal 0.92,1
+case_0059,0,0.95,Waveform Normal 1.00; typical narrow normal beat,1
+case_0060,2,0.98,Waveform VEB 1.00 and summary VEB 1.00 strongly agree,1
+case_0061,0,0.92,Waveform Normal 0.88 and summary Normal 0.87 agree,1
+case_0062,3,0.93,Waveform Fusion 0.93 (d=0.00 exemplars); early peak plus late peak,1
+case_0063,1,0.97,Waveform SVEB 0.95 and summary SVEB 1.00 agree,1
+case_0064,0,0.72,Waveform Normal 0.75 margin 0.50; summary disagrees SVEB 0.82,1
+case_0065,3,0.5,"wave Fusion 0.56 vs Normal 0.44; summary Fusion 0.50, no rescue",1
+case_0066,3,0.95,wave Fusion 1.00; summary Fusion 1.00 agree,1
+case_0067,0,0.95,wave Normal 1.00; summary Normal 0.84 agree,1
+case_0068,3,0.85,wave Fusion 0.69; summary Fusion 0.86 agree,1
+case_0069,1,0.95,wave SVEB 1.00; summary SVEB 1.00 agree,1
+case_0070,2,0.9,"wave VEB 1.00; summary Normal dissent, no rescue",1
+case_0071,0,0.95,wave Normal 1.00; summary Normal 0.66 agree,1
+case_0072,1,0.9,wave SVEB 1.00; summary SVEB 0.59 agree,1
+case_0073,2,0.97,waveform and summary both VEB 1.00,1
+case_0074,3,0.97,waveform and summary both Fusion 1.00,1
+case_0075,1,0.96,"waveform SVEB 1.00, summary SVEB 0.93",1
+case_0076,0,0.92,"waveform Normal 0.92, summary Normal 0.79",1
+case_0077,1,0.97,waveform and summary both SVEB 1.00,1
+case_0078,0,0.8,"waveform Normal 0.71 with wide margin, summary agrees",1
+case_0079,3,0.97,waveform and summary both Fusion 1.00,1
+case_0080,3,0.95,"waveform Fusion 1.00 dominant, summary split",1
+case_0081,1,0.55,"Wave SVEB 0.58/0.42 margin .16; summary rescue fails, sum_max .70",1
+case_0082,3,0.96,Both retrieval channels agree Fusion=1.00,1
+case_0083,0,0.96,Both retrieval channels agree Normal=1.00,1
+case_0084,3,0.96,Both retrieval channels agree Fusion=1.00,1
+case_0085,2,0.55,Wave VEB 0.41 margin .07; summary VEB .73 confirms,1
+case_0086,2,0.88,Wave VEB .66; summary VEB=1.00 agrees,1
+case_0087,1,0.8,Wave SVEB .72; summary also favors SVEB .41,1
+case_0088,2,0.42,"Weak wave VEB .53 margin .15; summary top Normal, no rescue",1
+case_0089,3,0.98,Both channels strongly vote Fusion; waveform margin maximal,1
+case_0090,0,0.98,Both channels vote Normal; waveform unanimous,1
+case_0091,0,0.95,Waveform strongly Normal; summary also favors Normal,1
+case_0092,1,0.98,Both channels unanimously vote SVEB,1
+case_0093,2,0.94,Waveform unanimously VEB; summary top VEB,1
+case_0094,1,0.98,Both channels unanimously vote SVEB,1
+case_0095,1,0.98,Both channels unanimously vote SVEB,1
+case_0096,1,0.98,Both channels unanimously vote SVEB,1
+case_0097,2,0.6,Weak waveform VEB edge; summary rescue VEB=1.00 confirms,1
+case_0098,2,0.99,Both waveform and summary retrieval unanimously VEB,1
+case_0099,1,0.75,Waveform retrieval SVEB=0.78 dominant; summary VEB disagrees,1
+case_0100,0,0.99,Both retrieval channels unanimously Normal,1
+case_0101,1,0.9,Waveform SVEB=0.82 strong; summary splits Normal/SVEB,1
+case_0102,1,0.99,Both retrieval channels unanimously SVEB,1
+case_0103,0,0.99,Both retrieval channels strongly Normal,1
+case_0104,2,0.92,"Waveform VEB=0.67 top, summary VEB confirms",1
+case_0105,0,0.98,Waveform and summary both unanimous Normal retrieval,1
+case_0106,2,0.95,"Waveform unanimous VEB; summary SVEB weak, no rescue",1
+case_0107,3,0.95,Waveform overwhelming Fusion vote; summary split Normal/Fusion,1
+case_0108,0,0.62,"Summary rescue: weak waveform SVEB, summary 0.92 Normal",1
+case_0109,1,0.75,Waveform SVEB 0.70; summary Normal 0.92 but wave_max high enough,1
+case_0110,2,0.97,Both channels unanimous VEB retrieval,1
+case_0111,1,0.8,Waveform SVEB 0.72 with clear margin; no rescue,1
+case_0112,3,0.97,Both channels unanimous Fusion retrieval,1
+case_0113,0,0.99,waveform Normal=1.00 and summary Normal=1.00 agree,1
+case_0114,2,0.99,waveform VEB=1.00 and summary VEB=1.00 agree,1
+case_0115,2,0.99,waveform VEB=1.00 and summary VEB=1.00 agree,1
+case_0116,1,0.99,waveform SVEB=1.00 and summary SVEB=0.93 agree,1
+case_0117,0,0.99,"waveform Normal=1.00, summary Normal=0.65",1
+case_0118,3,0.9,waveform Fusion=0.68 and summary Fusion=0.77 agree,1
+case_0119,1,0.75,waveform SVEB=0.74 margin 0.48; no summary rescue,1
+case_0120,0,0.99,"waveform Normal=1.00, summary Normal=0.67",1
+case_0121,2,0.99,Waveform and summary both unanimous VEB,1
+case_0122,1,0.98,"Waveform unanimous SVEB, summary 0.90 SVEB",1
+case_0123,2,0.93,"Waveform VEB 1.00, summary weak VEB",1
+case_0124,1,0.55,"Waveform SVEB 0.62, summary split Normal/SVEB",1
+case_0125,3,0.99,Waveform and summary both unanimous Fusion,1
+case_0126,0,0.93,"Waveform Normal 0.84, summary disagrees SVEB",1
+case_0127,0,0.98,"Waveform Normal 0.94, summary Normal 0.84",1
+case_0128,2,0.99,Waveform and summary both unanimous VEB,1
+case_0129,3,0.99,Waveform and summary both strongly favor Fusion,1
+case_0130,0,0.95,Waveform and summary both favor Normal,1
+case_0131,2,0.9,Waveform and summary both favor VEB,1
+case_0132,1,0.98,Waveform and summary both strongly favor SVEB,1
+case_0133,3,0.98,Waveform and summary both strongly favor Fusion,1
+case_0134,2,0.99,Waveform and summary both unanimously favor VEB,1
+case_0135,0,0.92,Waveform and summary both favor Normal,1
+case_0136,2,0.99,Waveform and summary both unanimously favor VEB,1
+case_0137,2,0.98,Waveform VEB=1.00 dominant; summary also favors VEB 0.81,1
+case_0138,0,0.95,Both channels agree Normal; waveform Normal=0.91,1
+case_0139,0,0.97,Both channels strongly agree Normal; waveform=0.96 summary=0.92,1
+case_0140,3,0.95,Both channels agree Fusion; waveform=1.00 summary=0.86,1
+case_0141,2,0.99,Both channels agree VEB=1.00,1
+case_0142,2,0.99,Both channels agree VEB=1.00,1
+case_0143,0,0.97,Both channels strongly agree Normal; waveform=1.00 summary=0.92,1
+case_0144,0,0.6,"Waveform Normal=0.65 weak; rescue condition not met, summary SVEB disagrees",1
+case_0145,0,0.98,Both wave and summary retrieval unanimous Normal.,1
+case_0146,3,0.6,Wave favors Fusion 0.62; summary agrees Fusion 0.67.,1
+case_0147,3,0.98,Both retrieval channels unanimous Fusion.,1
+case_0148,2,0.98,Both retrieval channels unanimous VEB.,1
+case_0149,3,0.95,Wave and summary strongly agree Fusion.,1
+case_0150,2,0.98,Both retrieval channels unanimous VEB.,1
+case_0151,2,0.95,"Wave VEB 1.00, summary VEB 0.93.",1
+case_0152,0,0.97,"Wave Normal 1.00, summary Normal 0.93.",1
+case_0153,0,0.95,Waveform Normal 0.95 and summary Normal 1.00 agree,1
+case_0154,0,0.55,Waveform Normal 0.55 leads SVEB 0.27; summary also Normal 0.61,1
+case_0155,1,0.95,Waveform SVEB 1.00 and summary SVEB 0.94 agree,1
+case_0156,3,0.95,Waveform Fusion 0.92 and summary Fusion 1.00 agree,1
+case_0157,0,0.95,Waveform Normal 0.94 and summary Normal 1.00 agree,1
+case_0158,0,0.85,Waveform Normal 0.82 dominant; summary disagreement not rescue-eligible,1
+case_0159,1,0.45,Waveform SVEB 0.39 ambiguous; summary Normal 0.66 below rescue,1
+case_0160,1,0.95,Waveform SVEB 1.00 and summary SVEB 1.00 agree,1

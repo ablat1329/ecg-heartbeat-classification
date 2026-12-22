@@ -1,0 +1,68 @@
+{
+  "batch_index": 15,
+  "cases": [
+    "case_0121",
+    "case_0122",
+    "case_0123",
+    "case_0124",
+    "case_0125",
+    "case_0126",
+    "case_0127",
+    "case_0128"
+  ],
+  "predictions": {
+    "case_0121": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "Broad plateau-shaped complex with late peak, low sign changes, elevated energy"
+    },
+    "case_0122": {
+      "predicted_class": 1,
+      "confidence": 0.62,
+      "reason": "Early/mid multi-component profile closely matches SVEB high-energy exemplar"
+    },
+    "case_0123": {
+      "predicted_class": 3,
+      "confidence": 0.55,
+      "reason": "Sharp early QRS plus distinct later broad hump; low energy fits Fusion"
+    },
+    "case_0124": {
+      "predicted_class": 2,
+      "confidence": 0.5,
+      "reason": "Sustained broad plateau with late sharp peak; high energy like VEB"
+    },
+    "case_0125": {
+      "predicted_class": 3,
+      "confidence": 0.68,
+      "reason": "Early sharp peak plus separate late peak; energy in Fusion range"
+    },
+    "case_0126": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Modest energy, high sign changes, resembles class-0 two-beat Normal exemplar"
+    },
+    "case_0127": {
+      "predicted_class": 1,
+      "confidence": 0.52,
+      "reason": "Elevated early/mid activity with late dominant peak; SVEB-like profile"
+    },
+    "case_0128": {
+      "predicted_class": 2,
+      "confidence": 0.8,
+      "reason": "Very wide high-energy broad complex, low sign changes, classic VEB"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 15189,
+    "output": 316,
+    "reasoning": 14041
+  },
+  "cost": 0.0,
+  "time_sec": 73.06323385238647,
+  "sessions": [
+    "ses_d64ecd754ffekTPKYU4Tzmoa2s"
+  ],
+  "prompt_chars": 24406
+}

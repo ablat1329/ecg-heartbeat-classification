@@ -1,0 +1,68 @@
+{
+  "batch_index": 17,
+  "cases": [
+    "case_0137",
+    "case_0138",
+    "case_0139",
+    "case_0140",
+    "case_0141",
+    "case_0142",
+    "case_0143",
+    "case_0144"
+  ],
+  "predictions": {
+    "case_0137": {
+      "predicted_class": 2,
+      "confidence": 0.75,
+      "reason": "Early sharp peak plus late wave; VEB retrieval 0.81"
+    },
+    "case_0138": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Low-energy narrow beat, Normal retrieval 0.67"
+    },
+    "case_0139": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Moderate-energy multi-peaked, Normal retrieval 0.92"
+    },
+    "case_0140": {
+      "predicted_class": 3,
+      "confidence": 0.95,
+      "reason": "Classic Fusion pattern A, matches Fusion exemplar closely"
+    },
+    "case_0141": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Wide high-energy 92-sample complex, unanimous VEB retrieval"
+    },
+    "case_0142": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Early peak plus late dominant wave, unanimous VEB retrieval"
+    },
+    "case_0143": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Narrow typical beat, Normal retrieval 0.92"
+    },
+    "case_0144": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "High-energy multi-peaked beat, SVEB retrieval 0.66"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 5493,
+    "output": 297,
+    "reasoning": 925
+  },
+  "cost": 0.0,
+  "time_sec": 6.945883750915527,
+  "sessions": [
+    "ses_d64e02aeaffekmYXojqx4OwdQ2"
+  ],
+  "prompt_chars": 30073
+}

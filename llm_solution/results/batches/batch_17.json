@@ -1,0 +1,76 @@
+{
+  "batch_index": 17,
+  "cases": [
+    "case_0137",
+    "case_0138",
+    "case_0139",
+    "case_0140",
+    "case_0141",
+    "case_0142",
+    "case_0143",
+    "case_0144"
+  ],
+  "predictions": {
+    "case_0137": {
+      "predicted_class": 2,
+      "confidence": 0.58,
+      "reason": "Prolonged broad elevated activity with tall late abnormal wave; VEB-like high area."
+    },
+    "case_0138": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Low energy and area matching normal archetype; narrow QRS with noisy baseline."
+    },
+    "case_0139": {
+      "predicted_class": 1,
+      "confidence": 0.52,
+      "reason": "Narrow complex, elevated early profile and extra peaks resembling SVEB."
+    },
+    "case_0140": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Early sharp QRS plus distinct later peak and low energy; matches fusion."
+    },
+    "case_0141": {
+      "predicted_class": 2,
+      "confidence": 0.93,
+      "reason": "Very wide QRS with high energy and sustained broad plateau."
+    },
+    "case_0142": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "Widened QRS with sustained high plateau and late abnormal wave; VEB-like."
+    },
+    "case_0143": {
+      "predicted_class": 1,
+      "confidence": 0.57,
+      "reason": "Narrow QRS but elevated early/mid baseline and higher area, resembling SVEB."
+    },
+    "case_0144": {
+      "predicted_class": 2,
+      "confidence": 0.72,
+      "reason": "High-energy broad bizarre complex with elevated plateau; favors ventricular ectopic."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9317,
+    "output": 280,
+    "reasoning": 30578
+  },
+  "cost": 0.0,
+  "time_sec": 177.36276650428772,
+  "sessions": [
+    "ses_d6511dfa5ffeVTgiVmNPM6TM7H"
+  ],
+  "repair_call": {
+    "tokens": {
+      "input": 1116,
+      "output": 44,
+      "reasoning": 1323
+    },
+    "cost": 0.0,
+    "time_sec": 10.582654476165771
+  }
+}

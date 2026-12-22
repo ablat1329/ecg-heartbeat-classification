@@ -1,0 +1,68 @@
+{
+  "batch_index": 7,
+  "cases": [
+    "case_0057",
+    "case_0058",
+    "case_0059",
+    "case_0060",
+    "case_0061",
+    "case_0062",
+    "case_0063",
+    "case_0064"
+  ],
+  "predictions": {
+    "case_0057": {
+      "predicted_class": 2,
+      "confidence": 0.6,
+      "reason": "Sustained high-energy wide plateau with bilateral peaks, markedly abnormal morphology"
+    },
+    "case_0058": {
+      "predicted_class": 1,
+      "confidence": 0.45,
+      "reason": "Elevated-energy multi-component early/mid complex; profile closer to SVEB than VEB/fusion"
+    },
+    "case_0059": {
+      "predicted_class": 0,
+      "confidence": 0.9,
+      "reason": "Typical narrow normal morphology matching class-0 exemplar"
+    },
+    "case_0060": {
+      "predicted_class": 3,
+      "confidence": 0.5,
+      "reason": "Early sharp component plus later distinct peak and mid plateau; fusion-like hybrid"
+    },
+    "case_0061": {
+      "predicted_class": 2,
+      "confidence": 0.42,
+      "reason": "Low-energy broad smooth single-hump complex; ventricular-like wide morphology"
+    },
+    "case_0062": {
+      "predicted_class": 3,
+      "confidence": 0.95,
+      "reason": "Classic fusion pattern matching class-3 exemplar closely"
+    },
+    "case_0063": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Low-energy narrow variant with modest width/sum; normal-like"
+    },
+    "case_0064": {
+      "predicted_class": 1,
+      "confidence": 0.6,
+      "reason": "High-energy multi-component premature beat with elevated mid activity; SVEB-like"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 10851,
+    "output": 308,
+    "reasoning": 87039
+  },
+  "cost": 0.0,
+  "time_sec": 593.1858565807343,
+  "sessions": [
+    "ses_d64f2995cffeL0pMiioQRMfPUy"
+  ],
+  "prompt_chars": 24427
+}

@@ -1,0 +1,67 @@
+{
+  "batch_index": 5,
+  "cases": [
+    "case_0041",
+    "case_0042",
+    "case_0043",
+    "case_0044",
+    "case_0045",
+    "case_0046",
+    "case_0047",
+    "case_0048"
+  ],
+  "predictions": {
+    "case_0041": {
+      "predicted_class": 1,
+      "confidence": 0.64,
+      "reason": "High area and energy, multiple peaks, narrow-to-moderate QRS"
+    },
+    "case_0042": {
+      "predicted_class": 0,
+      "confidence": 0.84,
+      "reason": "Normal-scale energy and area, narrow QRS morphology"
+    },
+    "case_0043": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Normal-scale narrow beat with compact early deflection"
+    },
+    "case_0044": {
+      "predicted_class": 2,
+      "confidence": 0.92,
+      "reason": "Large area and energy, broad abnormal plateau morphology"
+    },
+    "case_0045": {
+      "predicted_class": 0,
+      "confidence": 0.94,
+      "reason": "Matches normal example closely in area, energy, and shape"
+    },
+    "case_0046": {
+      "predicted_class": 1,
+      "confidence": 0.67,
+      "reason": "Elevated area and sustained mid-beat activity, narrow-ish QRS"
+    },
+    "case_0047": {
+      "predicted_class": 0,
+      "confidence": 0.72,
+      "reason": "Normal-scale energy despite noisy multiple low peaks"
+    },
+    "case_0048": {
+      "predicted_class": 0,
+      "confidence": 0.88,
+      "reason": "Normal-scale energy and area with typical low-amplitude profile"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9296,
+    "output": 286,
+    "reasoning": 17286
+  },
+  "cost": 0.0,
+  "time_sec": 110.61802291870117,
+  "sessions": [
+    "ses_d651a0b2fffe5y46lzZNCfkVGz"
+  ]
+}

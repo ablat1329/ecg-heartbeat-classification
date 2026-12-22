@@ -1,0 +1,184 @@
+You are an expert cardiologist and ECG beat annotator. Classify single-lead ECG heartbeat segments into four AAMI-style classes. Use ONLY this message; do NOT call tools, read files, or browse.
+
+IMPORTANT CLASS PRIOR: The evaluation set is CLASS-BALANCED — exactly 40 cases per class (25% each). All four classes are equally important; optimize per-class accuracy/macro-F1, NOT natural prevalence. Do NOT assume Normal is the majority here.
+
+Class definitions:
+0 = Normal beat. Usual narrow QRS and P/QRS/T morphology. NORMAL INCLUDES low-amplitude, mildly noisy, multi-peaked Normal variants — do NOT call SVEB/VEB on minor fluctuations, noise, or low energy alone.
+1 = Supraventricular ectopic beat (SVEB). Premature beat from above the ventricles; often narrow QRS and can resemble Normal, with subtle abnormal early/mid morphology. SVEB is heterogeneous and can be low- or high-energy; do not equate high energy alone with SVEB. Choose SVEB when morphology differs from Normal beyond ordinary noise, not merely because of rarity.
+2 = Ventricular ectopic beat (VEB). Premature ventricular beat: wide/bizarre QRS, large abnormal early deflection/plateau, abnormal repolarization, often high energy/area. CAUTION: in this dataset the global peak often sits at/near sample 0, so contiguous width50 can look small for some VEBs; use total samples_above_50%/80%peak, energy/area, broad elevated segments, and overall abnormal morphology together — a narrow global spike alone does not rule out VEB.
+3 = Fusion beat. Hybrid morphology between Normal and VEB; mixed early and mid-beat waveform shape. Fusion is heterogeneous — not only "early peak + later peak"; some are higher-energy mid-beat mixtures, some subtle.
+
+Signal representation: 187 normalized samples [0,1], cut near the R-peak (dominant QRS often in samples 0-20), followed by P/T-wave activity and zero-padded tails. Features: amplitude statistics, samples_above_50%/80%peak (total samples above threshold), contiguous_width50/80 around global peak, local peaks, 7 segment means/maxima, slopes, zero crossings, early(0-45)/middle(46-120)/late(121-186) energy shares, and condensed_profile_25 (25 equally spaced samples 0..186).
+
+Decision process (briefly per case):
+- Compare shape evidence against the labeled exemplars but do NOT require exact template matching; each class has diverse variants.
+- Prefer VEB for clearly broad/high-energy abnormal complexes; avoid VEB for low-energy narrow noisy beats.
+- Distinguish SVEB from Normal using subtle early/mid morphology; distinguish Fusion by mixed/intermediate morphology.
+- Use confidence conservatively (0.9+ only when very certain; ~0.5 for borderline).
+
+Return ONLY valid JSON, no markdown fences, no extra text:
+{"predictions":[{"case_id":"case_0001","predicted_class":0,"confidence":0.0,"reason":"short reason <=15 words"}]}
+Include EVERY case_id from the batch exactly once (check the count before answering). predicted_class in {0,1,2,3}; confidence in [0,1].
+
+
+Training-set reference ranges (25th / 50th / 75th percentiles; classes overlap, use as soft context, not cutoffs):
+- Normal: energy=6.27/8.99/15.65, area=17.34/24.26/36.24, above50=5/7/11, above80=3/4/5, argmax=0/0/86, zero_cross=5/5/9, later_peak=0.23/0.8/0.96
+- SVEB: energy=8.05/14.68/20.61, area=22.24/35.99/47.98, above50=5/11/17, above80=2/3/4, argmax=0/1/88, zero_cross=4/5/5, later_peak=0.31/0.6/0.93
+- VEB: energy=12.2/18.76/33.63, area=29.65/40.33/58.91, above50=8/13/52, above80=3/5/9, argmax=1/80/104, zero_cross=2/3/3, later_peak=0.31/0.49/0.81
+- Fusion: energy=6.94/8.01/8.99, area=16.9/18.65/20.69, above50=6/7/13, above80=2/3/4, argmax=0/0/1, zero_cross=3/5/5, later_peak=0.77/0.84/0.89
+
+LABELED EXAMPLE — class 0 (Normal): low-energy Normal variant with mild multi-peak/noisy baseline — still Normal (do not call SVEB/VEB on minor fluctuations)
+CASE train_example_0_a
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.08, std=0.14, energy=5.13, area=15.62
+  qrs_shape: samples_above_50%peak=5, samples_above_80%peak=4, contiguous_width50=2, contiguous_width80=2, peaks(idx:amp)=[31:0.27, 103:0.97, 107:0.10], later_peak=103:0.97
+  segments(mean): 0.14 0.17 0.10 0.09 0.15 0.00 0.00
+  segments(max):  1.00 0.27 0.12 0.13 0.97 0.06 0.00
+  slopes: max_up=+0.44@sample101, max_down=-0.68@sample1, zero_crossings=11
+  energy_share: early(0-45)=0.50, middle(46-120)=0.50, late(121-186)=0.00
+  condensed_profile_25=1.00, 0.05, 0.04, 0.11, 0.27, 0.14, 0.11, 0.12, 0.09, 0.08, 0.08, 0.11, 0.06, 0.12, 0.07, 0.03, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED EXAMPLE — class 0 (Normal): typical Normal with stronger R-peak/T-wave energy
+CASE train_example_0_b
+  amplitude: peak=1.00@sample74, min=0.00, mean=0.16, std=0.21, energy=12.83, area=30.26
+  qrs_shape: samples_above_50%peak=8, samples_above_80%peak=5, contiguous_width50=8, contiguous_width80=5, peaks(idx:amp)=[31:0.37, 74:1.00], later_peak=85:0.13
+  segments(mean): 0.31 0.33 0.28 0.33 0.01 0.00 0.00
+  segments(max):  0.49 0.37 0.62 1.00 0.07 0.00 0.00
+  slopes: max_up=+0.15@sample69, max_down=-0.26@sample77, zero_crossings=3
+  energy_share: early(0-45)=0.38, middle(46-120)=0.62, late(121-186)=0.00
+  condensed_profile_25=0.49, 0.27, 0.31, 0.32, 0.37, 0.34, 0.28, 0.25, 0.28, 0.58, 0.56, 0.12, 0.06, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED EXAMPLE — class 1 (Supraventricular ectopic (SVEB)): lower-energy, subtle SVEB overlapping Normal (abnormal early/mid shape despite modest energy)
+CASE train_example_1_c
+  amplitude: peak=1.00@sample90, min=0.00, mean=0.13, std=0.18, energy=9.34, area=25.17
+  qrs_shape: samples_above_50%peak=8, samples_above_80%peak=5, contiguous_width50=5, contiguous_width80=3, peaks(idx:amp)=[1:0.92, 32:0.29, 72:0.33, 90:1.00], later_peak=100:0.14
+  segments(mean): 0.22 0.20 0.22 0.35 0.05 0.00 0.00
+  segments(max):  0.92 0.29 0.30 1.00 0.14 0.00 0.00
+  slopes: max_up=+0.20@sample86, max_down=-0.54@sample91, zero_crossings=5
+  energy_share: early(0-45)=0.34, middle(46-120)=0.66, late(121-186)=0.00
+  condensed_profile_25=0.83, 0.15, 0.14, 0.13, 0.26, 0.22, 0.20, 0.19, 0.22, 0.29, 0.20, 0.38, 0.00, 0.14, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED EXAMPLE — class 1 (Supraventricular ectopic (SVEB)): higher-energy SVEB: narrow QRS spike with elevated multiple early/mid components; not every SVEB has high energy
+CASE train_example_1_d
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.26, std=0.21, energy=20.99, area=49.53
+  qrs_shape: samples_above_50%peak=23, samples_above_80%peak=3, contiguous_width50=2, contiguous_width80=2, peaks(idx:amp)=[38:0.60, 89:0.91, 122:0.60], later_peak=89:0.91
+  segments(mean): 0.30 0.46 0.32 0.34 0.37 0.21 0.00
+  segments(max):  1.00 0.60 0.35 0.91 0.54 0.60 0.00
+  slopes: max_up=+0.23@sample87, max_down=-0.63@sample1, zero_crossings=7
+  energy_share: early(0-45)=0.40, middle(46-120)=0.47, late(121-186)=0.14
+  condensed_profile_25=1.00, 0.20, 0.33, 0.32, 0.49, 0.58, 0.33, 0.31, 0.33, 0.33, 0.33, 0.36, 0.15, 0.34, 0.33, 0.46, 0.53, 0.30, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED EXAMPLE — class 2 (Ventricular ectopic (VEB)): wide-complex VEB: many samples above 50%/80% peak, large energy/area and broad early deflection
+CASE train_example_2_e
+  amplitude: peak=1.00@sample86, min=0.00, mean=0.34, std=0.33, energy=42.19, area=63.42
+  qrs_shape: samples_above_50%peak=92, samples_above_80%peak=14, contiguous_width50=82, contiguous_width80=4, peaks(idx:amp)=[25:0.85, 86:1.00], later_peak=97:0.56
+  segments(mean): 0.54 0.72 0.61 0.64 0.11 0.00 0.00
+  segments(max):  0.80 0.85 0.63 1.00 0.56 0.00 0.00
+  slopes: max_up=+0.12@sample1, max_down=-0.56@sample100, zero_crossings=2
+  energy_share: early(0-45)=0.49, middle(46-120)=0.51, late(121-186)=0.00
+  condensed_profile_25=0.00, 0.51, 0.74, 0.83, 0.76, 0.63, 0.59, 0.60, 0.62, 0.60, 0.60, 0.95, 0.55, 0.14, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED EXAMPLE — class 2 (Ventricular ectopic (VEB)): VEB whose global peak is narrow/early (contiguous width small) but total energy/area and abnormal plateau still favor VEB — width50 alone can mislead
+CASE train_example_2_f
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.17, std=0.19, energy=12.23, area=32.61
+  qrs_shape: samples_above_50%peak=5, samples_above_80%peak=3, contiguous_width50=5, contiguous_width80=3, peaks(idx:amp)=[49:0.37, 57:0.37], later_peak=49:0.37
+  segments(mean): 0.31 0.17 0.35 0.30 0.22 0.00 0.00
+  segments(max):  1.00 0.36 0.37 0.33 0.31 0.00 0.00
+  slopes: max_up=+0.05@sample32, max_down=-0.31@sample113, zero_crossings=5
+  energy_share: early(0-45)=0.42, middle(46-120)=0.58, late(121-186)=0.00
+  condensed_profile_25=1.00, 0.22, 0.10, 0.02, 0.10, 0.31, 0.36, 0.36, 0.35, 0.33, 0.31, 0.31, 0.30, 0.29, 0.30, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED EXAMPLE — class 3 (Fusion): Fusion pattern A: early sharp QRS plus distinct later peak (like the classic fused beat)
+CASE train_example_3_g
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.10, std=0.17, energy=7.34, area=18.77
+  qrs_shape: samples_above_50%peak=6, samples_above_80%peak=3, contiguous_width50=3, contiguous_width80=2, peaks(idx:amp)=[30:0.37, 49:0.32, 64:0.90, 70:0.13], later_peak=64:0.90
+  segments(mean): 0.20 0.28 0.28 0.02 0.00 0.00 0.00
+  segments(max):  1.00 0.37 0.90 0.11 0.00 0.00 0.00
+  slopes: max_up=+0.27@sample62, max_down=-0.39@sample65, zero_crossings=5
+  energy_share: early(0-45)=0.58, middle(46-120)=0.42, late(121-186)=0.00
+  condensed_profile_25=1.00, 0.09, 0.06, 0.22, 0.37, 0.23, 0.28, 0.21, 0.43, 0.12, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED EXAMPLE — class 3 (Fusion): Fusion pattern B: higher-energy mixture with different peak timing/mid-beat activity
+CASE train_example_3_h
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.12, std=0.19, energy=9.67, area=22.63
+  qrs_shape: samples_above_50%peak=13, samples_above_80%peak=1, contiguous_width50=2, contiguous_width80=1, peaks(idx:amp)=[29:0.31, 59:0.78], later_peak=59:0.78
+  segments(mean): 0.28 0.24 0.43 0.01 0.00 0.00 0.00
+  segments(max):  1.00 0.31 0.78 0.06 0.00 0.00 0.00
+  slopes: max_up=+0.10@sample55, max_down=-0.36@sample1, zero_crossings=1
+  energy_share: early(0-45)=0.41, middle(46-120)=0.59, late(121-186)=0.00
+  condensed_profile_25=1.00, 0.19, 0.20, 0.24, 0.28, 0.21, 0.21, 0.45, 0.62, 0.09, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+Now classify the following 8 blind cases independently and return ONLY the JSON object:
+
+CASE case_0017
+  amplitude: peak=1.00@sample5, min=0.00, mean=0.13, std=0.22, energy=12.57, area=24.83
+  qrs_shape: samples_above_50%peak=12, samples_above_80%peak=9, contiguous_width50=8, contiguous_width80=7, peaks(idx:amp)=[5:1.00, 75:0.99], later_peak=75:0.99
+  segments(mean): 0.42 0.14 0.24 0.26 0.00 0.00 0.00
+  segments(max):  1.00 0.23 0.30 0.99 0.00 0.00 0.00
+  slopes: max_up=+0.32@sample73, max_down=-0.37@sample75, zero_crossings=3
+  energy_share: early(0-45)=0.63, middle(46-120)=0.37, late(121-186)=0.00
+  condensed_profile_25=0.88, 0.46, 0.08, 0.01, 0.13, 0.22, 0.22, 0.25, 0.25, 0.24, 0.27, 0.24, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+CASE case_0018
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.29, std=0.15, energy=19.78, area=53.76
+  qrs_shape: samples_above_50%peak=10, samples_above_80%peak=7, contiguous_width50=7, contiguous_width80=6, peaks(idx:amp)=[148:0.37, 164:0.82], later_peak=164:0.82
+  segments(mean): 0.46 0.11 0.26 0.27 0.28 0.30 0.34
+  segments(max):  1.00 0.25 0.27 0.28 0.29 0.37 0.82
+  slopes: max_up=+0.27@sample162, max_down=-0.34@sample165, zero_crossings=2
+  energy_share: early(0-45)=0.35, middle(46-120)=0.28, late(121-186)=0.37
+  condensed_profile_25=1.00, 0.33, 0.20, 0.12, 0.04, 0.15, 0.25, 0.26, 0.26, 0.26, 0.27, 0.27, 0.27, 0.27, 0.28, 0.28, 0.29, 0.29, 0.29, 0.37, 0.30, 0.64, 0.30, 0.29, 0.30
+
+CASE case_0019
+  amplitude: peak=1.00@sample1, min=0.00, mean=0.15, std=0.22, energy=13.73, area=28.24
+  qrs_shape: samples_above_50%peak=10, samples_above_80%peak=6, contiguous_width50=7, contiguous_width80=5, peaks(idx:amp)=[57:0.40, 73:0.93, 79:0.25], later_peak=73:0.93
+  segments(mean): 0.36 0.26 0.34 0.23 0.00 0.00 0.00
+  segments(max):  1.00 0.38 0.40 0.93 0.00 0.00 0.00
+  slopes: max_up=+0.25@sample71, max_down=-0.32@sample74, zero_crossings=3
+  energy_share: early(0-45)=0.57, middle(46-120)=0.43, late(121-186)=0.00
+  condensed_profile_25=0.99, 0.30, 0.05, 0.03, 0.31, 0.37, 0.32, 0.37, 0.30, 0.32, 0.17, 0.24, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+CASE case_0020
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.08, std=0.15, energy=5.64, area=15.11
+  qrs_shape: samples_above_50%peak=7, samples_above_80%peak=4, contiguous_width50=3, contiguous_width80=2, peaks(idx:amp)=[129:0.96], later_peak=129:0.96
+  segments(mean): 0.17 0.05 0.05 0.07 0.09 0.17 0.00
+  segments(max):  1.00 0.08 0.07 0.08 0.12 0.96 0.00
+  slopes: max_up=+0.25@sample127, max_down=-0.39@sample1, zero_crossings=5
+  energy_share: early(0-45)=0.42, middle(46-120)=0.07, late(121-186)=0.50
+  condensed_profile_25=1.00, 0.05, 0.02, 0.00, 0.08, 0.06, 0.06, 0.06, 0.05, 0.06, 0.06, 0.07, 0.07, 0.08, 0.11, 0.09, 0.14, 0.19, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+CASE case_0021
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.06, std=0.14, energy=4.63, area=11.60
+  qrs_shape: samples_above_50%peak=5, samples_above_80%peak=2, contiguous_width50=2, contiguous_width80=1, peaks(idx:amp)=[55:0.94], later_peak=55:0.94
+  segments(mean): 0.18 0.10 0.21 0.00 0.00 0.00 0.00
+  segments(max):  1.00 0.17 0.94 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.30@sample53, max_down=-0.45@sample1, zero_crossings=5
+  energy_share: early(0-45)=0.47, middle(46-120)=0.53, late(121-186)=0.00
+  condensed_profile_25=1.00, 0.11, 0.08, 0.02, 0.15, 0.14, 0.15, 0.77, 0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+CASE case_0022
+  amplitude: peak=1.00@sample95, min=0.00, mean=0.09, std=0.17, energy=6.64, area=16.34
+  qrs_shape: samples_above_50%peak=7, samples_above_80%peak=5, contiguous_width50=4, contiguous_width80=3, peaks(idx:amp)=[95:1.00], later_peak=103:0.06
+  segments(mean): 0.17 0.08 0.11 0.25 0.07 0.00 0.00
+  segments(max):  0.96 0.14 0.13 1.00 0.89 0.00 0.00
+  slopes: max_up=+0.22@sample92, max_down=-0.50@sample96, zero_crossings=9
+  energy_share: early(0-45)=0.36, middle(46-120)=0.64, late(121-186)=0.00
+  condensed_profile_25=0.93, 0.07, 0.05, 0.01, 0.12, 0.13, 0.10, 0.10, 0.11, 0.13, 0.17, 0.11, 0.70, 0.06, 0.04, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+CASE case_0023
+  amplitude: peak=1.00@sample45, min=0.00, mean=0.10, std=0.19, energy=8.52, area=18.71
+  qrs_shape: samples_above_50%peak=5, samples_above_80%peak=4, contiguous_width50=3, contiguous_width80=2, peaks(idx:amp)=[26:0.41, 45:1.00, 52:0.26], later_peak=53:0.00
+  segments(mean): 0.35 0.39 0.06 0.00 0.00 0.00 0.00
+  segments(max):  0.95 1.00 0.33 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.35@sample43, max_down=-0.67@sample45, zero_crossings=5
+  energy_share: early(0-45)=0.95, middle(46-120)=0.05, late(121-186)=0.00
+  condensed_profile_25=0.91, 0.27, 0.33, 0.39, 0.29, 0.26, 0.17, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+CASE case_0024
+  amplitude: peak=1.00@sample110, min=0.00, mean=0.19, std=0.18, energy=12.83, area=35.58
+  qrs_shape: samples_above_50%peak=9, samples_above_80%peak=4, contiguous_width50=4, contiguous_width80=2, peaks(idx:amp)=[8:0.53, 110:1.00], later_peak=134:0.26
+  segments(mean): 0.31 0.15 0.26 0.26 0.36 0.12 0.00
+  segments(max):  0.88 0.24 0.26 0.27 1.00 0.26 0.00
+  slopes: max_up=+0.26@sample108, max_down=-0.38@sample111, zero_crossings=3
+  energy_share: early(0-45)=0.34, middle(46-120)=0.59, late(121-186)=0.07
+  condensed_profile_25=0.88, 0.52, 0.06, 0.00, 0.15, 0.23, 0.24, 0.25, 0.25, 0.26, 0.26, 0.26, 0.27, 0.28, 0.77, 0.25, 0.22, 0.25, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+Return ONLY JSON now; include all 8 case_ids exactly once.

@@ -1,0 +1,67 @@
+{
+  "batch_index": 1,
+  "cases": [
+    "case_0009",
+    "case_0010",
+    "case_0011",
+    "case_0012",
+    "case_0013",
+    "case_0014",
+    "case_0015",
+    "case_0016"
+  ],
+  "predictions": {
+    "case_0009": {
+      "predicted_class": 0,
+      "confidence": 0.72,
+      "reason": "Narrow QRS, normal morphology; late sharp peak likely adjacent normal beat."
+    },
+    "case_0010": {
+      "predicted_class": 2,
+      "confidence": 0.68,
+      "reason": "Wide QRS width 10 samples with broad early deflection; consistent VEB."
+    },
+    "case_0011": {
+      "predicted_class": 1,
+      "confidence": 0.62,
+      "reason": "Narrow but complex multi-peaked morphology with elevated energy; favors SVEB."
+    },
+    "case_0012": {
+      "predicted_class": 1,
+      "confidence": 0.6,
+      "reason": "Narrow/moderate QRS with sustained abnormal activity and SVEB-like energy."
+    },
+    "case_0013": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Two-component hybrid waveform matching fusion pattern."
+    },
+    "case_0014": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Early dominant peak with secondary mid-beat component; hybrid fusion morphology."
+    },
+    "case_0015": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Wide bizarre QRS width 10 with broad early deflection; VEB."
+    },
+    "case_0016": {
+      "predicted_class": 2,
+      "confidence": 0.88,
+      "reason": "Broad sustained wide-complex waveform, high energy/area; VEB."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9296,
+    "output": 310,
+    "reasoning": 15331
+  },
+  "cost": 0.0,
+  "time_sec": 98.02029633522034,
+  "sessions": [
+    "ses_d651bf8d4ffeC3jsDN5BREpnUq"
+  ]
+}

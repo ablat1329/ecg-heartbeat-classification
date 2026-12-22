@@ -1,0 +1,68 @@
+{
+  "batch_index": 17,
+  "cases": [
+    "case_0137",
+    "case_0138",
+    "case_0139",
+    "case_0140",
+    "case_0141",
+    "case_0142",
+    "case_0143",
+    "case_0144"
+  ],
+  "predictions": {
+    "case_0137": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Both retrievals strongly VEB; broad early peak and late dominant wave"
+    },
+    "case_0138": {
+      "predicted_class": 0,
+      "confidence": 0.91,
+      "reason": "Both retrievals favor Normal; low-energy narrow beat"
+    },
+    "case_0139": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Both retrievals strongly Normal; modest narrow structured complex"
+    },
+    "case_0140": {
+      "predicted_class": 3,
+      "confidence": 0.95,
+      "reason": "Both retrievals unanimously Fusion; early sharp plus later dominant peak"
+    },
+    "case_0141": {
+      "predicted_class": 2,
+      "confidence": 0.97,
+      "reason": "Both channels unanimous VEB; broad high-energy complex"
+    },
+    "case_0142": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Both channels unanimous VEB; early peak with late wave"
+    },
+    "case_0143": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Both retrievals strongly Normal; modest narrow beat"
+    },
+    "case_0144": {
+      "predicted_class": 0,
+      "confidence": 0.62,
+      "reason": "Waveform retrieval favors Normal; high-energy multi-peaked BBB-like complex"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4884,
+    "output": 290,
+    "reasoning": 1050
+  },
+  "cost": 0.0,
+  "time_sec": 6.238202095031738,
+  "sessions": [
+    "ses_d64d772c0ffezNO9Fh087JNIZh"
+  ],
+  "prompt_chars": 31690
+}

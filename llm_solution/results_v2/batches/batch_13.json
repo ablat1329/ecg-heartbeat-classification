@@ -1,0 +1,68 @@
+{
+  "batch_index": 13,
+  "cases": [
+    "case_0105",
+    "case_0106",
+    "case_0107",
+    "case_0108",
+    "case_0109",
+    "case_0110",
+    "case_0111",
+    "case_0112"
+  ],
+  "predictions": {
+    "case_0105": {
+      "predicted_class": 0,
+      "confidence": 0.6,
+      "reason": "Low-energy dual-peak profile matches Normal exemplar variant"
+    },
+    "case_0106": {
+      "predicted_class": 2,
+      "confidence": 0.5,
+      "reason": "Broad elevated complex, high area and high above50/80 samples"
+    },
+    "case_0107": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Early sharp peak plus distinct later peak, fusion pattern A"
+    },
+    "case_0108": {
+      "predicted_class": 3,
+      "confidence": 0.55,
+      "reason": "Clean early spike with separate sharp later peak, fused morphology"
+    },
+    "case_0109": {
+      "predicted_class": 3,
+      "confidence": 0.45,
+      "reason": "Low-energy early deflection plus separate mid spike, mixed morphology"
+    },
+    "case_0110": {
+      "predicted_class": 2,
+      "confidence": 0.5,
+      "reason": "Wide sustained plateau, high area, few zero crossings, abnormal repolarization"
+    },
+    "case_0111": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Near-identical to low-energy SVEB exemplar with late peak"
+    },
+    "case_0112": {
+      "predicted_class": 3,
+      "confidence": 0.8,
+      "reason": "Early spike plus later mid-peak mixture matching fusion pattern B"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 11844,
+    "output": 298,
+    "reasoning": 4784
+  },
+  "cost": 0.0,
+  "time_sec": 69.09859299659729,
+  "sessions": [
+    "ses_d64fe14bbffezErEr1ckyE7VbB"
+  ],
+  "prompt_chars": 16241
+}

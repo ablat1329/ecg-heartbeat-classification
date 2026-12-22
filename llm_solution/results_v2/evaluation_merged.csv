@@ -1,0 +1,161 @@
+case_id,test_filtered_index,true_class,true_label,predicted_class,confidence,reason,valid,correct
+case_0001,18602,1,Supraventricular ectopic (SVEB),3,0.56,Low-energy early plus distinct later peak; mixed morphology suggests Fusion,1,0
+case_0002,19592,2,Ventricular ectopic (VEB),1,0.62,"Early spike, mid plateau and late peak resemble subtle SVEB",1,0
+case_0003,3073,0,Normal,0,0.58,Very low-energy noisy multi-peak baseline; Normal variant,1,1
+case_0004,18538,1,Supraventricular ectopic (SVEB),1,0.78,High-energy narrow multiple early/mid components like SVEB,1,1
+case_0005,20215,3,Fusion,0,0.57,Low-energy mildly noisy multi-peak trace; Normal variant,1,0
+case_0006,12879,0,Normal,3,0.54,Sparse early spike plus distinct late peak; subtle Fusion,1,0
+case_0007,19118,2,Ventricular ectopic (VEB),2,0.66,"Broad sustained elevated plateau, high area, low zero-crossings: VEB",1,1
+case_0008,19230,2,Ventricular ectopic (VEB),2,0.64,Broad high early QRS with elevated plateau and late peak: VEB,1,1
+case_0009,19309,2,Ventricular ectopic (VEB),0,0.48,Low-energy multi-peak narrow complex resembles Normal variant.,1,0
+case_0010,19521,2,Ventricular ectopic (VEB),2,0.65,Broad high-energy complex with elevated plateau and abnormal repolarization.,1,1
+case_0011,6013,0,Normal,1,0.75,"Multiple narrow early/mid peaks, high-energy SVEB-like morphology.",1,0
+case_0012,18766,2,Ventricular ectopic (VEB),1,0.55,Early sharp peak plus narrow QRS resembles SVEB exemplar.,1,0
+case_0013,20236,3,Fusion,3,0.7,"Early sharp QRS plus distinct later peak, fusion pattern.",1,1
+case_0014,20154,3,Fusion,3,0.5,"Subtle early-plus-later sharp peak, low-energy fusion pattern.",1,1
+case_0015,20142,3,Fusion,2,0.7,Broad elevated early deflection with wide high-energy complex.,1,0
+case_0016,6074,0,Normal,2,0.85,Very broad high-energy plateau with wide abnormal complex.,1,0
+case_0017,19459,2,Ventricular ectopic (VEB),1,0.58,Early and late high peaks with elevated plateau; SVEB abnormal morphology.,1,0
+case_0018,19114,2,Ventricular ectopic (VEB),2,0.88,"Broad elevated plateau across beat, high energy/area, late abnormal peak.",1,1
+case_0019,20279,3,Fusion,1,0.56,Early sharp peak plus late high peak and plateau; SVEB variant.,1,0
+case_0020,18341,1,Supraventricular ectopic (SVEB),0,0.66,Low-energy two-peak beat resembles Normal exemplar; no broad abnormality.,1,0
+case_0021,18328,1,Supraventricular ectopic (SVEB),3,0.6,Early sharp QRS plus distinct later peak; low-energy fusion pattern.,1,0
+case_0022,18375,1,Supraventricular ectopic (SVEB),0,0.72,Low-energy two-peak variant matches Normal exemplar; narrow baseline.,1,0
+case_0023,18360,1,Supraventricular ectopic (SVEB),3,0.54,Mixed early and mid-beat elevated complex; subtle fusion morphology.,1,0
+case_0024,18985,2,Ventricular ectopic (VEB),2,0.82,"Broad high-area plateau with late peak, low zero-crossings; VEB.",1,1
+case_0025,20281,3,Fusion,0,0.78,"Very low energy, flat trace; low-amplitude Normal variant.",1,0
+case_0026,20214,3,Fusion,3,0.9,Classic Fusion pattern: early sharp QRS plus later peak.,1,1
+case_0027,19563,2,Ventricular ectopic (VEB),2,0.85,Broad elevated complex with high energy and area; VEB.,1,1
+case_0028,18471,1,Supraventricular ectopic (SVEB),0,0.52,Multi-peaked moderate-energy waveform resembling Normal variant.,1,0
+case_0029,20176,3,Fusion,3,0.9,Classic Fusion early-spike plus later-peak morphology.,1,1
+case_0030,20273,3,Fusion,3,0.88,Fusion pattern with early spike and distinct mid-beat peak.,1,1
+case_0031,18625,1,Supraventricular ectopic (SVEB),2,0.93,Very broad high-energy complex with wide high-amplitude plateau; VEB.,1,0
+case_0032,19643,2,Ventricular ectopic (VEB),3,0.72,Early sharp QRS plus distinct later peak; Fusion morphology.,1,0
+case_0033,20225,3,Fusion,3,0.84,"Early sharp peak plus distinct later mid-beat peak, subtle hybrid morphology",1,1
+case_0034,18261,1,Supraventricular ectopic (SVEB),1,0.78,"Narrow spike with elevated multiple early-mid components, moderate-high energy",1,1
+case_0035,19030,2,Ventricular ectopic (VEB),2,0.97,"Very broad high-energy plateau with many samples above thresholds, classic VEB",1,1
+case_0036,4750,0,Normal,0,0.68,"Low-energy narrow dual-peak morphology, closely resembles Normal exemplar",1,1
+case_0037,20282,3,Fusion,3,0.84,"Early sharp QRS with distinct later peak, classic Fusion pattern A",1,1
+case_0038,20164,3,Fusion,0,0.9,"Very low-energy narrow beat with only minor fluctuation, Normal variant",1,0
+case_0039,20199,3,Fusion,3,0.88,"Early spike plus later peak with intermediate activity, matches Fusion exemplar",1,1
+case_0040,17803,0,Normal,1,0.77,High-energy narrow QRS with elevated multiple early and mid components,1,0
+case_0041,18699,2,Ventricular ectopic (VEB),2,0.72,"High energy/area, low zero-crossings, broad abnormal complex; favors VEB",1,1
+case_0042,18142,1,Supraventricular ectopic (SVEB),3,0.76,"Classic two-peak fusion morphology, low energy/area matching fusion",1,0
+case_0043,18497,1,Supraventricular ectopic (SVEB),3,0.78,"Early sharp plus later peak, low-energy fusion morphology",1,0
+case_0044,20047,2,Ventricular ectopic (VEB),2,0.95,Very high energy/area with broad plateau; clear VEB,1,1
+case_0045,14259,0,Normal,0,0.7,Low-energy multi-peaked narrow variant; matches Normal exemplar,1,1
+case_0046,19286,2,Ventricular ectopic (VEB),0,0.64,Usual narrow P-QRS-T pattern resembling Normal exemplar,1,0
+case_0047,6098,0,Normal,0,0.95,Low-energy multi-peaked noisy variant; matches Normal exemplar a,1,1
+case_0048,16664,0,Normal,0,0.56,"Low-energy narrow multi-component beat; mild fluctuations, favors Normal",1,1
+case_0049,18495,1,Supraventricular ectopic (SVEB),1,0.68,"High-energy narrow early spike with multiple mid components, SVEB-like",1,1
+case_0050,19681,2,Ventricular ectopic (VEB),2,0.56,Broad early complex with abnormal plateau and high later peak,1,1
+case_0051,20144,3,Fusion,3,0.9,"Early sharp QRS plus distinct later peak, classic fusion morphology",1,1
+case_0052,18815,2,Ventricular ectopic (VEB),2,0.95,"Wide high-energy complex with prolonged elevated segment, clearly VEB",1,1
+case_0053,18214,1,Supraventricular ectopic (SVEB),0,0.6,"Low-energy narrow beat with modest morphology, consistent with normal",1,0
+case_0054,20231,3,Fusion,3,0.66,"Early spike with mid plateau and later peak, mixed fusion shape",1,1
+case_0055,20267,3,Fusion,3,0.9,"Early sharp QRS plus distinct later peak, fusion pattern",1,1
+case_0056,19490,2,Ventricular ectopic (VEB),3,0.55,"Early peak with mixed mid-beat humps, subtle fusion variant",1,0
+case_0057,19706,2,Ventricular ectopic (VEB),2,0.98,"Very broad high-energy plateau, huge area, fits VEB",1,1
+case_0058,15399,0,Normal,2,0.62,"Broad elevated early/mid hump with low zero-cross, VEB-like",1,0
+case_0059,14459,0,Normal,3,0.72,"Early sharp spike plus distinct late peak, fusion pattern",1,0
+case_0060,19078,2,Ventricular ectopic (VEB),1,0.78,"Narrow late QRS with elevated early/mid plateau, SVEB-like",1,0
+case_0061,12393,0,Normal,0,0.93,"Typical normal R/T morphology, matches normal exemplar",1,1
+case_0062,20204,3,Fusion,3,0.97,Classic early spike plus late peak fusion exemplar,1,1
+case_0063,18133,1,Supraventricular ectopic (SVEB),0,0.62,"Low-energy multi-peaked variant, normal per low-energy guidance",1,0
+case_0064,18652,1,Supraventricular ectopic (SVEB),1,0.66,"High-energy elevated early/mid components, SVEB morphology",1,1
+case_0065,20123,3,Fusion,3,0.9,Early QRS plus distinct later 0.98 peak matches Fusion pattern A,1,1
+case_0066,20190,3,Fusion,3,0.82,"High early peak, high above50 count, mid-beat mixture matches Fusion B",1,1
+case_0067,5617,0,Normal,0,0.68,"Low-energy noisy multi-peak Normal variant, matches Normal example",1,1
+case_0068,20202,3,Fusion,0,0.78,"Very low-energy narrow beat, flat tail, low-amplitude Normal",1,0
+case_0069,18299,1,Supraventricular ectopic (SVEB),1,0.84,Elevated early/mid components with zero_cross 5 matches high-energy SVEB,1,1
+case_0070,18304,1,Supraventricular ectopic (SVEB),0,0.58,"Smooth narrow beat with later peak, zero_cross 1, Normal-like",1,0
+case_0071,8941,0,Normal,0,0.58,"Low-energy multi-peak noisy baseline, Normal variant like example",1,1
+case_0072,18395,1,Supraventricular ectopic (SVEB),0,0.76,"Tiny single spike, minimal energy/area, low-amplitude Normal",1,0
+case_0073,18961,2,Ventricular ectopic (VEB),1,0.72,"High-energy narrow spike with elevated mid/late components, SVEB-like",1,0
+case_0074,20141,3,Fusion,3,0.8,"Early sharp QRS plus distinct later peak, classic fusion hybrid",1,1
+case_0075,18377,1,Supraventricular ectopic (SVEB),1,0.78,"High energy, narrow early spike, elevated mid components like SVEB",1,1
+case_0076,18041,0,Normal,0,0.8,"Single R-peak near sample75 with modest T-wave, typical Normal",1,1
+case_0077,18455,1,Supraventricular ectopic (SVEB),1,0.78,Near-identical to high-energy SVEB exemplar with mid/late elevations,1,1
+case_0078,6842,0,Normal,2,0.95,"Very broad high-energy complex, huge area and width, unambiguous VEB",1,0
+case_0079,20173,3,Fusion,3,0.85,"Early sharp peak plus second peak at ~66, matches Fusion A",1,1
+case_0080,20147,3,Fusion,3,0.6,"Low-energy early spike with separate prominent later peak, fusion-like",1,1
+case_0081,18252,1,Supraventricular ectopic (SVEB),1,0.5,Two sharp peaks with elevated mid plateau like SVEB exemplar,1,1
+case_0082,20263,3,Fusion,3,0.6,"Early spike plus later broad peak, matches Fusion pattern B",1,1
+case_0083,13974,0,Normal,2,0.85,"Broad sustained high-energy plateau across whole segment, likely VEB",1,0
+case_0084,20178,3,Fusion,3,0.7,"Early sharp QRS plus distinct later peak, classic Fusion pattern",1,1
+case_0085,20124,3,Fusion,2,0.9,Extremely broad high-energy abnormal complex with large area,1,0
+case_0086,20234,3,Fusion,0,0.6,"Moderate narrow beat with early hump, resembles Normal with T wave",1,0
+case_0087,18118,1,Supraventricular ectopic (SVEB),1,0.45,Elevated mid plateau and late sharp peak similar to SVEB exemplar,1,1
+case_0088,19822,2,Ventricular ectopic (VEB),0,0.75,Very low-energy narrow single beat with minor baseline variation,1,0
+case_0089,20175,3,Fusion,3,0.85,"Early spike plus distinct later mid peak, matches Fusion pattern B",1,1
+case_0090,12631,0,Normal,0,0.75,"Low-energy noisy narrow beat with minor fluctuations, Normal variant",1,1
+case_0091,15875,0,Normal,0,0.7,Low-energy early spike plus late peak resembling Normal exemplar,1,1
+case_0092,18235,1,Supraventricular ectopic (SVEB),2,0.95,"Broad high-energy wide complex, many samples above thresholds",1,0
+case_0093,18767,2,Ventricular ectopic (VEB),1,0.55,"Double dominant early/late peaks with elevated mid plateau, SVEB-like",1,0
+case_0094,18212,1,Supraventricular ectopic (SVEB),1,0.85,"Early sharp peak plus late dominant peak, matches SVEB exemplars",1,1
+case_0095,18563,1,Supraventricular ectopic (SVEB),2,0.95,Very broad high-energy complex with wide elevated plateau,1,0
+case_0096,18128,1,Supraventricular ectopic (SVEB),1,0.85,"Early peak with elevated mid components and late peak, SVEB morphology",1,1
+case_0097,20207,3,Fusion,0,0.68,"Typical mid-window QRS and T-wave energy, matches Normal exemplar",1,0
+case_0098,19638,2,Ventricular ectopic (VEB),2,0.97,"Broad high-energy plateau with long width50, classic VEB",1,1
+case_0099,18401,1,Supraventricular ectopic (SVEB),1,0.48,Low-energy bimodal early-plus-mid shape resembling subtle SVEB exemplar,1,1
+case_0100,3991,0,Normal,3,0.88,"Early sharp QRS plus distinct late peak, classic Fusion pattern",1,0
+case_0101,1576,0,Normal,1,0.67,"High-energy sustained elevated baseline with narrow spike, SVEB-like",1,0
+case_0102,18143,1,Supraventricular ectopic (SVEB),2,0.83,"Sustained broad elevated plateau, very high area, low zero crossings",1,0
+case_0103,16454,0,Normal,0,0.74,"Low-energy Normal variant with late peak, matches low-amplitude exemplar",1,1
+case_0104,19272,2,Ventricular ectopic (VEB),3,0.56,"Mixed broad early and mid-beat components, hybrid Fusion morphology",1,0
+case_0105,4336,0,Normal,0,0.6,Low-energy dual-peak profile matches Normal exemplar variant,1,1
+case_0106,19629,2,Ventricular ectopic (VEB),2,0.5,"Broad elevated complex, high area and high above50/80 samples",1,1
+case_0107,20194,3,Fusion,3,0.7,"Early sharp peak plus distinct later peak, fusion pattern A",1,1
+case_0108,7324,0,Normal,3,0.55,"Clean early spike with separate sharp later peak, fused morphology",1,0
+case_0109,18346,1,Supraventricular ectopic (SVEB),3,0.45,"Low-energy early deflection plus separate mid spike, mixed morphology",1,0
+case_0110,19043,2,Ventricular ectopic (VEB),2,0.5,"Wide sustained plateau, high area, few zero crossings, abnormal repolarization",1,1
+case_0111,18339,1,Supraventricular ectopic (SVEB),1,0.85,Near-identical to low-energy SVEB exemplar with late peak,1,1
+case_0112,20137,3,Fusion,3,0.8,Early spike plus later mid-peak mixture matching fusion pattern B,1,1
+case_0113,5357,0,Normal,0,0.95,Matches low-energy Normal variant with late peak and mild noise,1,1
+case_0114,18890,2,Ventricular ectopic (VEB),2,0.62,Broad plateau with high energy/area and abnormal late spike,1,1
+case_0115,18996,2,Ventricular ectopic (VEB),2,0.7,Broad elevated complex with high energy and abnormal dual spikes,1,1
+case_0116,18319,1,Supraventricular ectopic (SVEB),1,0.82,Elevated early/mid components resemble high-energy SVEB morphology,1,1
+case_0117,14554,0,Normal,0,0.85,Normal-type morphology with expected late peak timing and low energy,1,1
+case_0118,20200,3,Fusion,3,0.9,"Early sharp peak plus distinct mid-beat peak, classic fusion pattern",1,1
+case_0119,18225,1,Supraventricular ectopic (SVEB),3,0.78,Early sharp peak and distinct later peak with low-energy fusion shape,1,0
+case_0120,326,0,Normal,0,0.8,Normal variant with expected late peak timing and modest energy,1,1
+case_0121,20094,2,Ventricular ectopic (VEB),2,0.6,"Broad elevated plateau, low zero crossings, late high peak",1,1
+case_0122,18541,1,Supraventricular ectopic (SVEB),1,0.55,Early spike plus multi-peak mid elevation like SVEB exemplar,1,1
+case_0123,20027,2,Ventricular ectopic (VEB),3,0.55,Low-energy early spike with secondary mid peak,1,0
+case_0124,18616,1,Supraventricular ectopic (SVEB),1,0.5,High-energy multi-component elevated complex similar to SVEB exemplar,1,1
+case_0125,20203,3,Fusion,3,0.75,Low-energy early QRS plus distinct later peak,1,1
+case_0126,18416,1,Supraventricular ectopic (SVEB),1,0.55,Low-energy multi-peak beat matching subtle SVEB exemplar,1,1
+case_0127,17205,0,Normal,1,0.58,Multi-component elevated morphology centered in SVEB ranges,1,0
+case_0128,18745,2,Ventricular ectopic (VEB),2,0.93,Wide broad high-energy complex with low zero crossings,1,1
+case_0129,20170,3,Fusion,3,0.85,Early sharp peak plus distinct later peak matches fusion exemplar A,1,1
+case_0130,15131,0,Normal,0,0.55,Low-energy noisy two-peak variant resembling Normal example with tall late peak,1,1
+case_0131,251,0,Normal,1,0.55,"Early spike plus late main peak and elevated mid, matching SVEB exemplar",1,0
+case_0132,18353,1,Supraventricular ectopic (SVEB),1,0.8,"High-energy narrow spike with multiple elevated components, matches high-energy SVEB",1,1
+case_0133,20253,3,Fusion,3,0.7,"Early QRS with distinct later peak and intermediate plateau, fusion morphology",1,1
+case_0134,18971,2,Ventricular ectopic (VEB),0,0.4,"Low-energy multi-peaked variant within Normal energy/area range, absent VEB breadth",1,0
+case_0135,7199,0,Normal,2,0.55,Broad high-energy plateau with abnormal secondary peaks and low zero crossings,1,0
+case_0136,19477,2,Ventricular ectopic (VEB),2,0.95,"Very wide, high-energy broad complex with large area matching VEB exemplar",1,1
+case_0137,19401,2,Ventricular ectopic (VEB),2,0.62,"High energy/area, broad elevated late segment with large late peak",1,1
+case_0138,16231,0,Normal,0,0.55,"Low-energy noisy variant, narrow peaks resembling Normal late-peak example",1,1
+case_0139,10365,0,Normal,3,0.55,"Early sharp complex plus distinct late peak, Fusion pattern A",1,0
+case_0140,20276,3,Fusion,3,0.9,Nearly identical to Fusion exemplar early spike plus later peak,1,1
+case_0141,18919,2,Ventricular ectopic (VEB),2,0.95,"Very broad high-energy QRS, 92 samples above 50% peak",1,1
+case_0142,19278,2,Ventricular ectopic (VEB),2,0.6,High energy/area broad elevated segment with late secondary peak,1,1
+case_0143,2616,0,Normal,1,0.65,Matches SVEB exemplar with early and mid/late narrow peaks,1,0
+case_0144,5980,0,Normal,2,0.8,"High energy/area, broad multi-peak abnormal complex, elevated plateau",1,0
+case_0145,1020,0,Normal,0,0.72,"Low-energy noisy narrow beat, matches Normal variant pattern",1,1
+case_0146,20187,3,Fusion,3,0.6,"Early sharp QRS plus distinct late peak, fusion morphology",1,1
+case_0147,20136,3,Fusion,3,0.78,Classic fusion: early spike with separate late mid-beat peak,1,1
+case_0148,19386,2,Ventricular ectopic (VEB),2,0.55,"Broad elevated plateau, high area, late abnormal peak",1,1
+case_0149,20230,3,Fusion,3,0.75,"Fusion-like early peak plus late 0.84 peak, low area",1,1
+case_0150,19025,2,Ventricular ectopic (VEB),2,0.97,"Very wide high-energy broad complex, clear VEB",1,1
+case_0151,19883,2,Ventricular ectopic (VEB),2,0.95,Huge energy/area with broad sustained elevated broad complex,1,1
+case_0152,14275,0,Normal,1,0.55,High-energy narrow spikes with elevated early/mid SVEB-like components,1,0
+case_0153,11306,0,Normal,3,0.52,High-energy mixed early/mid morphology with broad later peak; Fusion variant.,1,0
+case_0154,6156,0,Normal,1,0.7,Narrow early spike with elevated mid-beat components; matches SVEB exemplar.,1,0
+case_0155,18649,1,Supraventricular ectopic (SVEB),1,0.8,"Early spike, multiple mid peaks, high energy; SVEB morphology.",1,1
+case_0156,20223,3,Fusion,3,0.88,Early sharp QRS plus distinct later peak; classic Fusion pattern.,1,1
+case_0157,11106,0,Normal,2,0.88,Broad high-energy plateau with multiple large peaks; clearly VEB.,1,0
+case_0158,18473,1,Supraventricular ectopic (SVEB),0,0.65,Two narrow complexes with physiologic T/P waves; multi-peaked Normal.,1,0
+case_0159,18368,1,Supraventricular ectopic (SVEB),0,0.84,Low-energy multi-peaked variant closely matches labeled Normal exemplar.,1,0
+case_0160,18282,1,Supraventricular ectopic (SVEB),1,0.8,Early spike with elevated mid peaks; SVEB exemplar pattern.,1,1

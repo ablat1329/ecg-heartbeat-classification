@@ -1,0 +1,68 @@
+{
+  "batch_index": 11,
+  "cases": [
+    "case_0089",
+    "case_0090",
+    "case_0091",
+    "case_0092",
+    "case_0093",
+    "case_0094",
+    "case_0095",
+    "case_0096"
+  ],
+  "predictions": {
+    "case_0089": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Early spike plus distinct later mid peak, matches Fusion pattern B"
+    },
+    "case_0090": {
+      "predicted_class": 0,
+      "confidence": 0.75,
+      "reason": "Low-energy noisy narrow beat with minor fluctuations, Normal variant"
+    },
+    "case_0091": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Low-energy early spike plus late peak resembling Normal exemplar"
+    },
+    "case_0092": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Broad high-energy wide complex, many samples above thresholds"
+    },
+    "case_0093": {
+      "predicted_class": 1,
+      "confidence": 0.55,
+      "reason": "Double dominant early/late peaks with elevated mid plateau, SVEB-like"
+    },
+    "case_0094": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Early sharp peak plus late dominant peak, matches SVEB exemplars"
+    },
+    "case_0095": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Very broad high-energy complex with wide elevated plateau"
+    },
+    "case_0096": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Early peak with elevated mid components and late peak, SVEB morphology"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3111,
+    "output": 292,
+    "reasoning": 2923
+  },
+  "cost": 0.0,
+  "time_sec": 14.928998947143555,
+  "sessions": [
+    "ses_d64feb0abffevksiPTusWgivee"
+  ],
+  "prompt_chars": 16224
+}

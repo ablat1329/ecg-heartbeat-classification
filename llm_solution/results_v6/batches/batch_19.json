@@ -1,0 +1,68 @@
+{
+  "batch_index": 19,
+  "cases": [
+    "case_0153",
+    "case_0154",
+    "case_0155",
+    "case_0156",
+    "case_0157",
+    "case_0158",
+    "case_0159",
+    "case_0160"
+  ],
+  "predictions": {
+    "case_0153": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Waveform Normal 0.95 and summary Normal 1.00 agree"
+    },
+    "case_0154": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Waveform Normal 0.55 leads SVEB 0.27; summary also Normal 0.61"
+    },
+    "case_0155": {
+      "predicted_class": 1,
+      "confidence": 0.95,
+      "reason": "Waveform SVEB 1.00 and summary SVEB 0.94 agree"
+    },
+    "case_0156": {
+      "predicted_class": 3,
+      "confidence": 0.95,
+      "reason": "Waveform Fusion 0.92 and summary Fusion 1.00 agree"
+    },
+    "case_0157": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Waveform Normal 0.94 and summary Normal 1.00 agree"
+    },
+    "case_0158": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Waveform Normal 0.82 dominant; summary disagreement not rescue-eligible"
+    },
+    "case_0159": {
+      "predicted_class": 1,
+      "confidence": 0.45,
+      "reason": "Waveform SVEB 0.39 ambiguous; summary Normal 0.66 below rescue"
+    },
+    "case_0160": {
+      "predicted_class": 1,
+      "confidence": 0.95,
+      "reason": "Waveform SVEB 1.00 and summary SVEB 1.00 agree"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4892,
+    "output": 334,
+    "reasoning": 389
+  },
+  "cost": 0.0,
+  "time_sec": 3.550126075744629,
+  "sessions": [
+    "ses_d64d58458ffezQbHAlOmtWSOJ4"
+  ],
+  "prompt_chars": 31799
+}

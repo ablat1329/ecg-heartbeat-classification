@@ -1,0 +1,67 @@
+{
+  "batch_index": 4,
+  "cases": [
+    "case_0033",
+    "case_0034",
+    "case_0035",
+    "case_0036",
+    "case_0037",
+    "case_0038",
+    "case_0039",
+    "case_0040"
+  ],
+  "predictions": {
+    "case_0033": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Early peak plus distinct mid-beat component matches fusion example."
+    },
+    "case_0034": {
+      "predicted_class": 1,
+      "confidence": 0.9,
+      "reason": "Narrow beat with elevated plateau matches labeled SVEB pattern."
+    },
+    "case_0035": {
+      "predicted_class": 2,
+      "confidence": 0.92,
+      "reason": "Very wide QRS-like width, high energy and broad plateau indicate VEB."
+    },
+    "case_0036": {
+      "predicted_class": 0,
+      "confidence": 0.6,
+      "reason": "Narrow low-energy beat, normal-like area despite late R-peak."
+    },
+    "case_0037": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Biphasic early peak and mid component match labeled fusion beat."
+    },
+    "case_0038": {
+      "predicted_class": 0,
+      "confidence": 0.65,
+      "reason": "Narrow low-energy beat, isolated early QRS with small T wave."
+    },
+    "case_0039": {
+      "predicted_class": 0,
+      "confidence": 0.65,
+      "reason": "Narrow normal-like energy and area, no convincing ectopic features."
+    },
+    "case_0040": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "High energy, large slope, broad elevated plateau suggests ventricular ectopic beat."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9241,
+    "output": 304,
+    "reasoning": 7413
+  },
+  "cost": 0.0,
+  "time_sec": 44.231406927108765,
+  "sessions": [
+    "ses_d651a7a1affeyv4GgDCfRBJuQ6"
+  ]
+}

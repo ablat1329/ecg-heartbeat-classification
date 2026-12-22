@@ -1,0 +1,68 @@
+{
+  "batch_index": 11,
+  "cases": [
+    "case_0089",
+    "case_0090",
+    "case_0091",
+    "case_0092",
+    "case_0093",
+    "case_0094",
+    "case_0095",
+    "case_0096"
+  ],
+  "predictions": {
+    "case_0089": {
+      "predicted_class": 3,
+      "confidence": 0.94,
+      "reason": "Early sharp peak plus distinct dominant later wave; unanimous Fusion retrieval."
+    },
+    "case_0090": {
+      "predicted_class": 0,
+      "confidence": 0.84,
+      "reason": "Very low-energy isolated QRS; nearest Normal and strong Normal votes."
+    },
+    "case_0091": {
+      "predicted_class": 0,
+      "confidence": 0.82,
+      "reason": "Low-energy late peak resembles Normal variant; strong Normal retrieval margin."
+    },
+    "case_0092": {
+      "predicted_class": 1,
+      "confidence": 0.94,
+      "reason": "Wide high-energy beat matches aberrated SVEB exemplar; unanimous SVEB retrieval."
+    },
+    "case_0093": {
+      "predicted_class": 2,
+      "confidence": 0.72,
+      "reason": "Early sharp plus later dominant wave matches VEB exemplar; VEB retrieval."
+    },
+    "case_0094": {
+      "predicted_class": 1,
+      "confidence": 0.9,
+      "reason": "Multi-peaked moderate-energy morphology; unanimous SVEB retrieval and closest neighbors."
+    },
+    "case_0095": {
+      "predicted_class": 1,
+      "confidence": 0.94,
+      "reason": "Broad high-energy complex matches aberrated SVEB exemplar; unanimous SVEB retrieval."
+    },
+    "case_0096": {
+      "predicted_class": 1,
+      "confidence": 0.92,
+      "reason": "Early and late components match SVEB exemplar; unanimous SVEB retrieval."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13168,
+    "output": 312,
+    "reasoning": 1807
+  },
+  "cost": 0.0,
+  "time_sec": 13.287703275680542,
+  "sessions": [
+    "ses_d64e0becdffeyRR3w2uSs2z91b"
+  ],
+  "prompt_chars": 29985
+}

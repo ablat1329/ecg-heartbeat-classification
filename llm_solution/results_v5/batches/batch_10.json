@@ -1,0 +1,68 @@
+{
+  "batch_index": 10,
+  "cases": [
+    "case_0081",
+    "case_0082",
+    "case_0083",
+    "case_0084",
+    "case_0085",
+    "case_0086",
+    "case_0087",
+    "case_0088"
+  ],
+  "predictions": {
+    "case_0081": {
+      "predicted_class": 0,
+      "confidence": 0.62,
+      "reason": "Single narrow dominant QRS, low energy; summary Normal nearest3 all Normal"
+    },
+    "case_0082": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Both channels Fusion 1.00; early sharp peak plus distinct later QRS matches Fusion pattern A"
+    },
+    "case_0083": {
+      "predicted_class": 0,
+      "confidence": 0.9,
+      "reason": "Wide high-energy multi-peaked BBB-like beat; both channels unanimously Normal AAMI-N"
+    },
+    "case_0084": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Both channels Fusion 1.00; early peak at 0 plus later peak at 67 matches Fusion example"
+    },
+    "case_0085": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "Extreme energy/width, late dominant peak; summary VEB 0.73 with VEB nearest3"
+    },
+    "case_0086": {
+      "predicted_class": 2,
+      "confidence": 0.82,
+      "reason": "Waveform VEB 0.66 with VEB nearest3 and summary VEB 1.00"
+    },
+    "case_0087": {
+      "predicted_class": 1,
+      "confidence": 0.75,
+      "reason": "Clear waveform SVEB 0.72 with SVEB nearest3 at d=0.01; split summary not overturned"
+    },
+    "case_0088": {
+      "predicted_class": 0,
+      "confidence": 0.5,
+      "reason": "Very low-energy narrow early beat; summary slightly favors Normal, likely low-amplitude variant"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13593,
+    "output": 359,
+    "reasoning": 2610
+  },
+  "cost": 0.0,
+  "time_sec": 18.09059715270996,
+  "sessions": [
+    "ses_d64d7babfffe6ic9J6TzE4hnkc"
+  ],
+  "prompt_chars": 31631
+}

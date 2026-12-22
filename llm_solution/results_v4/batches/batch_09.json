@@ -1,0 +1,68 @@
+{
+  "batch_index": 9,
+  "cases": [
+    "case_0073",
+    "case_0074",
+    "case_0075",
+    "case_0076",
+    "case_0077",
+    "case_0078",
+    "case_0079",
+    "case_0080"
+  ],
+  "predictions": {
+    "case_0073": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Unanimous VEB retrieval; early peak with broad plateau and high energy"
+    },
+    "case_0074": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Unanimous Fusion retrieval; classic early sharp peak plus distinct later peak"
+    },
+    "case_0075": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Strong SVEB retrieval; high-energy narrow multi-component waveform matching SVEB exemplar"
+    },
+    "case_0076": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Normal retrieval dominant; narrow single dominant peak, modest width"
+    },
+    "case_0077": {
+      "predicted_class": 1,
+      "confidence": 0.9,
+      "reason": "Unanimous SVEB retrieval; multi-peaked high-energy pattern near SVEB exemplar"
+    },
+    "case_0078": {
+      "predicted_class": 0,
+      "confidence": 0.75,
+      "reason": "Wide high-energy BBB-like beat; Normal retrieval dominant over VEB"
+    },
+    "case_0079": {
+      "predicted_class": 3,
+      "confidence": 0.95,
+      "reason": "Near-exact Fusion exemplar match; early peak plus later dominant peak"
+    },
+    "case_0080": {
+      "predicted_class": 3,
+      "confidence": 0.65,
+      "reason": "Fusion vote max; early sharp peak plus later distinct wave, low energy"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4470,
+    "output": 317,
+    "reasoning": 746
+  },
+  "cost": 0.0,
+  "time_sec": 4.498501300811768,
+  "sessions": [
+    "ses_d64e0f7ddffe2pEtxW1tdrFICP"
+  ],
+  "prompt_chars": 30055
+}

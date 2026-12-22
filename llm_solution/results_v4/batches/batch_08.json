@@ -1,0 +1,68 @@
+{
+  "batch_index": 8,
+  "cases": [
+    "case_0065",
+    "case_0066",
+    "case_0067",
+    "case_0068",
+    "case_0069",
+    "case_0070",
+    "case_0071",
+    "case_0072"
+  ],
+  "predictions": {
+    "case_0065": {
+      "predicted_class": 3,
+      "confidence": 0.58,
+      "reason": "Early sharp peak plus distinct late peak; retrieval favors Fusion"
+    },
+    "case_0066": {
+      "predicted_class": 3,
+      "confidence": 0.92,
+      "reason": "Classic early peak plus later peak; retrieval unanimously Fusion"
+    },
+    "case_0067": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Low-energy two-peak pattern matches Normal exemplar; retrieval Normal"
+    },
+    "case_0068": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Very low-energy early peak; nearest training match is Fusion"
+    },
+    "case_0069": {
+      "predicted_class": 1,
+      "confidence": 0.9,
+      "reason": "High-energy multi-peaked SVEB morphology; unanimous SVEB retrieval"
+    },
+    "case_0070": {
+      "predicted_class": 0,
+      "confidence": 0.9,
+      "reason": "Typical narrow Normal beat; unanimous Normal retrieval"
+    },
+    "case_0071": {
+      "predicted_class": 0,
+      "confidence": 0.65,
+      "reason": "Narrow separated beats; retrieval favors Normal over SVEB/VEB"
+    },
+    "case_0072": {
+      "predicted_class": 1,
+      "confidence": 0.58,
+      "reason": "Low-energy subtle early beat; retrieval favors SVEB"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 17564,
+    "output": 290,
+    "reasoning": 2895
+  },
+  "cost": 0.0,
+  "time_sec": 19.096028804779053,
+  "sessions": [
+    "ses_d64e1060dffeYnRTgbMRAnmct6"
+  ],
+  "prompt_chars": 30053
+}

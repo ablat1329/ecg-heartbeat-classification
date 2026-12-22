@@ -1,0 +1,68 @@
+{
+  "batch_index": 8,
+  "cases": [
+    "case_0065",
+    "case_0066",
+    "case_0067",
+    "case_0068",
+    "case_0069",
+    "case_0070",
+    "case_0071",
+    "case_0072"
+  ],
+  "predictions": {
+    "case_0065": {
+      "predicted_class": 3,
+      "confidence": 0.5,
+      "reason": "wave Fusion 0.56 vs Normal 0.44; summary Fusion 0.50, no rescue"
+    },
+    "case_0066": {
+      "predicted_class": 3,
+      "confidence": 0.95,
+      "reason": "wave Fusion 1.00; summary Fusion 1.00 agree"
+    },
+    "case_0067": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "wave Normal 1.00; summary Normal 0.84 agree"
+    },
+    "case_0068": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "wave Fusion 0.69; summary Fusion 0.86 agree"
+    },
+    "case_0069": {
+      "predicted_class": 1,
+      "confidence": 0.95,
+      "reason": "wave SVEB 1.00; summary SVEB 1.00 agree"
+    },
+    "case_0070": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "wave VEB 1.00; summary Normal dissent, no rescue"
+    },
+    "case_0071": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "wave Normal 1.00; summary Normal 0.66 agree"
+    },
+    "case_0072": {
+      "predicted_class": 1,
+      "confidence": 0.9,
+      "reason": "wave SVEB 1.00; summary SVEB 0.59 agree"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 12855,
+    "output": 323,
+    "reasoning": 347
+  },
+  "cost": 0.0,
+  "time_sec": 4.276593923568726,
+  "sessions": [
+    "ses_d64d5c81dffemZM5JuXftcFoBo"
+  ],
+  "prompt_chars": 31760
+}

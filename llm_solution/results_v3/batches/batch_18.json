@@ -1,0 +1,68 @@
+{
+  "batch_index": 18,
+  "cases": [
+    "case_0145",
+    "case_0146",
+    "case_0147",
+    "case_0148",
+    "case_0149",
+    "case_0150",
+    "case_0151",
+    "case_0152"
+  ],
+  "predictions": {
+    "case_0145": {
+      "predicted_class": 0,
+      "confidence": 0.62,
+      "reason": "Low-energy noisy normal variant matching low-amplitude Normal exemplar"
+    },
+    "case_0146": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Early sharp peak plus separate mid-beat wave matches Fusion pattern B"
+    },
+    "case_0147": {
+      "predicted_class": 3,
+      "confidence": 0.87,
+      "reason": "Nearly identical early-plus-late double-peak morphology to Fusion pattern A"
+    },
+    "case_0148": {
+      "predicted_class": 2,
+      "confidence": 0.66,
+      "reason": "Sustained low plateau with late sharp peak matching narrow-boundary VEB exemplar"
+    },
+    "case_0149": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Boundary peak, quiet gap, then broad mid peak matching Fusion B"
+    },
+    "case_0150": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Wide sustained high plateau and high energy matching classic VEB exemplar"
+    },
+    "case_0151": {
+      "predicted_class": 2,
+      "confidence": 0.58,
+      "reason": "Very broad high-energy plateau with terminal peak resembles Ventricular ectopic morphology"
+    },
+    "case_0152": {
+      "predicted_class": 1,
+      "confidence": 0.68,
+      "reason": "Multi-peaked elevated early/mid morphology matching higher-energy SVEB exemplar"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 10830,
+    "output": 313,
+    "reasoning": 27214
+  },
+  "cost": 0.0,
+  "time_sec": 150.10053515434265,
+  "sessions": [
+    "ses_d64ebb963ffeowOfLcwV8D8nfd"
+  ],
+  "prompt_chars": 24404
+}

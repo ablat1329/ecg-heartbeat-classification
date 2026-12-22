@@ -1,0 +1,68 @@
+{
+  "batch_index": 18,
+  "cases": [
+    "case_0145",
+    "case_0146",
+    "case_0147",
+    "case_0148",
+    "case_0149",
+    "case_0150",
+    "case_0151",
+    "case_0152"
+  ],
+  "predictions": {
+    "case_0145": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Narrow low-energy beat, retrieval Normal 1.00, typical AAMI-N"
+    },
+    "case_0146": {
+      "predicted_class": 3,
+      "confidence": 0.62,
+      "reason": "Early peak plus distinct late peak, Fusion votes 0.67 with Fusion nearest neighbors"
+    },
+    "case_0147": {
+      "predicted_class": 3,
+      "confidence": 0.93,
+      "reason": "Classic early sharp peak plus later peak, Fusion 1.00, matches Fusion exemplar"
+    },
+    "case_0148": {
+      "predicted_class": 2,
+      "confidence": 0.78,
+      "reason": "Early dominant beat with long abnormal plateau and late wave, VEB 1.00"
+    },
+    "case_0149": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Low-energy early peak plus distinct later peak, Fusion 0.91"
+    },
+    "case_0150": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Wide high-energy broad plateau beat, VEB 1.00, matches VEB exemplar"
+    },
+    "case_0151": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Very wide high-energy beat with abnormal plateau, VEB retrieval 0.93"
+    },
+    "case_0152": {
+      "predicted_class": 0,
+      "confidence": 0.78,
+      "reason": "Multi-peaked moderate-energy structured beat, Normal 0.93, resembles Normal exemplar"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4455,
+    "output": 338,
+    "reasoning": 775
+  },
+  "cost": 0.0,
+  "time_sec": 5.132666826248169,
+  "sessions": [
+    "ses_d64e00fc6ffeiHZeQcHH9n3IL4"
+  ],
+  "prompt_chars": 30045
+}

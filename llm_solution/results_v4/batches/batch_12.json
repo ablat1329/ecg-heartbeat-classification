@@ -1,0 +1,68 @@
+{
+  "batch_index": 12,
+  "cases": [
+    "case_0097",
+    "case_0098",
+    "case_0099",
+    "case_0100",
+    "case_0101",
+    "case_0102",
+    "case_0103",
+    "case_0104"
+  ],
+  "predictions": {
+    "case_0097": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Broad plateau-like early/dominant complex, low sign changes, unanimous VEB retrieval"
+    },
+    "case_0098": {
+      "predicted_class": 2,
+      "confidence": 0.93,
+      "reason": "Wide high-energy broad plateau QRS, unanimous close VEB retrieval"
+    },
+    "case_0099": {
+      "predicted_class": 2,
+      "confidence": 0.7,
+      "reason": "Early sharp peak plus late wave, low sign changes, strong VEB retrieval"
+    },
+    "case_0100": {
+      "predicted_class": 0,
+      "confidence": 0.6,
+      "reason": "Multi-peak normal variant; retrieval unanimously Normal with very close neighbors"
+    },
+    "case_0101": {
+      "predicted_class": 0,
+      "confidence": 0.5,
+      "reason": "Borderline high-energy multiphasic beat; retrieval slightly favors Normal, nearest3 Normal"
+    },
+    "case_0102": {
+      "predicted_class": 1,
+      "confidence": 0.75,
+      "reason": "Elevated multiphasic signal, unanimous SVEB retrieval with close neighbors"
+    },
+    "case_0103": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Low-energy Normal variant matching noisy Normal exemplar; strong Normal retrieval"
+    },
+    "case_0104": {
+      "predicted_class": 2,
+      "confidence": 0.8,
+      "reason": "Early sharp peak plus distinct later wave, low sign changes, unanimous VEB retrieval"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4423,
+    "output": 318,
+    "reasoning": 4347
+  },
+  "cost": 0.0,
+  "time_sec": 36.97511672973633,
+  "sessions": [
+    "ses_d64e0bb52ffe8c0sHUzGuibyxB"
+  ],
+  "prompt_chars": 29976
+}

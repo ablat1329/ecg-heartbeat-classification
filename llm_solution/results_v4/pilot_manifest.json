@@ -1,0 +1,21 @@
+{
+  "n_cases": 160,
+  "n_per_class": 40,
+  "seed": 42,
+  "note": "Same 160 blind cases as v1-v3. v4 adds training-only kNN retrieval lines and 12 exemplars; no test labels used in features.",
+  "retrieval_features": [
+    "energy",
+    "amp_sum",
+    "width50",
+    "above50",
+    "above80",
+    "thr_cross",
+    "late_peak_val",
+    "early",
+    "mid",
+    "late"
+  ],
+  "retrieval_k": 11,
+  "retrieval_training_pool": 10864,
+  "retrieval_pool_source": "results_v2/train_feature_pool.csv (official training CSV only)"
+}

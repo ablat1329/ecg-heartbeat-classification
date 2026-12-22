@@ -1,0 +1,68 @@
+{
+  "batch_index": 14,
+  "cases": [
+    "case_0113",
+    "case_0114",
+    "case_0115",
+    "case_0116",
+    "case_0117",
+    "case_0118",
+    "case_0119",
+    "case_0120"
+  ],
+  "predictions": {
+    "case_0113": {
+      "predicted_class": 0,
+      "confidence": 0.8,
+      "reason": "Low-energy noisy narrow QRS matches normal variant exemplar"
+    },
+    "case_0114": {
+      "predicted_class": 2,
+      "confidence": 0.78,
+      "reason": "Early peak plus broad plateau and late narrow peak like VEB exemplar"
+    },
+    "case_0115": {
+      "predicted_class": 2,
+      "confidence": 0.7,
+      "reason": "Boundary peak with long mid-plateau resembles narrow-peak VEB exemplar"
+    },
+    "case_0116": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "Multiple early/mid peaks, elevated energy matching high-energy SVEB exemplar"
+    },
+    "case_0117": {
+      "predicted_class": 0,
+      "confidence": 0.9,
+      "reason": "Single narrow late QRS with modest energy matches typical normal"
+    },
+    "case_0118": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Early sharp peak plus distinct later peak matches fusion pattern A"
+    },
+    "case_0119": {
+      "predicted_class": 3,
+      "confidence": 0.55,
+      "reason": "Two separated sharp components with intermediate activity suggests hybrid fusion morphology"
+    },
+    "case_0120": {
+      "predicted_class": 0,
+      "confidence": 0.88,
+      "reason": "Typical narrow normal QRS, modest energy and low width counts"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3878,
+    "output": 303,
+    "reasoning": 9752
+  },
+  "cost": 0.0,
+  "time_sec": 35.50733947753906,
+  "sessions": [
+    "ses_d64ece5d0ffeKUk6EMKdkq4Dms"
+  ],
+  "prompt_chars": 24406
+}

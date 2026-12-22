@@ -1,0 +1,67 @@
+{
+  "batch_index": 9,
+  "cases": [
+    "case_0073",
+    "case_0074",
+    "case_0075",
+    "case_0076",
+    "case_0077",
+    "case_0078",
+    "case_0079",
+    "case_0080"
+  ],
+  "predictions": {
+    "case_0073": {
+      "predicted_class": 0,
+      "confidence": 0.45,
+      "reason": "Broad early complex but repetitive morphology with quiet middle; normal variant favored."
+    },
+    "case_0074": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Early spike plus broad mid-beat component; matches fusion prototype."
+    },
+    "case_0075": {
+      "predicted_class": 1,
+      "confidence": 0.82,
+      "reason": "Elevated early/mid plateau with narrow QRS; matches SVEB prototype."
+    },
+    "case_0076": {
+      "predicted_class": 1,
+      "confidence": 0.84,
+      "reason": "Narrow QRS with elevated early/mid plateau; SVEB morphology."
+    },
+    "case_0077": {
+      "predicted_class": 1,
+      "confidence": 0.72,
+      "reason": "Elevated plateau and extra late activity; SVEB-like pattern."
+    },
+    "case_0078": {
+      "predicted_class": 2,
+      "confidence": 0.97,
+      "reason": "Extremely wide bizarre complex with huge energy and area."
+    },
+    "case_0079": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Narrow early QRS, broad T wave, later normal beat; normal favored."
+    },
+    "case_0080": {
+      "predicted_class": 0,
+      "confidence": 0.68,
+      "reason": "Low-energy narrow early QRS with modest T wave; normal morphology."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9270,
+    "output": 306,
+    "reasoning": 35960
+  },
+  "cost": 0.0,
+  "time_sec": 148.57156348228455,
+  "sessions": [
+    "ses_d6517a214ffedw5OOH6EZNqE0c"
+  ]
+}

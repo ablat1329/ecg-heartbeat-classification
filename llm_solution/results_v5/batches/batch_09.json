@@ -1,0 +1,68 @@
+{
+  "batch_index": 9,
+  "cases": [
+    "case_0073",
+    "case_0074",
+    "case_0075",
+    "case_0076",
+    "case_0077",
+    "case_0078",
+    "case_0079",
+    "case_0080"
+  ],
+  "predictions": {
+    "case_0073": {
+      "predicted_class": 2,
+      "confidence": 0.93,
+      "reason": "Both retrieval channels unanimous VEB; early peak plus late wave matches VEB exemplar."
+    },
+    "case_0074": {
+      "predicted_class": 3,
+      "confidence": 0.95,
+      "reason": "Both channels unanimous Fusion; early sharp peak plus later dominant peak."
+    },
+    "case_0075": {
+      "predicted_class": 1,
+      "confidence": 0.94,
+      "reason": "Both channels strongly SVEB; multi-peaked high-energy morphology matches SVEB exemplars."
+    },
+    "case_0076": {
+      "predicted_class": 0,
+      "confidence": 0.9,
+      "reason": "Both channels clearly Normal; structured narrow beat without SVEB evidence."
+    },
+    "case_0077": {
+      "predicted_class": 1,
+      "confidence": 0.95,
+      "reason": "Both channels unanimous SVEB; matches high-energy multi-component SVEB exemplar."
+    },
+    "case_0078": {
+      "predicted_class": 0,
+      "confidence": 0.82,
+      "reason": "Both channels favor Normal; wide high-energy BBB-type AAMI-N beat."
+    },
+    "case_0079": {
+      "predicted_class": 3,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous Fusion; classic early-peak plus distinct later peak."
+    },
+    "case_0080": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Strong waveform Fusion vote; early peak plus later dominant peak matches Fusion."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 14357,
+    "output": 312,
+    "reasoning": 373
+  },
+  "cost": 0.0,
+  "time_sec": 5.465803146362305,
+  "sessions": [
+    "ses_d64d7bfdfffez1Qy2gd20a1L48"
+  ],
+  "prompt_chars": 31678
+}

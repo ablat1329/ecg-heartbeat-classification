@@ -1,0 +1,68 @@
+{
+  "batch_index": 9,
+  "cases": [
+    "case_0073",
+    "case_0074",
+    "case_0075",
+    "case_0076",
+    "case_0077",
+    "case_0078",
+    "case_0079",
+    "case_0080"
+  ],
+  "predictions": {
+    "case_0073": {
+      "predicted_class": 1,
+      "confidence": 0.72,
+      "reason": "High-energy narrow spike with elevated mid/late components, SVEB-like"
+    },
+    "case_0074": {
+      "predicted_class": 3,
+      "confidence": 0.8,
+      "reason": "Early sharp QRS plus distinct later peak, classic fusion hybrid"
+    },
+    "case_0075": {
+      "predicted_class": 1,
+      "confidence": 0.78,
+      "reason": "High energy, narrow early spike, elevated mid components like SVEB"
+    },
+    "case_0076": {
+      "predicted_class": 0,
+      "confidence": 0.8,
+      "reason": "Single R-peak near sample75 with modest T-wave, typical Normal"
+    },
+    "case_0077": {
+      "predicted_class": 1,
+      "confidence": 0.78,
+      "reason": "Near-identical to high-energy SVEB exemplar with mid/late elevations"
+    },
+    "case_0078": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Very broad high-energy complex, huge area and width, unambiguous VEB"
+    },
+    "case_0079": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Early sharp peak plus second peak at ~66, matches Fusion A"
+    },
+    "case_0080": {
+      "predicted_class": 3,
+      "confidence": 0.6,
+      "reason": "Low-energy early spike with separate prominent later peak, fusion-like"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 7648,
+    "output": 307,
+    "reasoning": 1683
+  },
+  "cost": 0.0,
+  "time_sec": 7.96375036239624,
+  "sessions": [
+    "ses_d64ff55c6ffegPnpbc0vFDFtPb"
+  ],
+  "prompt_chars": 16286
+}

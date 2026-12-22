@@ -1,0 +1,68 @@
+{
+  "batch_index": 8,
+  "cases": [
+    "case_0065",
+    "case_0066",
+    "case_0067",
+    "case_0068",
+    "case_0069",
+    "case_0070",
+    "case_0071",
+    "case_0072"
+  ],
+  "predictions": {
+    "case_0065": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Early QRS plus distinct later 0.98 peak matches Fusion pattern A"
+    },
+    "case_0066": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "High early peak, high above50 count, mid-beat mixture matches Fusion B"
+    },
+    "case_0067": {
+      "predicted_class": 0,
+      "confidence": 0.68,
+      "reason": "Low-energy noisy multi-peak Normal variant, matches Normal example"
+    },
+    "case_0068": {
+      "predicted_class": 0,
+      "confidence": 0.78,
+      "reason": "Very low-energy narrow beat, flat tail, low-amplitude Normal"
+    },
+    "case_0069": {
+      "predicted_class": 1,
+      "confidence": 0.84,
+      "reason": "Elevated early/mid components with zero_cross 5 matches high-energy SVEB"
+    },
+    "case_0070": {
+      "predicted_class": 0,
+      "confidence": 0.58,
+      "reason": "Smooth narrow beat with later peak, zero_cross 1, Normal-like"
+    },
+    "case_0071": {
+      "predicted_class": 0,
+      "confidence": 0.58,
+      "reason": "Low-energy multi-peak noisy baseline, Normal variant like example"
+    },
+    "case_0072": {
+      "predicted_class": 0,
+      "confidence": 0.76,
+      "reason": "Tiny single spike, minimal energy/area, low-amplitude Normal"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3161,
+    "output": 317,
+    "reasoning": 2652
+  },
+  "cost": 0.0,
+  "time_sec": 11.771681785583496,
+  "sessions": [
+    "ses_d64ff83f8ffe5KaLbGCkhQrduT"
+  ],
+  "prompt_chars": 16276
+}

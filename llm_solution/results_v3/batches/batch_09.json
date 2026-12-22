@@ -1,0 +1,68 @@
+{
+  "batch_index": 9,
+  "cases": [
+    "case_0073",
+    "case_0074",
+    "case_0075",
+    "case_0076",
+    "case_0077",
+    "case_0078",
+    "case_0079",
+    "case_0080"
+  ],
+  "predictions": {
+    "case_0073": {
+      "predicted_class": 2,
+      "confidence": 0.7,
+      "reason": "Early peak plus flat plateau then late peak, matches VEB narrow-peak exemplar"
+    },
+    "case_0074": {
+      "predicted_class": 3,
+      "confidence": 0.62,
+      "reason": "Sharp early QRS plus distinct mid-late peak near sample 53, fusion pattern"
+    },
+    "case_0075": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "High-energy multi-component early-mid shape matches SVEB exemplar"
+    },
+    "case_0076": {
+      "predicted_class": 1,
+      "confidence": 0.52,
+      "reason": "Early and late peaks with sustained elevated mid profile, SVEB-like"
+    },
+    "case_0077": {
+      "predicted_class": 1,
+      "confidence": 0.75,
+      "reason": "Nearly identical shape and energy to high-energy SVEB exemplar"
+    },
+    "case_0078": {
+      "predicted_class": 0,
+      "confidence": 0.48,
+      "reason": "Very wide high-energy but structured multi-peak plateau matches wide BBB Normal"
+    },
+    "case_0079": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Near-exact match to Fusion pattern A training exemplar"
+    },
+    "case_0080": {
+      "predicted_class": 3,
+      "confidence": 0.55,
+      "reason": "Low-energy sharp early QRS plus distinct later peak near sample 70"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3932,
+    "output": 310,
+    "reasoning": 9387
+  },
+  "cost": 0.0,
+  "time_sec": 55.07002663612366,
+  "sessions": [
+    "ses_d64f01353ffeMHBgH6iN3KlZvl"
+  ],
+  "prompt_chars": 24408
+}

@@ -1,0 +1,68 @@
+{
+  "batch_index": 6,
+  "cases": [
+    "case_0049",
+    "case_0050",
+    "case_0051",
+    "case_0052",
+    "case_0053",
+    "case_0054",
+    "case_0055",
+    "case_0056"
+  ],
+  "predictions": {
+    "case_0049": {
+      "predicted_class": 1,
+      "confidence": 0.72,
+      "reason": "Matches high-energy SVEB exemplar with multi-component early/mid morphology"
+    },
+    "case_0050": {
+      "predicted_class": 2,
+      "confidence": 0.75,
+      "reason": "Plateau morphology matches VEB exemplar with narrow secondary peak"
+    },
+    "case_0051": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Early sharp QRS plus distinct later peak matches Fusion pattern A"
+    },
+    "case_0052": {
+      "predicted_class": 2,
+      "confidence": 0.75,
+      "reason": "Broad contiguous high-energy plateau resembles VEB exemplar, not structured BBB"
+    },
+    "case_0053": {
+      "predicted_class": 0,
+      "confidence": 0.58,
+      "reason": "Low-energy narrow single QRS with preceding wave remnant, typical Normal"
+    },
+    "case_0054": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Early QRS and distinct later peak closely match Fusion exemplar"
+    },
+    "case_0055": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Sharp early QRS plus later component matches Fusion pattern A"
+    },
+    "case_0056": {
+      "predicted_class": 3,
+      "confidence": 0.66,
+      "reason": "Early dominant QRS with distinct late hybrid components, fusion-like pattern"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3870,
+    "output": 300,
+    "reasoning": 6222
+  },
+  "cost": 0.0,
+  "time_sec": 42.12504053115845,
+  "sessions": [
+    "ses_d64f33e1dffelAXsT3IimAx7eq"
+  ],
+  "prompt_chars": 24388
+}

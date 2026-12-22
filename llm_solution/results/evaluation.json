@@ -1,0 +1,156 @@
+{
+  "n_cases": 160,
+  "n_valid_predictions": 160,
+  "llm": {
+    "accuracy": 0.4875,
+    "balanced_accuracy": 0.4875,
+    "macro_f1": 0.4998226563352614,
+    "weighted_f1": 0.4998226563352614,
+    "confusion_matrix": [
+      [
+        19,
+        10,
+        10,
+        1
+      ],
+      [
+        20,
+        16,
+        4,
+        0
+      ],
+      [
+        8,
+        8,
+        20,
+        4
+      ],
+      [
+        11,
+        3,
+        3,
+        23
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n      Normal       0.33      0.47      0.39        40\n        SVEB       0.43      0.40      0.42        40\n         VEB       0.54      0.50      0.52        40\n      Fusion       0.82      0.57      0.68        40\n\n    accuracy                           0.49       160\n   macro avg       0.53      0.49      0.50       160\nweighted avg       0.53      0.49      0.50       160\n",
+    "per_class": {
+      "0": {
+        "precision": 0.3275862068965517,
+        "recall": 0.475,
+        "f1": 0.3877551020408163,
+        "support": 40
+      },
+      "1": {
+        "precision": 0.43243243243243246,
+        "recall": 0.4,
+        "f1": 0.4155844155844156,
+        "support": 40
+      },
+      "2": {
+        "precision": 0.5405405405405406,
+        "recall": 0.5,
+        "f1": 0.5194805194805194,
+        "support": 40
+      },
+      "3": {
+        "precision": 0.8214285714285714,
+        "recall": 0.575,
+        "f1": 0.6764705882352942,
+        "support": 40
+      }
+    }
+  },
+  "cnn_ensemble_same_beats": {
+    "accuracy": 0.8875,
+    "balanced_accuracy": 0.8875,
+    "macro_f1": 0.8877287019608692,
+    "weighted_f1": 0.8877287019608691,
+    "confusion_matrix": [
+      [
+        40,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        31,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        39,
+        0
+      ],
+      [
+        4,
+        0,
+        4,
+        32
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n      Normal       0.75      1.00      0.86        40\n        SVEB       1.00      0.78      0.87        40\n         VEB       0.89      0.97      0.93        40\n      Fusion       1.00      0.80      0.89        40\n\n    accuracy                           0.89       160\n   macro avg       0.91      0.89      0.89       160\nweighted avg       0.91      0.89      0.89       160\n",
+    "per_class": {
+      "0": {
+        "precision": 0.7547169811320755,
+        "recall": 1.0,
+        "f1": 0.8602150537634409,
+        "support": 40
+      },
+      "1": {
+        "precision": 1.0,
+        "recall": 0.775,
+        "f1": 0.8732394366197183,
+        "support": 40
+      },
+      "2": {
+        "precision": 0.8863636363636364,
+        "recall": 0.975,
+        "f1": 0.9285714285714286,
+        "support": 40
+      },
+      "3": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "support": 40
+      }
+    }
+  },
+  "majority_baseline": {
+    "accuracy": 0.25,
+    "balanced_accuracy": 0.25,
+    "macro_f1": 0.1,
+    "weighted_f1": 0.1,
+    "confusion_matrix": [
+      [
+        40,
+        0,
+        0,
+        0
+      ],
+      [
+        40,
+        0,
+        0,
+        0
+      ],
+      [
+        40,
+        0,
+        0,
+        0
+      ],
+      [
+        40,
+        0,
+        0,
+        0
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n      Normal       0.25      1.00      0.40        40\n        SVEB       0.00      0.00      0.00        40\n         VEB       0.00      0.00      0.00        40\n      Fusion       0.00      0.00      0.00        40\n\n    accuracy                           0.25       160\n   macro avg       0.06      0.25      0.10       160\nweighted avg       0.06      0.25      0.10       160\n",
+    "per_class": {}
+  }
+}

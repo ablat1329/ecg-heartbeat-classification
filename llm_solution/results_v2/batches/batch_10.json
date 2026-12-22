@@ -1,0 +1,68 @@
+{
+  "batch_index": 10,
+  "cases": [
+    "case_0081",
+    "case_0082",
+    "case_0083",
+    "case_0084",
+    "case_0085",
+    "case_0086",
+    "case_0087",
+    "case_0088"
+  ],
+  "predictions": {
+    "case_0081": {
+      "predicted_class": 1,
+      "confidence": 0.5,
+      "reason": "Two sharp peaks with elevated mid plateau like SVEB exemplar"
+    },
+    "case_0082": {
+      "predicted_class": 3,
+      "confidence": 0.6,
+      "reason": "Early spike plus later broad peak, matches Fusion pattern B"
+    },
+    "case_0083": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Broad sustained high-energy plateau across whole segment, likely VEB"
+    },
+    "case_0084": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Early sharp QRS plus distinct later peak, classic Fusion pattern"
+    },
+    "case_0085": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Extremely broad high-energy abnormal complex with large area"
+    },
+    "case_0086": {
+      "predicted_class": 0,
+      "confidence": 0.6,
+      "reason": "Moderate narrow beat with early hump, resembles Normal with T wave"
+    },
+    "case_0087": {
+      "predicted_class": 1,
+      "confidence": 0.45,
+      "reason": "Elevated mid plateau and late sharp peak similar to SVEB exemplar"
+    },
+    "case_0088": {
+      "predicted_class": 0,
+      "confidence": 0.75,
+      "reason": "Very low-energy narrow single beat with minor baseline variation"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 7605,
+    "output": 295,
+    "reasoning": 5173
+  },
+  "cost": 0.0,
+  "time_sec": 34.29821157455444,
+  "sessions": [
+    "ses_d64ff36beffepaa3UTRHvSOydx"
+  ],
+  "prompt_chars": 16240
+}

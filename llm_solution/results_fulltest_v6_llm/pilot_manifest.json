@@ -1,0 +1,8 @@
+{
+  "n_cases": 20284,
+  "case_id_prefix": "case_f",
+  "scope": "full 4-class official test (y<4)",
+  "waveform_retrieval": "11-NN cosine, raw normalized 187 samples, training pool 10,864",
+  "summary_retrieval": "11-NN Euclidean, 10 standardized features, same pool",
+  "rule": "wave_top unless wave_max<0.60 & wave_margin<0.25 & sum_max>=0.90 -> sum_top"
+}

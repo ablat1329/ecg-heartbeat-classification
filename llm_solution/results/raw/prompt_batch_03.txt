@@ -1,0 +1,140 @@
+You are an expert cardiologist and ECG beat annotator. Classify single-lead ECG heartbeat segments into four AAMI-style classes. Use ONLY the information given in this message. Do NOT call tools, do NOT read files, do NOT browse. These are de-identified benchmark waveform feature summaries.
+
+Class labels:
+0 = Normal beat. Narrow QRS complex around the R-peak, usual P/QRS/T morphology; majority class.
+1 = Supraventricular ectopic beat (SVEB). Premature beat from above the ventricles; QRS often narrow and can look similar to Normal, with subtle early/mid morphology differences; rare and heterogeneous.
+2 = Ventricular ectopic beat (VEB). Premature ventricular beat: wide/bizarre QRS, often larger width_at_50%/80% and large early amplitude/slope, abnormal repolarization; usually distinct from Normal.
+3 = Fusion beat. Hybrid morphology between a Normal and a Ventricular ectopic beat; mixed early and mid-beat waveform shape; very rare.
+
+How the signal is represented: each beat has 187 normalized amplitude samples in [0,1]. Segments were cut around the heartbeat near the R-peak (typically early samples 0-20 contain the dominant QRS peak), followed by P/T-wave activity and often zero-padded tails. Features summarize amplitude, QRS-like width around the peak, local peaks, segment means/maxima (7 consecutive segments), slopes, zero crossings, energy shares (early 0-45, middle 46-120, late 121-186), and a 20-point condensed waveform profile (equally spaced samples 0..186).
+
+Useful reasoning hints (not absolute rules):
+- Wide QRS-like width and large/broad early deflection with little normal-looking later wave activity -> more likely VEB (2).
+- Nearly normal-looking narrow beat but small shape/timing deviations in early/mid segments -> could be SVEB (1) or Normal (0); SVEB is rare, so only choose 1 when evidence genuinely favors it over Normal.
+- Mixed features: early QRS not clearly normal but also not a full wide VEB, with distinct mid-beat components -> consider Fusion (3).
+
+You will see labeled few-shot examples from the training set, then a batch of blind cases. Classify every case independently.
+
+Return ONLY valid JSON, no markdown code fences, no extra text, using exactly this schema:
+{"predictions":[{"case_id":"case_0001","predicted_class":0,"confidence":0.0,"reason":"short reason"}]}
+- predicted_class must be 0, 1, 2, or 3.
+- confidence between 0 and 1.
+- reason max 15 words.
+- Include every case_id from the batch exactly once.
+
+
+LABELED EXAMPLE — true class = 0 (Normal):
+CASE example_class_0
+  amplitude: peak=1.00@sample85, min=0.00, mean=0.08, std=0.17, energy=6.38, area=15.39
+  qrs_shape: width_at_50%peak=5 samples, width_at_80%peak=2 samples, peaks(idx:amp)=[66:0.20, 85:1.00, 90:0.08], later_peak=94:0.07
+  segments(mean): 0.16 0.08 0.15 0.24 0.01 0.00 0.00
+  segments(max):  0.98 0.16 0.20 1.00 0.06 0.00 0.00
+  slopes: max_up=+0.26@sample82, max_down=-0.48@sample86, zero_crossings=3
+  energy_share: early(0-45)=0.39, middle(46-120)=0.61, late(121-186)=0.00
+  condensed_profile_20=[0.96, 0.06, 0.03, 0.02, 0.16, 0.12, 0.14, 0.17, 0.15, 0.01, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+LABELED EXAMPLE — true class = 1 (Supraventricular ectopic (SVEB)):
+CASE example_class_1
+  amplitude: peak=1.00@sample93, min=0.00, mean=0.20, std=0.20, energy=15.07, area=36.84
+  qrs_shape: width_at_50%peak=3 samples, width_at_80%peak=1 samples, peaks(idx:amp)=[37:0.61, 93:1.00, 106:0.31], later_peak=106:0.31
+  segments(mean): 0.30 0.45 0.31 0.34 0.12 0.00 0.00
+  segments(max):  0.98 0.61 0.35 1.00 0.31 0.00 0.00
+  slopes: max_up=+0.30@sample91, max_down=-0.59@sample1, zero_crossings=5
+  energy_share: early(0-45)=0.55, middle(46-120)=0.45, late(121-186)=0.00
+  condensed_profile_20=[0.98, 0.2, 0.33, 0.45, 0.55, 0.31, 0.33, 0.32, 0.28, 0.27, 0.13, 0.28, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+LABELED EXAMPLE — true class = 2 (Ventricular ectopic (VEB)):
+CASE example_class_2
+  amplitude: peak=1.00@sample98, min=0.00, mean=0.32, std=0.28, energy=33.93, area=59.25
+  qrs_shape: width_at_50%peak=11 samples, width_at_80%peak=3 samples, peaks(idx:amp)=[32:0.73, 81:0.58, 98:1.00], later_peak=106:0.46
+  segments(mean): 0.37 0.64 0.50 0.52 0.40 0.00 0.00
+  segments(max):  0.68 0.73 0.51 0.62 1.00 0.00 0.00
+  slopes: max_up=+0.16@sample95, max_down=-0.44@sample112, zero_crossings=3
+  energy_share: early(0-45)=0.42, middle(46-120)=0.58, late(121-186)=0.00
+  condensed_profile_20=[0.68, 0.23, 0.6, 0.71, 0.59, 0.51, 0.49, 0.49, 0.53, 0.5, 0.99, 0.45, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+LABELED EXAMPLE — true class = 3 (Fusion):
+CASE example_class_3
+  amplitude: peak=1.00@sample1, min=0.00, mean=0.10, std=0.19, energy=8.26, area=18.55
+  qrs_shape: width_at_50%peak=3 samples, width_at_80%peak=3 samples, peaks(idx:amp)=[1:1.00, 59:0.75], later_peak=59:0.75
+  segments(mean): 0.24 0.16 0.38 0.00 0.00 0.00 0.00
+  segments(max):  1.00 0.21 0.75 0.04 0.00 0.00 0.00
+  slopes: max_up=+0.20@sample0, max_down=-0.41@sample2, zero_crossings=3
+  energy_share: early(0-45)=0.42, middle(46-120)=0.58, late(121-186)=0.00
+  condensed_profile_20=[0.8, 0.11, 0.1, 0.19, 0.16, 0.16, 0.73, 0.09, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+Now classify the following blind cases and return ONLY the JSON object:
+
+CASE case_0025
+  amplitude: peak=1.00@sample1, min=0.00, mean=0.02, std=0.10, energy=2.03, area=3.54
+  qrs_shape: width_at_50%peak=3 samples, width_at_80%peak=1 samples, peaks(idx:amp)=[1:1.00, 29:0.10], later_peak=29:0.10
+  segments(mean): 0.13 0.03 0.00 0.00 0.00 0.00 0.00
+  segments(max):  1.00 0.10 0.00 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.28@sample0, max_down=-0.47@sample2, zero_crossings=1
+  energy_share: early(0-45)=1.00, middle(46-120)=0.00, late(121-186)=0.00
+  condensed_profile_20=[0.72, 0.01, 0.01, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+CASE case_0026
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.09, std=0.17, energy=6.81, area=16.97
+  qrs_shape: width_at_50%peak=3 samples, width_at_80%peak=2 samples, peaks(idx:amp)=[33:0.34, 49:0.29, 65:0.90, 70:0.15], later_peak=65:0.90
+  segments(mean): 0.16 0.24 0.28 0.02 0.00 0.00 0.00
+  segments(max):  1.00 0.34 0.90 0.12 0.00 0.00 0.00
+  slopes: max_up=+0.32@sample63, max_down=-0.35@sample66, zero_crossings=7
+  energy_share: early(0-45)=0.56, middle(46-120)=0.44, late(121-186)=0.00
+  condensed_profile_20=[1.0, 0.04, 0.04, 0.31, 0.24, 0.29, 0.18, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+CASE case_0027
+  amplitude: peak=1.00@sample69, min=0.00, mean=0.22, std=0.26, energy=21.97, area=41.32
+  qrs_shape: width_at_50%peak=6 samples, width_at_80%peak=3 samples, peaks(idx:amp)=[34:0.88, 69:1.00], later_peak=94:0.36
+  segments(mean): 0.29 0.65 0.42 0.34 0.00 0.00 0.00
+  segments(max):  0.56 0.88 1.00 0.60 0.00 0.00 0.00
+  slopes: max_up=+0.23@sample67, max_down=-0.36@sample95, zero_crossings=3
+  energy_share: early(0-45)=0.61, middle(46-120)=0.39, late(121-186)=0.00
+  condensed_profile_20=[0.56, 0.13, 0.48, 0.72, 0.66, 0.31, 0.32, 0.94, 0.3, 0.33, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+CASE case_0028
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.15, std=0.16, energy=9.33, area=28.74
+  qrs_shape: width_at_50%peak=2 samples, width_at_80%peak=1 samples, peaks(idx:amp)=[105:0.40, 119:0.94], later_peak=119:0.94
+  segments(mean): 0.17 0.09 0.22 0.25 0.36 0.08 0.00
+  segments(max):  1.00 0.19 0.25 0.27 0.94 0.27 0.00
+  slopes: max_up=+0.33@sample117, max_down=-0.51@sample1, zero_crossings=3
+  energy_share: early(0-45)=0.23, middle(46-120)=0.71, late(121-186)=0.06
+  condensed_profile_20=[1.0, 0.07, 0.08, 0.01, 0.14, 0.22, 0.23, 0.23, 0.24, 0.24, 0.25, 0.36, 0.62, 0.26, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+CASE case_0029
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.10, std=0.17, energy=7.14, area=17.95
+  qrs_shape: width_at_50%peak=3 samples, width_at_80%peak=2 samples, peaks(idx:amp)=[31:0.35, 48:0.31, 64:0.87, 70:0.14], later_peak=64:0.87
+  segments(mean): 0.16 0.26 0.29 0.03 0.00 0.00 0.00
+  segments(max):  1.00 0.35 0.87 0.13 0.00 0.00 0.00
+  slopes: max_up=+0.27@sample62, max_down=-0.36@sample65, zero_crossings=5
+  energy_share: early(0-45)=0.57, middle(46-120)=0.43, late(121-186)=0.00
+  condensed_profile_20=[1.0, 0.03, 0.06, 0.34, 0.24, 0.31, 0.22, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+CASE case_0030
+  amplitude: peak=1.00@sample1, min=0.00, mean=0.09, std=0.18, energy=8.04, area=17.73
+  qrs_shape: width_at_50%peak=3 samples, width_at_80%peak=3 samples, peaks(idx:amp)=[1:1.00, 55:0.72], later_peak=55:0.72
+  segments(mean): 0.24 0.15 0.35 0.00 0.00 0.00 0.00
+  segments(max):  1.00 0.19 0.72 0.02 0.00 0.00 0.00
+  slopes: max_up=+0.13@sample0, max_down=-0.43@sample2, zero_crossings=3
+  energy_share: early(0-45)=0.43, middle(46-120)=0.57, late(121-186)=0.00
+  condensed_profile_20=[0.87, 0.11, 0.08, 0.18, 0.16, 0.29, 0.59, 0.04, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+CASE case_0031
+  amplitude: peak=1.00@sample20, min=0.00, mean=0.26, std=0.36, energy=37.46, area=48.69
+  qrs_shape: width_at_50%peak=52 samples, width_at_80%peak=20 samples, peaks(idx:amp)=[20:1.00, 69:0.78], later_peak=28:0.86
+  segments(mean): 0.70 0.82 0.54 0.00 0.00 0.00 0.00
+  segments(max):  1.00 1.00 0.78 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.17@sample1, max_down=-0.78@sample69, zero_crossings=4
+  energy_share: early(0-45)=0.77, middle(46-120)=0.23, late(121-186)=0.00
+  condensed_profile_20=[0.0, 0.76, 1.0, 0.85, 0.73, 0.7, 0.1, 0.77, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+CASE case_0032
+  amplitude: peak=1.00@sample0, min=0.00, mean=0.14, std=0.21, energy=12.04, area=26.31
+  qrs_shape: width_at_50%peak=7 samples, width_at_80%peak=3 samples, peaks(idx:amp)=[58:0.38, 75:0.96, 79:0.29, 89:0.29], later_peak=75:0.96
+  segments(mean): 0.36 0.16 0.31 0.28 0.00 0.00 0.00
+  segments(max):  1.00 0.28 0.38 0.96 0.00 0.00 0.00
+  slopes: max_up=+0.29@sample72, max_down=-0.60@sample75, zero_crossings=5
+  energy_share: early(0-45)=0.51, middle(46-120)=0.49, late(121-186)=0.00
+  condensed_profile_20=[1.0, 0.16, 0.04, 0.09, 0.26, 0.28, 0.36, 0.28, 0.27, 0.28, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+Return ONLY JSON now.

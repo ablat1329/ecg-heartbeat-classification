@@ -1,0 +1,161 @@
+case_id,test_filtered_index,true_class,true_label
+case_0001,18602,1,Supraventricular ectopic (SVEB)
+case_0002,19592,2,Ventricular ectopic (VEB)
+case_0003,3073,0,Normal
+case_0004,18538,1,Supraventricular ectopic (SVEB)
+case_0005,20215,3,Fusion
+case_0006,12879,0,Normal
+case_0007,19118,2,Ventricular ectopic (VEB)
+case_0008,19230,2,Ventricular ectopic (VEB)
+case_0009,19309,2,Ventricular ectopic (VEB)
+case_0010,19521,2,Ventricular ectopic (VEB)
+case_0011,6013,0,Normal
+case_0012,18766,2,Ventricular ectopic (VEB)
+case_0013,20236,3,Fusion
+case_0014,20154,3,Fusion
+case_0015,20142,3,Fusion
+case_0016,6074,0,Normal
+case_0017,19459,2,Ventricular ectopic (VEB)
+case_0018,19114,2,Ventricular ectopic (VEB)
+case_0019,20279,3,Fusion
+case_0020,18341,1,Supraventricular ectopic (SVEB)
+case_0021,18328,1,Supraventricular ectopic (SVEB)
+case_0022,18375,1,Supraventricular ectopic (SVEB)
+case_0023,18360,1,Supraventricular ectopic (SVEB)
+case_0024,18985,2,Ventricular ectopic (VEB)
+case_0025,20281,3,Fusion
+case_0026,20214,3,Fusion
+case_0027,19563,2,Ventricular ectopic (VEB)
+case_0028,18471,1,Supraventricular ectopic (SVEB)
+case_0029,20176,3,Fusion
+case_0030,20273,3,Fusion
+case_0031,18625,1,Supraventricular ectopic (SVEB)
+case_0032,19643,2,Ventricular ectopic (VEB)
+case_0033,20225,3,Fusion
+case_0034,18261,1,Supraventricular ectopic (SVEB)
+case_0035,19030,2,Ventricular ectopic (VEB)
+case_0036,4750,0,Normal
+case_0037,20282,3,Fusion
+case_0038,20164,3,Fusion
+case_0039,20199,3,Fusion
+case_0040,17803,0,Normal
+case_0041,18699,2,Ventricular ectopic (VEB)
+case_0042,18142,1,Supraventricular ectopic (SVEB)
+case_0043,18497,1,Supraventricular ectopic (SVEB)
+case_0044,20047,2,Ventricular ectopic (VEB)
+case_0045,14259,0,Normal
+case_0046,19286,2,Ventricular ectopic (VEB)
+case_0047,6098,0,Normal
+case_0048,16664,0,Normal
+case_0049,18495,1,Supraventricular ectopic (SVEB)
+case_0050,19681,2,Ventricular ectopic (VEB)
+case_0051,20144,3,Fusion
+case_0052,18815,2,Ventricular ectopic (VEB)
+case_0053,18214,1,Supraventricular ectopic (SVEB)
+case_0054,20231,3,Fusion
+case_0055,20267,3,Fusion
+case_0056,19490,2,Ventricular ectopic (VEB)
+case_0057,19706,2,Ventricular ectopic (VEB)
+case_0058,15399,0,Normal
+case_0059,14459,0,Normal
+case_0060,19078,2,Ventricular ectopic (VEB)
+case_0061,12393,0,Normal
+case_0062,20204,3,Fusion
+case_0063,18133,1,Supraventricular ectopic (SVEB)
+case_0064,18652,1,Supraventricular ectopic (SVEB)
+case_0065,20123,3,Fusion
+case_0066,20190,3,Fusion
+case_0067,5617,0,Normal
+case_0068,20202,3,Fusion
+case_0069,18299,1,Supraventricular ectopic (SVEB)
+case_0070,18304,1,Supraventricular ectopic (SVEB)
+case_0071,8941,0,Normal
+case_0072,18395,1,Supraventricular ectopic (SVEB)
+case_0073,18961,2,Ventricular ectopic (VEB)
+case_0074,20141,3,Fusion
+case_0075,18377,1,Supraventricular ectopic (SVEB)
+case_0076,18041,0,Normal
+case_0077,18455,1,Supraventricular ectopic (SVEB)
+case_0078,6842,0,Normal
+case_0079,20173,3,Fusion
+case_0080,20147,3,Fusion
+case_0081,18252,1,Supraventricular ectopic (SVEB)
+case_0082,20263,3,Fusion
+case_0083,13974,0,Normal
+case_0084,20178,3,Fusion
+case_0085,20124,3,Fusion
+case_0086,20234,3,Fusion
+case_0087,18118,1,Supraventricular ectopic (SVEB)
+case_0088,19822,2,Ventricular ectopic (VEB)
+case_0089,20175,3,Fusion
+case_0090,12631,0,Normal
+case_0091,15875,0,Normal
+case_0092,18235,1,Supraventricular ectopic (SVEB)
+case_0093,18767,2,Ventricular ectopic (VEB)
+case_0094,18212,1,Supraventricular ectopic (SVEB)
+case_0095,18563,1,Supraventricular ectopic (SVEB)
+case_0096,18128,1,Supraventricular ectopic (SVEB)
+case_0097,20207,3,Fusion
+case_0098,19638,2,Ventricular ectopic (VEB)
+case_0099,18401,1,Supraventricular ectopic (SVEB)
+case_0100,3991,0,Normal
+case_0101,1576,0,Normal
+case_0102,18143,1,Supraventricular ectopic (SVEB)
+case_0103,16454,0,Normal
+case_0104,19272,2,Ventricular ectopic (VEB)
+case_0105,4336,0,Normal
+case_0106,19629,2,Ventricular ectopic (VEB)
+case_0107,20194,3,Fusion
+case_0108,7324,0,Normal
+case_0109,18346,1,Supraventricular ectopic (SVEB)
+case_0110,19043,2,Ventricular ectopic (VEB)
+case_0111,18339,1,Supraventricular ectopic (SVEB)
+case_0112,20137,3,Fusion
+case_0113,5357,0,Normal
+case_0114,18890,2,Ventricular ectopic (VEB)
+case_0115,18996,2,Ventricular ectopic (VEB)
+case_0116,18319,1,Supraventricular ectopic (SVEB)
+case_0117,14554,0,Normal
+case_0118,20200,3,Fusion
+case_0119,18225,1,Supraventricular ectopic (SVEB)
+case_0120,326,0,Normal
+case_0121,20094,2,Ventricular ectopic (VEB)
+case_0122,18541,1,Supraventricular ectopic (SVEB)
+case_0123,20027,2,Ventricular ectopic (VEB)
+case_0124,18616,1,Supraventricular ectopic (SVEB)
+case_0125,20203,3,Fusion
+case_0126,18416,1,Supraventricular ectopic (SVEB)
+case_0127,17205,0,Normal
+case_0128,18745,2,Ventricular ectopic (VEB)
+case_0129,20170,3,Fusion
+case_0130,15131,0,Normal
+case_0131,251,0,Normal
+case_0132,18353,1,Supraventricular ectopic (SVEB)
+case_0133,20253,3,Fusion
+case_0134,18971,2,Ventricular ectopic (VEB)
+case_0135,7199,0,Normal
+case_0136,19477,2,Ventricular ectopic (VEB)
+case_0137,19401,2,Ventricular ectopic (VEB)
+case_0138,16231,0,Normal
+case_0139,10365,0,Normal
+case_0140,20276,3,Fusion
+case_0141,18919,2,Ventricular ectopic (VEB)
+case_0142,19278,2,Ventricular ectopic (VEB)
+case_0143,2616,0,Normal
+case_0144,5980,0,Normal
+case_0145,1020,0,Normal
+case_0146,20187,3,Fusion
+case_0147,20136,3,Fusion
+case_0148,19386,2,Ventricular ectopic (VEB)
+case_0149,20230,3,Fusion
+case_0150,19025,2,Ventricular ectopic (VEB)
+case_0151,19883,2,Ventricular ectopic (VEB)
+case_0152,14275,0,Normal
+case_0153,11306,0,Normal
+case_0154,6156,0,Normal
+case_0155,18649,1,Supraventricular ectopic (SVEB)
+case_0156,20223,3,Fusion
+case_0157,11106,0,Normal
+case_0158,18473,1,Supraventricular ectopic (SVEB)
+case_0159,18368,1,Supraventricular ectopic (SVEB)
+case_0160,18282,1,Supraventricular ectopic (SVEB)

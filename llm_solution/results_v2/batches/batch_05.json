@@ -1,0 +1,68 @@
+{
+  "batch_index": 5,
+  "cases": [
+    "case_0041",
+    "case_0042",
+    "case_0043",
+    "case_0044",
+    "case_0045",
+    "case_0046",
+    "case_0047",
+    "case_0048"
+  ],
+  "predictions": {
+    "case_0041": {
+      "predicted_class": 2,
+      "confidence": 0.72,
+      "reason": "High energy/area, low zero-crossings, broad abnormal complex; favors VEB"
+    },
+    "case_0042": {
+      "predicted_class": 3,
+      "confidence": 0.76,
+      "reason": "Classic two-peak fusion morphology, low energy/area matching fusion"
+    },
+    "case_0043": {
+      "predicted_class": 3,
+      "confidence": 0.78,
+      "reason": "Early sharp plus later peak, low-energy fusion morphology"
+    },
+    "case_0044": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Very high energy/area with broad plateau; clear VEB"
+    },
+    "case_0045": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Low-energy multi-peaked narrow variant; matches Normal exemplar"
+    },
+    "case_0046": {
+      "predicted_class": 0,
+      "confidence": 0.64,
+      "reason": "Usual narrow P-QRS-T pattern resembling Normal exemplar"
+    },
+    "case_0047": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Low-energy multi-peaked noisy variant; matches Normal exemplar a"
+    },
+    "case_0048": {
+      "predicted_class": 0,
+      "confidence": 0.56,
+      "reason": "Low-energy narrow multi-component beat; mild fluctuations, favors Normal"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 7627,
+    "output": 302,
+    "reasoning": 37391
+  },
+  "cost": 0.0,
+  "time_sec": 153.09070253372192,
+  "sessions": [
+    "ses_d65006b08ffeym5n7vmb5dENsk"
+  ],
+  "prompt_chars": 16267
+}

@@ -1,0 +1,68 @@
+{
+  "batch_index": 7,
+  "cases": [
+    "case_0057",
+    "case_0058",
+    "case_0059",
+    "case_0060",
+    "case_0061",
+    "case_0062",
+    "case_0063",
+    "case_0064"
+  ],
+  "predictions": {
+    "case_0057": {
+      "predicted_class": 2,
+      "confidence": 0.97,
+      "reason": "Waveform VEB 1.00 and summary VEB 0.52 agree; broad high-energy complex"
+    },
+    "case_0058": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Waveform weak Normal 0.43 margin 0.09; summary rescue Normal 0.92"
+    },
+    "case_0059": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Waveform Normal 1.00; typical narrow normal beat"
+    },
+    "case_0060": {
+      "predicted_class": 2,
+      "confidence": 0.98,
+      "reason": "Waveform VEB 1.00 and summary VEB 1.00 strongly agree"
+    },
+    "case_0061": {
+      "predicted_class": 0,
+      "confidence": 0.92,
+      "reason": "Waveform Normal 0.88 and summary Normal 0.87 agree"
+    },
+    "case_0062": {
+      "predicted_class": 3,
+      "confidence": 0.93,
+      "reason": "Waveform Fusion 0.93 (d=0.00 exemplars); early peak plus late peak"
+    },
+    "case_0063": {
+      "predicted_class": 1,
+      "confidence": 0.97,
+      "reason": "Waveform SVEB 0.95 and summary SVEB 1.00 agree"
+    },
+    "case_0064": {
+      "predicted_class": 0,
+      "confidence": 0.72,
+      "reason": "Waveform Normal 0.75 margin 0.50; summary disagrees SVEB 0.82"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 12824,
+    "output": 348,
+    "reasoning": 461
+  },
+  "cost": 0.0,
+  "time_sec": 3.7936177253723145,
+  "sessions": [
+    "ses_d64d5ca63ffemnP5olH3zfHHz7"
+  ],
+  "prompt_chars": 31770
+}

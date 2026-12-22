@@ -1,0 +1,68 @@
+{
+  "batch_index": 15,
+  "cases": [
+    "case_0121",
+    "case_0122",
+    "case_0123",
+    "case_0124",
+    "case_0125",
+    "case_0126",
+    "case_0127",
+    "case_0128"
+  ],
+  "predictions": {
+    "case_0121": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Both channels unanimously VEB with near-zero waveform distance"
+    },
+    "case_0122": {
+      "predicted_class": 1,
+      "confidence": 0.95,
+      "reason": "Waveform and summary both strongly SVEB, exact nearest matches"
+    },
+    "case_0123": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Waveform VEB unanimous with tiny distance despite split summary"
+    },
+    "case_0124": {
+      "predicted_class": 1,
+      "confidence": 0.6,
+      "reason": "Waveform SVEB 0.62 and nearest3 all SVEB; summary slightly Normal"
+    },
+    "case_0125": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Both channels unanimously Fusion with exact waveform matches"
+    },
+    "case_0126": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Strong waveform Normal (0.84), nearest3 Normal; summary split"
+    },
+    "case_0127": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Both channels strongly Normal with close nearest neighbors"
+    },
+    "case_0128": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Both channels unanimously VEB; wide high-energy complex"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 18069,
+    "output": 290,
+    "reasoning": 260
+  },
+  "cost": 0.0,
+  "time_sec": 3.2597203254699707,
+  "sessions": [
+    "ses_d64d774d7ffeRkLrDG9n07RCA7"
+  ],
+  "prompt_chars": 31646
+}

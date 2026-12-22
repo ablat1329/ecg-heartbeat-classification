@@ -1,0 +1,68 @@
+{
+  "batch_index": 0,
+  "cases": [
+    "case_0001",
+    "case_0002",
+    "case_0003",
+    "case_0004",
+    "case_0005",
+    "case_0006",
+    "case_0007",
+    "case_0008"
+  ],
+  "predictions": {
+    "case_0001": {
+      "predicted_class": 1,
+      "confidence": 0.52,
+      "reason": "Premature narrow second complex after short RR; subtle SVEB, not fusion."
+    },
+    "case_0002": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "Boundary peak, broad elevated plateau, high energy/summary match ventricular ectopic pattern."
+    },
+    "case_0003": {
+      "predicted_class": 0,
+      "confidence": 0.76,
+      "reason": "Low-energy noisy multi-peaked normal variant; no broad ventricular morphology."
+    },
+    "case_0004": {
+      "predicted_class": 1,
+      "confidence": 0.82,
+      "reason": "Broad multiphasic early/mid activity with elevated energy matches high-energy SVEB."
+    },
+    "case_0005": {
+      "predicted_class": 3,
+      "confidence": 0.72,
+      "reason": "Early sharp QRS plus slow mid ramp and later peak; fusion hybrid."
+    },
+    "case_0006": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Very low-amplitude sparse noisy normal variant, no convincing hybrid pattern."
+    },
+    "case_0007": {
+      "predicted_class": 2,
+      "confidence": 0.66,
+      "reason": "Sustained broad plateau, high amplitude_sum, low sign changes indicate bizarre VEB."
+    },
+    "case_0008": {
+      "predicted_class": 2,
+      "confidence": 0.75,
+      "reason": "Boundary peak and late sharp complex with elevated energy fit VEB."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 10769,
+    "output": 320,
+    "reasoning": 58020
+  },
+  "cost": 0.0,
+  "time_sec": 276.67862343788147,
+  "sessions": [
+    "ses_d64f4a632ffeojzfxZQFDZdBLW"
+  ],
+  "prompt_chars": 24371
+}

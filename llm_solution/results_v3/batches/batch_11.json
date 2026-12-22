@@ -1,0 +1,68 @@
+{
+  "batch_index": 11,
+  "cases": [
+    "case_0089",
+    "case_0090",
+    "case_0091",
+    "case_0092",
+    "case_0093",
+    "case_0094",
+    "case_0095",
+    "case_0096"
+  ],
+  "predictions": {
+    "case_0089": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Profile matches Fusion exemplar with early peak and mid-beat second wave."
+    },
+    "case_0090": {
+      "predicted_class": 0,
+      "confidence": 0.8,
+      "reason": "Low-energy narrow two-QRS pattern matches low-amplitude Normal variant."
+    },
+    "case_0091": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Low-energy boundary and late peaks match class-0 normal segmentation pattern."
+    },
+    "case_0092": {
+      "predicted_class": 2,
+      "confidence": 0.87,
+      "reason": "Very broad high-energy monophasic complex with wide 80% plateau: VEB."
+    },
+    "case_0093": {
+      "predicted_class": 2,
+      "confidence": 0.88,
+      "reason": "Matches VEB exemplar with boundary peak and broad low plateau."
+    },
+    "case_0094": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Profile closely matches SVEB exemplar with multi-component elevated mid-beat activity."
+    },
+    "case_0095": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Broad high-energy early complex, wide plateau, matches ventricular ectopic morphology."
+    },
+    "case_0096": {
+      "predicted_class": 1,
+      "confidence": 0.87,
+      "reason": "Matches SVEB exemplar with early and late peaks plus elevated mid-beat profile."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 10741,
+    "output": 315,
+    "reasoning": 6301
+  },
+  "cost": 0.0,
+  "time_sec": 23.85064196586609,
+  "sessions": [
+    "ses_d64ef1e0effec2tBolOzoEFnxD"
+  ],
+  "prompt_chars": 24346
+}

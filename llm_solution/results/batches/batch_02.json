@@ -1,0 +1,67 @@
+{
+  "batch_index": 2,
+  "cases": [
+    "case_0017",
+    "case_0018",
+    "case_0019",
+    "case_0020",
+    "case_0021",
+    "case_0022",
+    "case_0023",
+    "case_0024"
+  ],
+  "predictions": {
+    "case_0017": {
+      "predicted_class": 2,
+      "confidence": 0.5,
+      "reason": "Wide broad QRS-like peaks, large early deflection, abnormal late activity"
+    },
+    "case_0018": {
+      "predicted_class": 2,
+      "confidence": 0.6,
+      "reason": "Wide bizarre complex, sustained high amplitude, abnormal repolarization"
+    },
+    "case_0019": {
+      "predicted_class": 2,
+      "confidence": 0.45,
+      "reason": "Widened QRS with broad mid-beat deflection and late peak"
+    },
+    "case_0020": {
+      "predicted_class": 0,
+      "confidence": 0.6,
+      "reason": "Narrow low-energy beat, normal-like morphology despite late peak"
+    },
+    "case_0021": {
+      "predicted_class": 0,
+      "confidence": 0.65,
+      "reason": "Very narrow low-energy beat, no strong ectopic features"
+    },
+    "case_0022": {
+      "predicted_class": 0,
+      "confidence": 0.75,
+      "reason": "Narrow QRS, normal energy and morphology"
+    },
+    "case_0023": {
+      "predicted_class": 0,
+      "confidence": 0.5,
+      "reason": "Narrow moderate-energy beat, borderline but normal more likely"
+    },
+    "case_0024": {
+      "predicted_class": 1,
+      "confidence": 0.45,
+      "reason": "Narrow QRS but elevated energy and sustained abnormal profile"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9462,
+    "output": 295,
+    "reasoning": 20264
+  },
+  "cost": 0.0,
+  "time_sec": 130.89715790748596,
+  "sessions": [
+    "ses_d651bf8d5ffeGoeYmIlIc1ZaHw"
+  ]
+}

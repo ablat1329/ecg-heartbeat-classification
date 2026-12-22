@@ -1,0 +1,68 @@
+{
+  "batch_index": 3,
+  "cases": [
+    "case_0025",
+    "case_0026",
+    "case_0027",
+    "case_0028",
+    "case_0029",
+    "case_0030",
+    "case_0031",
+    "case_0032"
+  ],
+  "predictions": {
+    "case_0025": {
+      "predicted_class": 0,
+      "confidence": 0.52,
+      "reason": "Very low-energy small beat, narrow early peak, no abnormal components"
+    },
+    "case_0026": {
+      "predicted_class": 3,
+      "confidence": 0.74,
+      "reason": "Matches fusion exemplar: early sharp peak plus distinct later peak"
+    },
+    "case_0027": {
+      "predicted_class": 2,
+      "confidence": 0.6,
+      "reason": "Broad high-energy two-hump complex fitting VEB ranges"
+    },
+    "case_0028": {
+      "predicted_class": 2,
+      "confidence": 0.62,
+      "reason": "Early peak plus low plateau and late peak, resembles VEB exemplar"
+    },
+    "case_0029": {
+      "predicted_class": 3,
+      "confidence": 0.74,
+      "reason": "Identical to fusion pattern A: early peak and later peak"
+    },
+    "case_0030": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Early QRS with later broad peak, resembles fusion pattern B"
+    },
+    "case_0031": {
+      "predicted_class": 2,
+      "confidence": 0.74,
+      "reason": "Very broad, high-energy, many samples above threshold, VEB morphology"
+    },
+    "case_0032": {
+      "predicted_class": 3,
+      "confidence": 0.52,
+      "reason": "Hybrid: sharp early normal-like peak plus later ventricular-like peak"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3871,
+    "output": 301,
+    "reasoning": 4046
+  },
+  "cost": 0.0,
+  "time_sec": 19.11310648918152,
+  "sessions": [
+    "ses_d64f49c45ffej6dulUn1OqcWLv"
+  ],
+  "prompt_chars": 24384
+}

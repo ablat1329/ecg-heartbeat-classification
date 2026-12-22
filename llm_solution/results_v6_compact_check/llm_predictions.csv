@@ -1,0 +1,161 @@
+case_id,predicted_class,confidence,reason,valid
+case_0001,1,0.99,Waveform and summary retrieval both favor SVEB.,1
+case_0002,2,0.99,Waveform and summary retrieval both favor VEB.,1
+case_0003,0,0.98,Waveform and summary retrieval both favor Normal.,1
+case_0004,1,0.99,Waveform and summary retrieval both favor SVEB.,1
+case_0005,3,0.99,Waveform and summary retrieval both favor Fusion.,1
+case_0006,0,0.92,Waveform favors Normal; summary weakly favors SVEB.,1
+case_0007,2,0.98,Waveform and summary retrieval both favor VEB.,1
+case_0008,2,0.99,Waveform and summary retrieval both favor VEB.,1
+case_0009,2,0.93,Waveform strongly favors VEB; summary favors Normal.,1
+case_0010,2,0.99,Waveform and summary retrieval both favor VEB.,1
+case_0011,0,0.96,Waveform strongly favors Normal; summary favors SVEB.,1
+case_0012,2,0.99,Waveform and summary retrieval both favor VEB.,1
+case_0013,3,0.99,Waveform and summary retrieval both favor Fusion.,1
+case_0014,3,0.6,Waveform and summary weakly favor Fusion.,1
+case_0015,2,0.95,Waveform and summary retrieval both favor VEB.,1
+case_0016,0,0.99,Waveform and summary retrieval both favor Normal.,1
+case_0017,2,0.99,Waveform and summary retrieval both favor VEB.,1
+case_0018,2,0.99,Waveform and summary retrieval both favor VEB.,1
+case_0019,2,0.99,Waveform and summary retrieval both favor VEB.,1
+case_0020,1,0.55,Waveform slightly favors SVEB; summary favors Normal.,1
+case_0021,1,0.92,Waveform and summary retrieval both favor SVEB.,1
+case_0022,1,0.55,Waveform favors SVEB; summary favors Normal.,1
+case_0023,1,0.99,Waveform and summary retrieval both favor SVEB.,1
+case_0024,2,0.98,Waveform and summary strongly agree on VEB.,1
+case_0025,3,0.7,Waveform favors Fusion; summary rescue threshold unmet.,1
+case_0026,3,0.99,Both retrievals strongly agree on Fusion.,1
+case_0027,2,0.97,Waveform and summary strongly favor VEB.,1
+case_0028,2,0.95,Waveform strongly favors VEB; summary less consistent.,1
+case_0029,3,0.99,Both retrieval channels strongly indicate Fusion.,1
+case_0030,3,0.99,Both retrieval channels strongly indicate Fusion.,1
+case_0031,1,0.99,Both retrieval channels strongly indicate SVEB.,1
+case_0032,2,0.97,Waveform strongly indicates VEB; summary disagrees.,1
+case_0033,3,0.99,Both retrieval channels strongly indicate Fusion.,1
+case_0034,1,0.99,Both retrieval channels strongly indicate SVEB.,1
+case_0035,2,0.99,Both retrieval channels strongly indicate VEB.,1
+case_0036,0,0.62,"Waveform weakly favors Normal; summary favors SVEB, no rescue.",1
+case_0037,3,0.99,Both retrieval channels strongly indicate Fusion.,1
+case_0038,2,0.55,Waveform weakly favors VEB; summary rescue threshold unmet.,1
+case_0039,3,0.99,Both retrieval channels strongly indicate Fusion.,1
+case_0040,0,0.92,Both retrieval channels agree on Normal.,1
+case_0041,2,0.98,Both retrieval channels strongly indicate VEB.,1
+case_0042,1,0.99,Both retrieval channels strongly indicate SVEB.,1
+case_0043,1,0.99,Both retrieval channels strongly indicate SVEB.,1
+case_0044,2,0.98,Both retrieval channels strongly indicate VEB.,1
+case_0045,0,0.98,Both retrieval channels strongly indicate Normal.,1
+case_0046,2,0.99,Both retrieval channels strongly indicate VEB.,1
+case_0047,0,0.98,Waveform and summary retrieval both favor Normal.,1
+case_0048,0,0.98,Waveform and summary retrieval both favor Normal.,1
+case_0049,1,0.97,Waveform and summary retrieval both favor SVEB.,1
+case_0050,2,0.98,Waveform and summary retrieval both favor VEB.,1
+case_0051,3,0.97,Waveform and summary retrieval both favor Fusion.,1
+case_0052,2,0.98,Waveform and summary retrieval both favor VEB.,1
+case_0053,0,0.96,Waveform and summary retrieval both favor Normal.,1
+case_0054,2,0.95,Waveform and summary retrieval both favor VEB.,1
+case_0055,3,0.96,Waveform and summary retrieval both favor Fusion.,1
+case_0056,2,0.98,Waveform and summary retrieval both favor VEB.,1
+case_0057,2,0.95,Waveform strongly favors VEB; summary narrowly agrees.,1
+case_0058,0,0.62,Summary rescue to Normal; waveform weak.,1
+case_0059,0,0.96,Waveform strongly favors Normal; summary also favors Normal.,1
+case_0060,2,0.98,Waveform and summary retrieval both favor VEB.,1
+case_0061,0,0.97,Waveform and summary retrieval both favor Normal.,1
+case_0062,3,0.93,Waveform strongly favors Fusion; summary splits Normal/Fusion.,1
+case_0063,1,0.97,Waveform and summary retrieval both favor SVEB.,1
+case_0064,0,0.7,Waveform favors Normal; summary favors SVEB.,1
+case_0065,3,0.6,Waveform weakly favors Fusion; summary also weak.,1
+case_0066,3,0.98,Waveform and summary retrieval both favor Fusion.,1
+case_0067,0,0.97,Waveform and summary retrieval both favor Normal.,1
+case_0068,3,0.94,Both retrieval channels favor Fusion.,1
+case_0069,1,0.98,Waveform and summary retrieval both favor SVEB.,1
+case_0070,2,0.95,Waveform retrieval strongly VEB across all neighbors,1
+case_0071,0,0.95,Waveform retrieval unanimously Normal with strong vote,1
+case_0072,1,0.95,Waveform retrieval unanimously SVEB with strong vote,1
+case_0073,2,0.97,Both waveform and summary retrieval strongly VEB,1
+case_0074,3,0.97,Both waveform and summary retrieval unanimously Fusion,1
+case_0075,1,0.95,Both waveform and summary retrieval strongly SVEB,1
+case_0076,0,0.93,Waveform strongly Normal; summary agrees Normal,1
+case_0077,1,0.96,Both waveform and summary retrieval unanimously SVEB,1
+case_0078,0,0.9,Waveform Normal top; summary also Normal,1
+case_0079,3,0.95,Both waveform and summary retrieval strongly Fusion,1
+case_0080,3,0.95,Waveform strongly Fusion; summary mostly Fusion,1
+case_0081,1,0.55,Waveform weak SVEB; summary below rescue threshold,1
+case_0082,3,0.95,Both waveform and summary retrieval strongly Fusion,1
+case_0083,0,0.97,Both waveform and summary retrieval unanimously Normal,1
+case_0084,3,0.96,Both waveform and summary retrieval strongly Fusion,1
+case_0085,2,0.55,Waveform weak VEB; summary below rescue threshold,1
+case_0086,2,0.92,Waveform VEB top; summary unanimously VEB,1
+case_0087,1,0.75,Waveform SVEB top; summary does not concur,1
+case_0088,2,0.55,Waveform weak VEB; summary below rescue threshold,1
+case_0089,3,0.94,Both waveform and summary retrieval strongly Fusion,1
+case_0090,0,0.95,Waveform retrieval unanimously Normal with strong vote,1
+case_0091,0,0.94,Waveform strongly Normal; summary agrees Normal,1
+case_0092,1,0.96,Both waveform and summary retrieval unanimously SVEB,1
+case_0093,2,0.98,Waveform retrieval unanimous VEB; summary also favors VEB.,1
+case_0094,1,0.98,Waveform and summary retrieval both unanimous SVEB.,1
+case_0095,1,0.98,Waveform and summary retrieval both unanimous SVEB.,1
+case_0096,1,0.98,Waveform and summary retrieval both unanimous SVEB.,1
+case_0097,2,0.6,Weak waveform favors VEB; summary confirms VEB.,1
+case_0098,2,0.98,Waveform and summary retrieval both unanimous VEB.,1
+case_0099,1,0.7,"Waveform clearly SVEB; summary disagrees, no rescue.",1
+case_0100,0,0.98,Waveform and summary retrieval both unanimous Normal.,1
+case_0101,1,0.92,"Strong waveform SVEB; summary split, no override.",1
+case_0102,1,0.98,Waveform and summary retrieval both unanimous SVEB.,1
+case_0103,0,0.98,Waveform and summary retrieval both unanimous Normal.,1
+case_0104,2,0.93,Waveform favors VEB; summary unanimous VEB agrees.,1
+case_0105,0,0.98,Waveform and summary retrieval both unanimous Normal.,1
+case_0106,2,0.98,"Strong waveform VEB; summary disagrees, no override.",1
+case_0107,3,0.95,"Strong waveform Fusion; summary split, no override.",1
+case_0108,0,0.6,Weak split waveform; summary rescue to Normal.,1
+case_0109,1,0.7,Waveform favors SVEB; summary Normal below rescue threshold.,1
+case_0110,2,0.98,Waveform and summary retrieval both unanimous VEB.,1
+case_0111,1,0.7,"Waveform favors SVEB; summary disagrees, no rescue.",1
+case_0112,3,0.98,Waveform and summary retrieval both unanimous Fusion.,1
+case_0113,0,0.98,Waveform and summary retrieval both unanimous Normal.,1
+case_0114,2,0.98,Waveform and summary retrieval both unanimous VEB.,1
+case_0115,2,0.98,Waveform and summary retrieval both unanimous VEB.,1
+case_0116,1,0.96,waveform and summary both favor SVEB,1
+case_0117,0,0.95,waveform and summary both favor Normal,1
+case_0118,3,0.92,waveform and summary both favor Fusion,1
+case_0119,1,0.7,waveform favors SVEB; summary favors Normal,1
+case_0120,0,0.95,waveform and summary both favor Normal,1
+case_0121,2,0.97,waveform and summary both favor VEB,1
+case_0122,1,0.95,waveform and summary both favor SVEB,1
+case_0123,2,0.95,waveform strongly favors VEB; summary also VEB,1
+case_0124,1,0.55,"waveform slightly favors SVEB; weak margin, summary disagrees",1
+case_0125,3,0.97,waveform and summary both favor Fusion,1
+case_0126,0,0.9,waveform strongly favors Normal; summary disagrees,1
+case_0127,0,0.95,waveform and summary both favor Normal,1
+case_0128,2,0.97,waveform and summary both favor VEB,1
+case_0129,3,0.95,waveform and summary both favor Fusion,1
+case_0130,0,0.95,waveform and summary both favor Normal,1
+case_0131,2,0.92,waveform and summary both favor VEB,1
+case_0132,1,0.95,waveform and summary both favor SVEB,1
+case_0133,3,0.96,waveform and summary both favor Fusion,1
+case_0134,2,0.97,waveform and summary both favor VEB,1
+case_0135,0,0.92,waveform and summary both favor Normal,1
+case_0136,2,0.97,waveform and summary both favor VEB,1
+case_0137,2,0.96,waveform and summary both favor VEB,1
+case_0138,0,0.95,waveform and summary both favor Normal,1
+case_0139,0,0.98,Waveform and summary both strongly favor Normal,1
+case_0140,3,0.98,Waveform and summary both strongly favor Fusion,1
+case_0141,2,0.98,Waveform and summary both strongly favor VEB,1
+case_0142,2,0.98,Waveform and summary both strongly favor VEB,1
+case_0143,0,0.98,Waveform and summary both strongly favor Normal,1
+case_0144,0,0.65,Waveform favors Normal; summary favors SVEB,1
+case_0145,0,0.98,Waveform and summary both strongly favor Normal,1
+case_0146,3,0.92,Waveform and summary both favor Fusion,1
+case_0147,3,0.98,Waveform and summary both strongly favor Fusion,1
+case_0148,2,0.98,Waveform and summary both strongly favor VEB,1
+case_0149,3,0.98,Waveform and summary both strongly favor Fusion,1
+case_0150,2,0.98,Waveform and summary both strongly favor VEB,1
+case_0151,2,0.98,Waveform and summary both strongly favor VEB,1
+case_0152,0,0.98,Waveform and summary both strongly favor Normal,1
+case_0153,0,0.98,Waveform and summary both strongly favor Normal,1
+case_0154,0,0.9,Both channels favor Normal despite weak waveform,1
+case_0155,1,0.98,Waveform and summary both strongly favor SVEB,1
+case_0156,3,0.98,Waveform and summary both strongly favor Fusion,1
+case_0157,0,0.98,Waveform and summary both strongly favor Normal,1
+case_0158,0,0.9,Waveform strongly favors Normal; summary favors VEB,1
+case_0159,1,0.55,Weak waveform favors SVEB; summary favors Normal,1
+case_0160,1,0.98,Waveform and summary both strongly favor SVEB,1

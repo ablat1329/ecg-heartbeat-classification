@@ -1,0 +1,15 @@
+{
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "n_cases": 20284,
+  "n_predicted": 20284,
+  "total_tokens": {
+    "input": 12792174,
+    "output": 696118,
+    "reasoning": 1647490
+  },
+  "total_cost": 0.0,
+  "total_llm_time_sec": 12318.7,
+  "batches": 882,
+  "workers": 10,
+  "prompt": "compact v6 deterministic rule"
+}

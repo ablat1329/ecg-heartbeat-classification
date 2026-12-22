@@ -1,0 +1,68 @@
+{
+  "batch_index": 12,
+  "cases": [
+    "case_0097",
+    "case_0098",
+    "case_0099",
+    "case_0100",
+    "case_0101",
+    "case_0102",
+    "case_0103",
+    "case_0104"
+  ],
+  "predictions": {
+    "case_0097": {
+      "predicted_class": 2,
+      "confidence": 0.6,
+      "reason": "Weak waveform VEB edge; summary rescue VEB=1.00 confirms"
+    },
+    "case_0098": {
+      "predicted_class": 2,
+      "confidence": 0.99,
+      "reason": "Both waveform and summary retrieval unanimously VEB"
+    },
+    "case_0099": {
+      "predicted_class": 1,
+      "confidence": 0.75,
+      "reason": "Waveform retrieval SVEB=0.78 dominant; summary VEB disagrees"
+    },
+    "case_0100": {
+      "predicted_class": 0,
+      "confidence": 0.99,
+      "reason": "Both retrieval channels unanimously Normal"
+    },
+    "case_0101": {
+      "predicted_class": 1,
+      "confidence": 0.9,
+      "reason": "Waveform SVEB=0.82 strong; summary splits Normal/SVEB"
+    },
+    "case_0102": {
+      "predicted_class": 1,
+      "confidence": 0.99,
+      "reason": "Both retrieval channels unanimously SVEB"
+    },
+    "case_0103": {
+      "predicted_class": 0,
+      "confidence": 0.99,
+      "reason": "Both retrieval channels strongly Normal"
+    },
+    "case_0104": {
+      "predicted_class": 2,
+      "confidence": 0.92,
+      "reason": "Waveform VEB=0.67 top, summary VEB confirms"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4840,
+    "output": 285,
+    "reasoning": 576
+  },
+  "cost": 0.0,
+  "time_sec": 4.378750324249268,
+  "sessions": [
+    "ses_d64d5b08fffe0mn3RN5HE4r8wf"
+  ],
+  "prompt_chars": 31665
+}

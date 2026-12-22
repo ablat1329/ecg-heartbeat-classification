@@ -1,0 +1,68 @@
+{
+  "batch_index": 7,
+  "cases": [
+    "case_0057",
+    "case_0058",
+    "case_0059",
+    "case_0060",
+    "case_0061",
+    "case_0062",
+    "case_0063",
+    "case_0064"
+  ],
+  "predictions": {
+    "case_0057": {
+      "predicted_class": 2,
+      "confidence": 0.98,
+      "reason": "Very broad high-energy plateau, huge area, fits VEB"
+    },
+    "case_0058": {
+      "predicted_class": 2,
+      "confidence": 0.62,
+      "reason": "Broad elevated early/mid hump with low zero-cross, VEB-like"
+    },
+    "case_0059": {
+      "predicted_class": 3,
+      "confidence": 0.72,
+      "reason": "Early sharp spike plus distinct late peak, fusion pattern"
+    },
+    "case_0060": {
+      "predicted_class": 1,
+      "confidence": 0.78,
+      "reason": "Narrow late QRS with elevated early/mid plateau, SVEB-like"
+    },
+    "case_0061": {
+      "predicted_class": 0,
+      "confidence": 0.93,
+      "reason": "Typical normal R/T morphology, matches normal exemplar"
+    },
+    "case_0062": {
+      "predicted_class": 3,
+      "confidence": 0.97,
+      "reason": "Classic early spike plus late peak fusion exemplar"
+    },
+    "case_0063": {
+      "predicted_class": 0,
+      "confidence": 0.62,
+      "reason": "Low-energy multi-peaked variant, normal per low-energy guidance"
+    },
+    "case_0064": {
+      "predicted_class": 1,
+      "confidence": 0.66,
+      "reason": "High-energy elevated early/mid components, SVEB morphology"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3302,
+    "output": 295,
+    "reasoning": 17045
+  },
+  "cost": 0.0,
+  "time_sec": 115.14564871788025,
+  "sessions": [
+    "ses_d64f90530ffe9iKOWBZQQZu4l4"
+  ],
+  "prompt_chars": 16305
+}

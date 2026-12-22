@@ -1,0 +1,67 @@
+{
+  "batch_index": 8,
+  "cases": [
+    "case_0065",
+    "case_0066",
+    "case_0067",
+    "case_0068",
+    "case_0069",
+    "case_0070",
+    "case_0071",
+    "case_0072"
+  ],
+  "predictions": {
+    "case_0065": {
+      "predicted_class": 1,
+      "confidence": 0.62,
+      "reason": "Multiple early/mid peaks, narrow QRS, elevated mid energy; SVEB-like."
+    },
+    "case_0066": {
+      "predicted_class": 3,
+      "confidence": 0.93,
+      "reason": "Early spike plus distinct mid-beat component; matches fusion example."
+    },
+    "case_0067": {
+      "predicted_class": 0,
+      "confidence": 0.78,
+      "reason": "Narrow QRS with otherwise normal morphology; small waves only."
+    },
+    "case_0068": {
+      "predicted_class": 0,
+      "confidence": 0.83,
+      "reason": "Very low energy narrow beat, no ectopic features; normal."
+    },
+    "case_0069": {
+      "predicted_class": 1,
+      "confidence": 0.94,
+      "reason": "Narrow QRS with large early/mid peaks; closely matches SVEB example."
+    },
+    "case_0070": {
+      "predicted_class": 0,
+      "confidence": 0.68,
+      "reason": "Broad low-amplitude baseline but narrow QRS, no ectopic peaks; normal."
+    },
+    "case_0071": {
+      "predicted_class": 0,
+      "confidence": 0.62,
+      "reason": "Narrow QRS with modest P/T-like waves; no strong ectopic evidence."
+    },
+    "case_0072": {
+      "predicted_class": 0,
+      "confidence": 0.84,
+      "reason": "Low-energy narrow beat, near-flat tail; normal morphology."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9135,
+    "output": 314,
+    "reasoning": 15959
+  },
+  "cost": 0.0,
+  "time_sec": 182.77631783485413,
+  "sessions": [
+    "ses_d6518584effee08f1uitZ9A9lp"
+  ]
+}

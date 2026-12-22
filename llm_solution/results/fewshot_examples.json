@@ -1,0 +1,30 @@
+[
+  {
+    "case_id": "example_class_0",
+    "true_class": 0,
+    "label": "Normal",
+    "features_text": "CASE example_class_0\n  amplitude: peak=1.00@sample85, min=0.00, mean=0.08, std=0.17, energy=6.38, area=15.39\n  qrs_shape: width_at_50%peak=5 samples, width_at_80%peak=2 samples, peaks(idx:amp)=[66:0.20, 85:1.00, 90:0.08], later_peak=94:0.07\n  segments(mean): 0.16 0.08 0.15 0.24 0.01 0.00 0.00\n  segments(max):  0.98 0.16 0.20 1.00 0.06 0.00 0.00\n  slopes: max_up=+0.26@sample82, max_down=-0.48@sample86, zero_crossings=3\n  energy_share: early(0-45)=0.39, middle(46-120)=0.61, late(121-186)=0.00\n  condensed_profile_20=[0.96, 0.06, 0.03, 0.02, 0.16, 0.12, 0.14, 0.17, 0.15, 0.01, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+    "train_index": 14148
+  },
+  {
+    "case_id": "example_class_1",
+    "true_class": 1,
+    "label": "Supraventricular ectopic (SVEB)",
+    "features_text": "CASE example_class_1\n  amplitude: peak=1.00@sample93, min=0.00, mean=0.20, std=0.20, energy=15.07, area=36.84\n  qrs_shape: width_at_50%peak=3 samples, width_at_80%peak=1 samples, peaks(idx:amp)=[37:0.61, 93:1.00, 106:0.31], later_peak=106:0.31\n  segments(mean): 0.30 0.45 0.31 0.34 0.12 0.00 0.00\n  segments(max):  0.98 0.61 0.35 1.00 0.31 0.00 0.00\n  slopes: max_up=+0.30@sample91, max_down=-0.59@sample1, zero_crossings=5\n  energy_share: early(0-45)=0.55, middle(46-120)=0.45, late(121-186)=0.00\n  condensed_profile_20=[0.98, 0.2, 0.33, 0.45, 0.55, 0.31, 0.33, 0.32, 0.28, 0.27, 0.13, 0.28, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+    "train_index": 74577
+  },
+  {
+    "case_id": "example_class_2",
+    "true_class": 2,
+    "label": "Ventricular ectopic (VEB)",
+    "features_text": "CASE example_class_2\n  amplitude: peak=1.00@sample98, min=0.00, mean=0.32, std=0.28, energy=33.93, area=59.25\n  qrs_shape: width_at_50%peak=11 samples, width_at_80%peak=3 samples, peaks(idx:amp)=[32:0.73, 81:0.58, 98:1.00], later_peak=106:0.46\n  segments(mean): 0.37 0.64 0.50 0.52 0.40 0.00 0.00\n  segments(max):  0.68 0.73 0.51 0.62 1.00 0.00 0.00\n  slopes: max_up=+0.16@sample95, max_down=-0.44@sample112, zero_crossings=3\n  energy_share: early(0-45)=0.42, middle(46-120)=0.58, late(121-186)=0.00\n  condensed_profile_20=[0.68, 0.23, 0.6, 0.71, 0.59, 0.51, 0.49, 0.49, 0.53, 0.5, 0.99, 0.45, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+    "train_index": 76758
+  },
+  {
+    "case_id": "example_class_3",
+    "true_class": 3,
+    "label": "Fusion",
+    "features_text": "CASE example_class_3\n  amplitude: peak=1.00@sample1, min=0.00, mean=0.10, std=0.19, energy=8.26, area=18.55\n  qrs_shape: width_at_50%peak=3 samples, width_at_80%peak=3 samples, peaks(idx:amp)=[1:1.00, 59:0.75], later_peak=59:0.75\n  segments(mean): 0.24 0.16 0.38 0.00 0.00 0.00 0.00\n  segments(max):  1.00 0.21 0.75 0.04 0.00 0.00 0.00\n  slopes: max_up=+0.20@sample0, max_down=-0.41@sample2, zero_crossings=3\n  energy_share: early(0-45)=0.42, middle(46-120)=0.58, late(121-186)=0.00\n  condensed_profile_20=[0.8, 0.11, 0.1, 0.19, 0.16, 0.16, 0.73, 0.09, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+    "train_index": 80789
+  }
+]

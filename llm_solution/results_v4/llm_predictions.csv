@@ -1,0 +1,161 @@
+case_id,predicted_class,confidence,reason,valid
+case_0001,1,0.78,Strong SVEB retrieval; low-energy early multi-component beat,1
+case_0002,2,0.88,Unanimous VEB retrieval; early peak with later broad wave,1
+case_0003,0,0.8,Normal retrieval; low-energy noisy two-peak normal variant,1
+case_0004,1,0.85,Unanimous SVEB retrieval; high-energy multi-peaked beat,1
+case_0005,3,0.8,Fusion retrieval; early sharp peak plus later peak,1
+case_0006,1,0.58,Nearest SVEB beats; subtle low-energy two-component morphology,1
+case_0007,2,0.75,VEB retrieval; broad low-sign-change plateau with late peak,1
+case_0008,2,0.88,Unanimous VEB retrieval; early peak plus later dominant wave,1
+case_0009,0,0.55,Retrieval favors Normal; low-energy narrow beat with late wave like Normal variant,1
+case_0010,2,0.9,Unanimous VEB retrieval; early sharp peak plus distinct later plateau wave,1
+case_0011,1,0.8,Strong SVEB retrieval; multi-component moderate-energy narrow beat,1
+case_0012,2,0.92,Near-unanimous VEB retrieval; broad early plateau and later dominant peak,1
+case_0013,3,0.88,Unanimous Fusion retrieval; low-energy early peak plus broad later peak,1
+case_0014,3,0.7,Fusion retrieval majority; very low energy early peak plus late second peak,1
+case_0015,2,0.85,VEB retrieval majority; wide broad high-energy complex with two components,1
+case_0016,0,0.85,Unanimous Normal retrieval; high-energy multi-peaked but structured Normal beat,1
+case_0017,2,0.9,Early sharp peak plus later wave matches VEB; retrieval strongly VEB,1
+case_0018,2,0.86,Broad plateau and late wave; retrieval unanimously VEB,1
+case_0019,2,0.9,Matches VEB early-peak/later-wave pattern; retrieval strongly VEB,1
+case_0020,0,0.72,Narrow low-energy dual spike without hybrid broad morphology; retrieval Normal,1
+case_0021,1,0.56,"Low-energy subtle beat; retrieval favors SVEB, morphology not contradictory",1
+case_0022,0,0.76,Low-energy noisy multispike Normal variant; nearest retrieval all Normal,1
+case_0023,1,0.9,Narrow early complex with preceding component; retrieval unanimously SVEB,1
+case_0024,2,0.92,Narrow global peak with early wave matches VEB exemplar; retrieval VEB,1
+case_0025,1,0.42,Very low-energy narrow early spike; retrieval favors SVEB over Fusion,1
+case_0026,3,0.85,Early sharp QRS plus distinct later peak; unanimous Fusion retrieval,1
+case_0027,2,0.8,"Broad high-energy multi-peaked complex, unanimous VEB retrieval",1
+case_0028,0,0.4,Narrow low-energy two-peak pattern; retrieval split Normal/VEB near tie,1
+case_0029,3,0.9,Early sharp peak plus later peak matching Fusion exemplar; strong Fusion votes,1
+case_0030,3,0.85,Early peak plus distinct mid-late wave; unanimous Fusion retrieval,1
+case_0031,1,0.88,Wide high-energy broad complex matching aberrated SVEB exemplar; unanimous SVEB,1
+case_0032,2,0.5,Nearly identical to labeled VEB early-plus-later-wave exemplar despite Normal retrieval,1
+case_0033,3,0.94,early sharp peak plus distinct later peak; unanimous Fusion retrieval,1
+case_0034,1,0.94,multi-component narrow high-energy beat; unanimous SVEB retrieval,1
+case_0035,2,0.93,broad high-energy plateau morphology; unanimous VEB retrieval,1
+case_0036,1,0.78,low-energy early spike and late dominant peak; retrieval favors SVEB,1
+case_0037,3,0.95,early sharp peak and later distinct wave; unanimous Fusion retrieval,1
+case_0038,0,0.48,very low-energy narrow spike with tiny later bump; favors Normal,1
+case_0039,3,0.96,classic early sharp QRS plus later peak; unanimous Fusion retrieval,1
+case_0040,0,0.84,moderate-energy multi-peaked broad complex; retrieval favors Normal,1
+case_0041,2,0.7,Unanimous VEB retrieval; wide two-peak high-energy complex,1
+case_0042,1,0.85,Near-exact SVEB retrieval match; low-energy double-peak early beat,1
+case_0043,1,0.85,Strong SVEB votes and morphology matching case_0042,1
+case_0044,2,0.65,"Unanimous VEB retrieval; broad plateau with late peak, high energy",1
+case_0045,0,0.8,Normal retrieval strong; low-energy variant with late narrow peak,1
+case_0046,2,0.75,Very close VEB retrieval match; multi-component mid-peak complex,1
+case_0047,0,0.85,Unanimous Normal retrieval; typical low-energy narrow beat,1
+case_0048,0,0.5,Retrieval favors Normal; typical narrow two-peak Normal profile,1
+case_0049,1,0.93,Retrieval strongly SVEB; high-energy multi-component morphology matches SVEB exemplar,1
+case_0050,2,0.88,Retrieval unanimous VEB; early peak plus later distinct VEB wave,1
+case_0051,3,0.87,Retrieval strongly Fusion; early peak plus later dominant peak classic pattern,1
+case_0052,2,0.93,Retrieval unanimous VEB; broad high-energy plateau classic wide VEB,1
+case_0053,0,0.62,Retrieval favors Normal; low-energy narrow beat with normal morphology,1
+case_0054,2,0.78,Closest retrieval VEB; early sharp peak plus later wave VEB pattern,1
+case_0055,3,0.86,Retrieval strongly Fusion; pattern A early peak plus later dominant wave,1
+case_0056,2,0.86,Retrieval unanimous VEB; broad early peak with later ventricular wave,1
+case_0057,0,0.5,Broad multi-peak plateau matches wide BBB Normal exemplar; retrieval tied,1
+case_0058,0,0.85,"Narrow single QRS, retrieval strongly Normal",1
+case_0059,0,0.65,Profile nearly identical to narrow Normal exemplar,1
+case_0060,2,0.85,"Early sharp peak plus later wave matching VEB exemplar, retrieval VEB",1
+case_0061,0,0.85,"Single structured QRS, retrieval strongly Normal",1
+case_0062,3,0.6,Exact match to Fusion pattern A exemplar despite split retrieval,1
+case_0063,1,0.8,"Low-energy early-only SVEB, retrieval unanimous SVEB",1
+case_0064,1,0.65,"Multi-peaked moderate-energy beat, retrieval strongly SVEB",1
+case_0065,3,0.58,Early sharp peak plus distinct late peak; retrieval favors Fusion,1
+case_0066,3,0.92,Classic early peak plus later peak; retrieval unanimously Fusion,1
+case_0067,0,0.85,Low-energy two-peak pattern matches Normal exemplar; retrieval Normal,1
+case_0068,3,0.7,Very low-energy early peak; nearest training match is Fusion,1
+case_0069,1,0.9,High-energy multi-peaked SVEB morphology; unanimous SVEB retrieval,1
+case_0070,0,0.9,Typical narrow Normal beat; unanimous Normal retrieval,1
+case_0071,0,0.65,Narrow separated beats; retrieval favors Normal over SVEB/VEB,1
+case_0072,1,0.58,Low-energy subtle early beat; retrieval favors SVEB,1
+case_0073,2,0.85,Unanimous VEB retrieval; early peak with broad plateau and high energy,1
+case_0074,3,0.9,Unanimous Fusion retrieval; classic early sharp peak plus distinct later peak,1
+case_0075,1,0.85,Strong SVEB retrieval; high-energy narrow multi-component waveform matching SVEB exemplar,1
+case_0076,0,0.7,"Normal retrieval dominant; narrow single dominant peak, modest width",1
+case_0077,1,0.9,Unanimous SVEB retrieval; multi-peaked high-energy pattern near SVEB exemplar,1
+case_0078,0,0.75,Wide high-energy BBB-like beat; Normal retrieval dominant over VEB,1
+case_0079,3,0.95,Near-exact Fusion exemplar match; early peak plus later dominant peak,1
+case_0080,3,0.65,"Fusion vote max; early sharp peak plus later distinct wave, low energy",1
+case_0081,0,0.85,"Narrow typical single-peak beat; all nearest neighbors Normal, votes Normal 0.70",1
+case_0082,3,0.85,"Early sharp QRS plus distinct late peak; Fusion votes 1.00, nearest all Fusion",1
+case_0083,0,0.82,"Wide high-energy BBB-type beat; retrieval Normal 1.00, matches wide AAMI-N exemplar",1
+case_0084,3,0.9,"Early sharp QRS plus later peak, low energy; near-identical Fusion exemplar, votes 1.00",1
+case_0085,2,0.75,Very wide high-energy plateau beat with broad late peak; retrieval leans VEB 0.73,1
+case_0086,2,0.78,"Multi-component wide beat; nearest3 all VEB, votes VEB 1.00",1
+case_0087,3,0.4,"Two comparable early/late peaks, late cutoff; split votes but Fusion exemplar-like morphology",1
+case_0088,1,0.38,"Very low-amplitude narrow beat; split votes, nearest neighbor SVEB",1
+case_0089,3,0.94,Early sharp peak plus distinct dominant later wave; unanimous Fusion retrieval.,1
+case_0090,0,0.84,Very low-energy isolated QRS; nearest Normal and strong Normal votes.,1
+case_0091,0,0.82,Low-energy late peak resembles Normal variant; strong Normal retrieval margin.,1
+case_0092,1,0.94,Wide high-energy beat matches aberrated SVEB exemplar; unanimous SVEB retrieval.,1
+case_0093,2,0.72,Early sharp plus later dominant wave matches VEB exemplar; VEB retrieval.,1
+case_0094,1,0.9,Multi-peaked moderate-energy morphology; unanimous SVEB retrieval and closest neighbors.,1
+case_0095,1,0.94,Broad high-energy complex matches aberrated SVEB exemplar; unanimous SVEB retrieval.,1
+case_0096,1,0.92,Early and late components match SVEB exemplar; unanimous SVEB retrieval.,1
+case_0097,2,0.9,"Broad plateau-like early/dominant complex, low sign changes, unanimous VEB retrieval",1
+case_0098,2,0.93,"Wide high-energy broad plateau QRS, unanimous close VEB retrieval",1
+case_0099,2,0.7,"Early sharp peak plus late wave, low sign changes, strong VEB retrieval",1
+case_0100,0,0.6,Multi-peak normal variant; retrieval unanimously Normal with very close neighbors,1
+case_0101,0,0.5,"Borderline high-energy multiphasic beat; retrieval slightly favors Normal, nearest3 Normal",1
+case_0102,1,0.75,"Elevated multiphasic signal, unanimous SVEB retrieval with close neighbors",1
+case_0103,0,0.85,Low-energy Normal variant matching noisy Normal exemplar; strong Normal retrieval,1
+case_0104,2,0.8,"Early sharp peak plus distinct later wave, low sign changes, unanimous VEB retrieval",1
+case_0105,0,0.88,Retrieval Normal unanimous; low-energy narrow beat matches Normal variant exemplar,1
+case_0106,1,0.72,Retrieval strongly favors SVEB; wide multi-peak aberrated beat fits S group,1
+case_0107,3,0.54,Retrieval split Normal/Fusion; profile and later 0.84 peak match Fusion pattern A exemplar,1
+case_0108,0,0.86,Retrieval Normal 0.92; low-energy two-peak pattern matches Normal low-energy exemplar,1
+case_0109,0,0.86,"Retrieval Normal unanimous; very low energy narrow beat with tail, classic Normal",1
+case_0110,2,0.84,"Retrieval VEB unanimous; broad abnormal plateau with late wave, high amplitude_sum",1
+case_0111,0,0.75,Retrieval Normal 0.73; structured peak at 90 with early tail like Normal exemplar,1
+case_0112,3,0.85,Retrieval Fusion unanimous; early peak plus later 0.78 peak fits Fusion ranges,1
+case_0113,0,0.95,Narrow low-energy beat matching Normal exemplar; unanimous Normal retrieval.,1
+case_0114,2,0.88,Wide plateau with late dominant peak; unanimous VEB retrieval.,1
+case_0115,2,0.9,Broad early component plus late peak; very close VEB neighbors.,1
+case_0116,1,0.85,Multi-peaked high-energy beat matching SVEB exemplar; strong SVEB retrieval.,1
+case_0117,0,0.8,Typical narrow Normal with early and late peaks; Normal nearest neighbors.,1
+case_0118,3,0.9,Hybrid early sharp peak and later peak; very close Fusion neighbors.,1
+case_0119,0,0.68,"Low-energy Normal pattern; three nearest Normal neighbors, retrieval favors Normal.",1
+case_0120,0,0.85,Matches typical narrow Normal exemplar closely; Normal retrieval dominant.,1
+case_0121,2,0.8,"Unanimous VEB retrieval; broad plateau with late dominant peak, low sign changes",1
+case_0122,1,0.85,SVEB retrieval strong; matches high-energy SVEB two-component profile,1
+case_0123,2,0.45,"Retrieval split VEB/SVEB; early sharp peak plus later wave, low sign changes",1
+case_0124,1,0.48,"Votes near tie; nearest SVEB, high energy and multi-peak SVEB-like profile",1
+case_0125,3,0.85,"Unanimous Fusion retrieval; early sharp peak plus distinct later peak, low energy",1
+case_0126,1,0.45,Split votes; matches subtle low-energy SVEB exemplar with twin peaks,1
+case_0127,0,0.82,Strong Normal retrieval; moderate-energy structured multi-peak beat,1
+case_0128,2,0.78,"Unanimous VEB retrieval; wide high-energy broad complex, only 2 sign changes",1
+case_0129,3,0.9,"Early sharp QRS plus late 0.88 peak; retrieval strongly Fusion, matches pattern A",1
+case_0130,0,0.6,"Two narrow normal-looking peaks, retrieval Normal 0.62; late boundary beat",1
+case_0131,2,0.62,Sustained broad mid elevation then late peak; VEB retrieval 0.64,1
+case_0132,1,0.8,"High-energy narrow multi-peaked, matches SVEB exemplar and retrieval 0.70",1
+case_0133,3,0.9,"Early sharp QRS plus mid 0.86 peak; Fusion retrieval 0.92, all nearest Fusion",1
+case_0134,2,0.8,"Early sharp peak, plateau, late sharp peak; VEB retrieval 1.00",1
+case_0135,0,0.75,"High-energy multi-peaked narrow complex, matches Normal exemplar c0_04; Normal 0.64",1
+case_0136,2,0.95,"Very wide high-energy classic VEB, matches exemplar; VEB retrieval 1.00",1
+case_0137,2,0.75,Early sharp peak plus late wave; VEB retrieval 0.81,1
+case_0138,0,0.7,"Low-energy narrow beat, Normal retrieval 0.67",1
+case_0139,0,0.85,"Moderate-energy multi-peaked, Normal retrieval 0.92",1
+case_0140,3,0.95,"Classic Fusion pattern A, matches Fusion exemplar closely",1
+case_0141,2,0.85,"Wide high-energy 92-sample complex, unanimous VEB retrieval",1
+case_0142,2,0.85,"Early peak plus late dominant wave, unanimous VEB retrieval",1
+case_0143,0,0.85,"Narrow typical beat, Normal retrieval 0.92",1
+case_0144,1,0.65,"High-energy multi-peaked beat, SVEB retrieval 0.66",1
+case_0145,0,0.95,"Narrow low-energy beat, retrieval Normal 1.00, typical AAMI-N",1
+case_0146,3,0.62,"Early peak plus distinct late peak, Fusion votes 0.67 with Fusion nearest neighbors",1
+case_0147,3,0.93,"Classic early sharp peak plus later peak, Fusion 1.00, matches Fusion exemplar",1
+case_0148,2,0.78,"Early dominant beat with long abnormal plateau and late wave, VEB 1.00",1
+case_0149,3,0.85,"Low-energy early peak plus distinct later peak, Fusion 0.91",1
+case_0150,2,0.95,"Wide high-energy broad plateau beat, VEB 1.00, matches VEB exemplar",1
+case_0151,2,0.85,"Very wide high-energy beat with abnormal plateau, VEB retrieval 0.93",1
+case_0152,0,0.78,"Multi-peaked moderate-energy structured beat, Normal 0.93, resembles Normal exemplar",1
+case_0153,0,0.75,"Structured peak, retrieval unanimous Normal",1
+case_0154,0,0.55,"Multi-component but retrieval leans Normal, nearest3 all Normal",1
+case_0155,1,0.85,Retrieval unanimous SVEB; multi-peak early/mid morphology,1
+case_0156,3,0.9,"Low-energy early peak plus later peak, matches Fusion pattern A",1
+case_0157,0,0.8,"Wide high-energy BBB-like beat, retrieval unanimous Normal",1
+case_0158,2,0.5,Retrieval strongly VEB; early deflection plus late dominant peak,1
+case_0159,0,0.7,"Low-energy noisy Normal variant, retrieval Normal-dominant",1
+case_0160,1,0.9,Retrieval unanimous SVEB; morphology matches SVEB exemplar,1

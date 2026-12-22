@@ -1,0 +1,68 @@
+{
+  "batch_index": 16,
+  "cases": [
+    "case_0129",
+    "case_0130",
+    "case_0131",
+    "case_0132",
+    "case_0133",
+    "case_0134",
+    "case_0135",
+    "case_0136"
+  ],
+  "predictions": {
+    "case_0129": {
+      "predicted_class": 3,
+      "confidence": 0.99,
+      "reason": "Waveform and summary both strongly favor Fusion"
+    },
+    "case_0130": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Waveform and summary both favor Normal"
+    },
+    "case_0131": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Waveform and summary both favor VEB"
+    },
+    "case_0132": {
+      "predicted_class": 1,
+      "confidence": 0.98,
+      "reason": "Waveform and summary both strongly favor SVEB"
+    },
+    "case_0133": {
+      "predicted_class": 3,
+      "confidence": 0.98,
+      "reason": "Waveform and summary both strongly favor Fusion"
+    },
+    "case_0134": {
+      "predicted_class": 2,
+      "confidence": 0.99,
+      "reason": "Waveform and summary both unanimously favor VEB"
+    },
+    "case_0135": {
+      "predicted_class": 0,
+      "confidence": 0.92,
+      "reason": "Waveform and summary both favor Normal"
+    },
+    "case_0136": {
+      "predicted_class": 2,
+      "confidence": 0.99,
+      "reason": "Waveform and summary both unanimously favor VEB"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 6150,
+    "output": 264,
+    "reasoning": 535
+  },
+  "cost": 0.0,
+  "time_sec": 5.157260417938232,
+  "sessions": [
+    "ses_d64d593bbffegDgQVdYAZLSU1w"
+  ],
+  "prompt_chars": 31742
+}

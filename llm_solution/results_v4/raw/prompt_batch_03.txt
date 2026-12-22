@@ -1,0 +1,278 @@
+You are an expert cardiologist/ECG annotator. Classify single-lead ECG heartbeat segments into four AAMI-style diagnostic groups. Use ONLY this message; do NOT call tools, read files, or browse.
+
+EVALUATION PRIOR: this benchmark set is CLASS-BALANCED (~25% per class, 40 cases/class); all four classes are equally important (macro-F1). This is not natural clinical prevalence - do not default to Normal because of natural prevalence. Class 4 (Q: unknown/paced) is excluded from this task.
+
+AAMI class definitions (scientifically important - the groups are heterogeneous):
+- 0 = AAMI N group: normal sinus beats PLUS bundle-branch-block (LBBB/RBBB) beats and atrial/junctional escape beats. It INCLUDES narrow typical Normal beats, wide/high-energy BBB beats, low-amplitude noisy multi-peaked variants, and moderate/high-energy multi-peaked Normal beats whose energy/above50 overlaps SVEB. Do NOT label VEB or SVEB merely because QRS is wide, energy is high, or multiple peaks are present.
+- 1 = AAMI S group (SVEB): atrial premature, aberrant atrial premature, junctional premature, and supraventricular premature beats. SVEB is heterogeneous: it can be low- or high-energy, narrow or wide/aberrated. Subtle SVEB can closely resemble Normal; wide/high-energy aberrated SVEB can mimic VEB. Use the full morphology and retrieval context, not energy alone.
+- 2 = AAMI V group (VEB): premature ventricular contractions and ventricular escape beats. Typically wide/bizarre QRS, large abnormal early deflection/plateau, abnormal repolarization, high energy/amplitude_sum. However class-0 BBB beats can also look wide/high-energy. The global peak often sits at/near sample 0, so contiguous_width50 can be small for some VEBs; a VEB may also show an early sharp peak plus a distinct later wave without being Fusion. Use total samples_at_or_above_50%/80%_of_peak, energy/amplitude_sum, segment pattern, exemplars and retrieval together.
+- 3 = AAMI F group (Fusion): fusion of a ventricular ectopic and a normal beat - genuine hybrid morphology combining broad/abnormal ventricular-like and normal-like components. Fusion is heterogeneous: it can be the classic low-energy early-peak+later-peak pattern OR a higher-energy broad multi-component mixture with a later dominant peak. Do NOT call Fusion merely because two peaks or a later wave are present; ordinary Normal/SVEB/VEB beats often have later waves. Avoid overcalling Fusion without clear hybrid evidence.
+
+Signal/feature definitions (precise):
+- Each beat = 187 normalized samples in [0,1], segmented around the heartbeat; the dominant peak may be near sample 0 OR later; tails are often zero-padded.
+- amplitude: max (value @ sample index of global peak), min, mean, std; sum_of_squares_energy = sum(x^2); amplitude_sum = sum(x) (not a clinical area).
+- width: samples_at_or_above_50%_of_peak = total count of samples >= 50% of global max; samples_at_or_above_80%_of_peak = total count >=80% of max; contiguous_width50/80 = contiguous samples around the global peak above threshold (truncated at sample 0/186, so can underestimate broad waves at the boundary).
+- peaks(idx:amplitude) = up to 4 tallest local maxima (prominence >=0.08, min distance 4 samples); max_sample_after_(global_peak_index+8) = maximum value after 8 samples past the global peak (not necessarily a true second QRS).
+- segment_means / segment_maxima = 7 consecutive bins: 0-20, 21-45, 46-70, 71-95, 96-120, 121-150, 151-186.
+- slopes: max_up & max_down of first difference; sign_changes_across_0.1_threshold = count of crossings of level 0.1 (not zero-crossings of the raw waveform).
+- energy_share: fraction of total sum-of-squares energy in early (0-45), middle (46-120), late (121-186).
+- condensed_profile_25: 25 amplitude samples equally spaced at indices 0..186 - coarse shape profile; all classes vary widely.
+
+TRAINING-RETRIEVAL CONTEXT (new in v4; training data only, NO test labels):
+Each blind case ends with a line:
+  training_retrieval: nearest3=[Class(d=...), ...]; knn11_weighted_votes: Normal=..., SVEB=..., VEB=..., Fusion=...
+This was computed by standardizing 10 features on the training pool (sum_of_squares_energy, amplitude_sum, width50, above50, above80, threshold_sign_changes, max_after_peak, early/mid/late energy shares), finding the 11 nearest training beats by Euclidean distance (no argmax feature), and taking distance-weighted class fractions. nearest3 lists the three closest training beats. The votes sum to ~1.00.
+How to use retrieval:
+- Treat retrieval as strong empirical evidence from the 10,864 training beats; it is a hint, not a label. Use it especially for the hard overlaps: Normal vs SVEB, wide SVEB vs VEB, VEB vs Fusion, low-energy Fusion vs Normal.
+- If one class has a clear vote maximum (>=0.45 and margin >=0.15 over the runner-up), start from that class; override only if the case's morphology clearly contradicts the class definition/exemplar (for example, a wide structured beat matching the wide AAMI-N example better than VEB).
+- If votes are split/close, use nearest3 labels, profile shape and the full feature pattern.
+- Do not invent a retrieval value; use the one printed on the case.
+
+Decision procedure (concise, per case):
+1. Read retrieval votes and margin.
+2. Use the full pattern (profile + energy + width counts + peaks/segments), not one scalar. High energy/amplitude_sum alone does not decide SVEB or Fusion.
+3. VEB vs wide AAMI-N: both can be wide/high-energy; compare the wide AAMI-N exemplar and wide VEB exemplar; aberrant/wide SVEB is also possible.
+4. Normal vs SVEB: SVEB can be subtle and low/high energy; use the exemplar boundaries and retrieval rather than calling SVEB just because of energy, multiple peaks, or later waves.
+5. Fusion: require clear hybrid morphology; avoid overcalling Fusion on ordinary two-peak beats, and remember pattern B (higher-energy later-dominant Fusion).
+6. Confidence: conservative/calibrated (0.9+ only if very confident; ~0.4-0.6 if ambiguous).
+
+Return ONLY valid JSON (no markdown fences, no extra text):
+{"predictions":[{"case_id":"case_0001","predicted_class":0,"confidence":0.0,"reason":"short reason <=15 words"}]}
+Include EVERY case_id from the batch exactly once (count them before finalizing); predicted_class in {0,1,2,3}; confidence in [0,1].
+
+
+Training-set reference ranges from a random sample of 4,000 training beats/class (actual SVEB 2,223 and Fusion 641) - 25th / 50th / 75th percentiles (classes overlap strongly; soft context only, NOT cutoffs):
+- 0 Normal/AAMI-N: energy=6.27/8.99/15.65, amplitude_sum=17.34/24.26/36.24, samples_above50=5/7/11, samples_above80=3/4/5, argmax=0/0/86, threshold_sign_changes=5/5/9, max_after_peak=0.23/0.8/0.96
+- 1 SVEB/AAMI-S: energy=8.05/14.68/20.61, amplitude_sum=22.24/35.99/47.98, samples_above50=5/11/17, samples_above80=2/3/4, argmax=0/1/88, threshold_sign_changes=4/5/5, max_after_peak=0.31/0.6/0.93
+- 2 VEB/AAMI-V: energy=12.2/18.76/33.63, amplitude_sum=29.65/40.33/58.91, samples_above50=8/13/52, samples_above80=3/5/9, argmax=1/80/104, threshold_sign_changes=2/3/3, max_after_peak=0.31/0.49/0.81
+- 3 Fusion/AAMI-F: energy=6.94/8.01/8.99, amplitude_sum=16.9/18.65/20.69, samples_above50=6/7/13, samples_above80=2/3/4, argmax=0/0/1, threshold_sign_changes=3/5/5, max_after_peak=0.77/0.84/0.89
+
+Per-class mean condensed_profile_25 from training (average shape only; within-class variance is large - use as a rough morphology reference, not a template):
+- class 0: [0.91, 0.18, 0.22, 0.26, 0.30, 0.29, 0.26, 0.25, 0.26, 0.25, 0.25, 0.23, 0.18, 0.16, 0.12, 0.10, 0.09, 0.06, 0.05, 0.03, 0.02, 0.02, 0.01, 0.00, 0.00]
+- class 1: [0.90, 0.22, 0.31, 0.34, 0.41, 0.40, 0.33, 0.27, 0.25, 0.25, 0.24, 0.28, 0.17, 0.20, 0.12, 0.12, 0.12, 0.09, 0.06, 0.05, 0.05, 0.04, 0.04, 0.04, 0.04]
+- class 2: [0.60, 0.34, 0.34, 0.37, 0.41, 0.40, 0.38, 0.37, 0.37, 0.35, 0.34, 0.32, 0.31, 0.28, 0.22, 0.17, 0.13, 0.11, 0.09, 0.08, 0.07, 0.06, 0.04, 0.02, 0.01]
+- class 3: [0.92, 0.12, 0.09, 0.15, 0.27, 0.23, 0.24, 0.37, 0.30, 0.19, 0.09, 0.03, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.00, 0.00, 0.00, 0.00]
+
+LABELED TRAINING EXAMPLE - class 0 (Normal): Class 0 typical narrow Normal: modest energy, single dominant QRS
+CASE train_example_c0_01
+  amplitude: max=1.00@sample102, min=0.00, mean=0.12, std=0.15, sum_of_squares_energy=7.24, amplitude_sum=23.30
+  width: samples_at_or_above_50%_of_peak=5, samples_at_or_above_80%_of_peak=3, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[33:0.35, 102:1.00, 107:0.12], max_sample_after_(global_peak_index+8)=123:0.11
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.21 0.25 0.18 0.15 0.18 0.01 0.00
+  segment_maxima(same bins): 0.98 0.35 0.20 0.19 1.00 0.11 0.00
+  slopes: max_up=+0.45@sample100, max_down=-0.76@sample103, sign_changes_across_0.1_threshold=9
+  energy_share: early(0-45)=0.49, middle(46-120)=0.50, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.98, 0.14, 0.13, 0.20, 0.34, 0.22, 0.17, 0.20, 0.18, 0.15, 0.14, 0.17, 0.11, 0.49, 0.11, 0.09, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 0 (Normal): Class 0 wide/high-energy AAMI-N (bundle-branch-block) beat: wide QRS/high energy alone does NOT mean VEB
+CASE train_example_c0_02
+  amplitude: max=1.00@sample87, min=0.00, mean=0.44, std=0.31, sum_of_squares_energy=53.77, amplitude_sum=81.92
+  width: samples_at_or_above_50%_of_peak=119, samples_at_or_above_80%_of_peak=10, contiguous_width50_around_global_peak=34, contiguous_width80_around_global_peak=4
+  peaks(idx:amplitude)=[25:0.85, 82:0.86, 87:1.00, 129:0.82], max_sample_after_(global_peak_index+8)=129:0.82
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.52 0.72 0.58 0.70 0.52 0.27 0.00
+  segment_maxima(same bins): 0.75 0.85 0.69 1.00 0.71 0.82 0.00
+  slopes: max_up=+0.25@sample113, max_down=-0.80@sample131, sign_changes_across_0.1_threshold=4
+  energy_share: early(0-45)=0.36, middle(46-120)=0.53, late(121-186)=0.11
+  condensed_profile_25(samples evenly spaced 0..186)=0.00, 0.52, 0.62, 0.75, 0.80, 0.64, 0.58, 0.62, 0.58, 0.60, 0.59, 0.86, 0.62, 0.52, 0.42, 0.66, 0.77, 0.20, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 0 (Normal): Class 0 low-energy noisy Normal variant with small fluctuations - still Normal, not SVEB/VEB
+CASE train_example_c0_03
+  amplitude: max=1.00@sample0, min=0.00, mean=0.08, std=0.13, sum_of_squares_energy=4.48, amplitude_sum=14.87
+  width: samples_at_or_above_50%_of_peak=5, samples_at_or_above_80%_of_peak=2, contiguous_width50_around_global_peak=2, contiguous_width80_around_global_peak=1
+  peaks(idx:amplitude)=[29:0.25, 100:0.92], max_sample_after_(global_peak_index+8)=100:0.92
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.12 0.16 0.10 0.08 0.14 0.00 0.00
+  segment_maxima(same bins): 1.00 0.25 0.12 0.12 0.92 0.08 0.00
+  slopes: max_up=+0.42@sample98, max_down=-0.61@sample101, sign_changes_across_0.1_threshold=15
+  energy_share: early(0-45)=0.48, middle(46-120)=0.52, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.05, 0.05, 0.15, 0.25, 0.11, 0.11, 0.11, 0.09, 0.08, 0.11, 0.08, 0.06, 0.78, 0.05, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 0 (Normal): Class 0 moderate/high-energy multi-peaked Normal: energy/above50 can overlap high-energy SVEB; still Normal when morphology is structured - do not call SVEB from energy/multiple peaks alone
+CASE train_example_c0_04
+  amplitude: max=1.00@sample0, min=0.00, mean=0.26, std=0.23, sum_of_squares_energy=22.79, amplitude_sum=49.00
+  width: samples_at_or_above_50%_of_peak=26, samples_at_or_above_80%_of_peak=2, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[33:0.70, 103:0.46, 107:0.77, 125:0.15], max_sample_after_(global_peak_index+8)=107:0.77
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.51 0.57 0.38 0.29 0.26 0.03 0.00
+  segment_maxima(same bins): 1.00 0.70 0.42 0.38 0.77 0.15 0.00
+  slopes: max_up=+0.27@sample105, max_down=-0.22@sample109, sign_changes_across_0.1_threshold=7
+  energy_share: early(0-45)=0.62, middle(46-120)=0.38, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.45, 0.47, 0.56, 0.69, 0.49, 0.41, 0.40, 0.37, 0.33, 0.35, 0.25, 0.21, 0.31, 0.58, 0.11, 0.12, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 1 (SVEB): Class 1 SVEB, lower-energy subtle example: modest energy but abnormal early/mid shape compared with Normal
+CASE train_example_c1_05
+  amplitude: max=1.00@sample90, min=0.00, mean=0.13, std=0.18, sum_of_squares_energy=9.34, amplitude_sum=25.17
+  width: samples_at_or_above_50%_of_peak=8, samples_at_or_above_80%_of_peak=5, contiguous_width50_around_global_peak=5, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[1:0.92, 32:0.29, 72:0.33, 90:1.00], max_sample_after_(global_peak_index+8)=100:0.14
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.22 0.20 0.22 0.35 0.05 0.00 0.00
+  segment_maxima(same bins): 0.92 0.29 0.30 1.00 0.14 0.00 0.00
+  slopes: max_up=+0.20@sample86, max_down=-0.54@sample91, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.34, middle(46-120)=0.66, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.83, 0.15, 0.14, 0.13, 0.26, 0.22, 0.20, 0.19, 0.22, 0.29, 0.20, 0.38, 0.00, 0.14, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 1 (SVEB): Class 1 SVEB, higher-energy narrow example: multiple early/mid components and elevated energy; SVEB can be low- or high-energy
+CASE train_example_c1_06
+  amplitude: max=1.00@sample0, min=0.00, mean=0.26, std=0.21, sum_of_squares_energy=20.58, amplitude_sum=48.42
+  width: samples_at_or_above_50%_of_peak=22, samples_at_or_above_80%_of_peak=3, contiguous_width50_around_global_peak=2, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[33:0.59, 89:0.94, 125:0.58], max_sample_after_(global_peak_index+8)=89:0.94
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.33 0.45 0.31 0.33 0.35 0.19 0.00
+  segment_maxima(same bins): 1.00 0.59 0.34 0.94 0.51 0.58 0.00
+  slopes: max_up=+0.24@sample87, max_down=-0.66@sample1, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.41, middle(46-120)=0.45, late(121-186)=0.14
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.21, 0.35, 0.37, 0.53, 0.48, 0.30, 0.31, 0.31, 0.31, 0.31, 0.37, 0.14, 0.31, 0.35, 0.42, 0.57, 0.11, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 1 (SVEB): Class 1 wide/high-energy aberrated SVEB (AAMI S includes aberrated atrial premature beats): broad complex can mimic VEB; label is SVEB
+CASE train_example_c1_07
+  amplitude: max=1.00@sample23, min=0.00, mean=0.26, std=0.37, sum_of_squares_energy=37.20, amplitude_sum=47.70
+  width: samples_at_or_above_50%_of_peak=56, samples_at_or_above_80%_of_peak=24, contiguous_width50_around_global_peak=48, contiguous_width80_around_global_peak=24
+  peaks(idx:amplitude)=[23:1.00, 67:0.76], max_sample_after_(global_peak_index+8)=31:0.87
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.71 0.84 0.47 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 0.97 1.00 0.76 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.18@sample56, max_down=-0.76@sample67, sign_changes_across_0.1_threshold=4
+  energy_share: early(0-45)=0.80, middle(46-120)=0.20, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.02, 0.75, 0.91, 0.99, 0.87, 0.74, 0.70, 0.18, 0.70, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 2 (VEB): Class 2 VEB classic wide-complex: high energy, broad early deflection/plateau and many samples above 50% of peak
+CASE train_example_c2_08
+  amplitude: max=1.00@sample107, min=0.00, mean=0.42, std=0.33, sum_of_squares_energy=53.56, amplitude_sum=78.63
+  width: samples_at_or_above_50%_of_peak=112, samples_at_or_above_80%_of_peak=19, contiguous_width50_around_global_peak=102, contiguous_width80_around_global_peak=4
+  peaks(idx:amplitude)=[26:0.89, 107:1.00, 120:0.59], max_sample_after_(global_peak_index+8)=120:0.59
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.53 0.78 0.62 0.62 0.66 0.02 0.00
+  segment_maxima(same bins): 0.82 0.89 0.64 0.64 1.00 0.58 0.00
+  slopes: max_up=+0.11@sample1, max_down=-0.58@sample121, sign_changes_across_0.1_threshold=2
+  energy_share: early(0-45)=0.42, middle(46-120)=0.57, late(121-186)=0.01
+  condensed_profile_25(samples evenly spaced 0..186)=0.00, 0.49, 0.75, 0.86, 0.85, 0.69, 0.63, 0.63, 0.62, 0.61, 0.63, 0.62, 0.61, 0.60, 0.88, 0.56, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 2 (VEB): Class 2 VEB with narrow global peak: label is still VEB - use energy/summary morphology, not contiguous width50 alone
+CASE train_example_c2_09
+  amplitude: max=1.00@sample106, min=0.00, mean=0.17, std=0.18, sum_of_squares_energy=11.76, amplitude_sum=32.19
+  width: samples_at_or_above_50%_of_peak=8, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[8:0.52, 106:1.00], max_sample_after_(global_peak_index+8)=117:0.22
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.29 0.15 0.25 0.26 0.33 0.04 0.00
+  segment_maxima(same bins): 0.92 0.26 0.28 0.27 1.00 0.22 0.00
+  slopes: max_up=+0.28@sample104, max_down=-0.50@sample107, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.37, middle(46-120)=0.60, late(121-186)=0.02
+  condensed_profile_25(samples evenly spaced 0..186)=0.92, 0.49, 0.03, 0.01, 0.15, 0.24, 0.24, 0.25, 0.25, 0.24, 0.26, 0.26, 0.27, 0.28, 0.27, 0.21, 0.20, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 2 (VEB): Class 2 VEB with early sharp peak plus distinct later wave (not Fusion): broad abnormal early/plateau component; do not call Fusion from two peaks alone
+CASE train_example_c2_10
+  amplitude: max=1.00@sample0, min=0.00, mean=0.14, std=0.21, sum_of_squares_energy=12.30, amplitude_sum=26.29
+  width: samples_at_or_above_50%_of_peak=10, samples_at_or_above_80%_of_peak=6, contiguous_width50_around_global_peak=7, contiguous_width80_around_global_peak=5
+  peaks(idx:amplitude)=[57:0.38, 73:0.89, 79:0.24], max_sample_after_(global_peak_index+8)=73:0.89
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.35 0.24 0.32 0.21 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.34 0.38 0.89 0.00 0.00 0.00
+  slopes: max_up=+0.27@sample71, max_down=-0.29@sample74, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.58, middle(46-120)=0.42, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.25, 0.05, 0.04, 0.28, 0.33, 0.31, 0.35, 0.29, 0.30, 0.17, 0.14, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 3 (Fusion): Class 3 Fusion pattern A: early sharp QRS plus distinct later peak
+CASE train_example_c3_11
+  amplitude: max=1.00@sample0, min=0.00, mean=0.10, std=0.17, sum_of_squares_energy=7.48, amplitude_sum=18.54
+  width: samples_at_or_above_50%_of_peak=7, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[31:0.35, 50:0.32, 67:0.90, 73:0.14], max_sample_after_(global_peak_index+8)=67:0.90
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.15 0.26 0.32 0.04 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.35 0.90 0.14 0.00 0.00 0.00
+  slopes: max_up=+0.31@sample65, max_down=-0.33@sample67, sign_changes_across_0.1_threshold=7
+  energy_share: early(0-45)=0.51, middle(46-120)=0.49, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.05, 0.00, 0.14, 0.35, 0.27, 0.25, 0.21, 0.21, 0.09, 0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+LABELED TRAINING EXAMPLE - class 3 (Fusion): Class 3 Fusion pattern B: higher-energy broad multi-component Fusion with later dominant peak (~sample 80); shows Fusion is not only early-peak+late-peak
+CASE train_example_c3_12
+  amplitude: max=1.00@sample80, min=0.00, mean=0.26, std=0.27, sum_of_squares_energy=26.54, amplitude_sum=49.08
+  width: samples_at_or_above_50%_of_peak=43, samples_at_or_above_80%_of_peak=3, contiguous_width50_around_global_peak=7, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[24:0.63, 80:1.00], max_sample_after_(global_peak_index+8)=92:0.40
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.46 0.55 0.50 0.53 0.00 0.00 0.00
+  segment_maxima(same bins): 0.60 0.63 0.53 1.00 0.00 0.00 0.00
+  slopes: max_up=+0.24@sample1, max_down=-0.37@sample95, sign_changes_across_0.1_threshold=2
+  energy_share: early(0-45)=0.47, middle(46-120)=0.53, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.00, 0.50, 0.53, 0.62, 0.55, 0.50, 0.53, 0.48, 0.49, 0.47, 0.68, 0.44, 0.40, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+
+Now classify the following 8 BLIND cases independently and return ONLY the JSON object:
+
+CASE case_0025
+  amplitude: max=1.00@sample1, min=0.00, mean=0.02, std=0.10, sum_of_squares_energy=2.03, amplitude_sum=3.54
+  width: samples_at_or_above_50%_of_peak=3, samples_at_or_above_80%_of_peak=1, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=1
+  peaks(idx:amplitude)=[1:1.00, 29:0.10], max_sample_after_(global_peak_index+8)=29:0.10
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.13 0.03 0.00 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.10 0.00 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.28@sample0, max_down=-0.47@sample2, sign_changes_across_0.1_threshold=1
+  energy_share: early(0-45)=1.00, middle(46-120)=0.00, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.72, 0.02, 0.01, 0.02, 0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  training_retrieval: nearest3=[SVEB(d=0.12), Fusion(d=0.15), SVEB(d=0.20)]; knn11_weighted_votes: Normal=0.00, SVEB=0.55, VEB=0.00, Fusion=0.45
+
+CASE case_0026
+  amplitude: max=1.00@sample0, min=0.00, mean=0.09, std=0.17, sum_of_squares_energy=6.81, amplitude_sum=16.97
+  width: samples_at_or_above_50%_of_peak=6, samples_at_or_above_80%_of_peak=3, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[33:0.34, 49:0.29, 65:0.90, 70:0.15], max_sample_after_(global_peak_index+8)=65:0.90
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.16 0.24 0.28 0.02 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.34 0.90 0.12 0.00 0.00 0.00
+  slopes: max_up=+0.32@sample63, max_down=-0.35@sample66, sign_changes_across_0.1_threshold=7
+  energy_share: early(0-45)=0.56, middle(46-120)=0.44, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.06, 0.00, 0.13, 0.33, 0.25, 0.24, 0.18, 0.23, 0.13, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  training_retrieval: nearest3=[Fusion(d=0.11), Fusion(d=0.12), Fusion(d=0.12)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=0.00, Fusion=1.00
+
+CASE case_0027
+  amplitude: max=1.00@sample69, min=0.00, mean=0.22, std=0.26, sum_of_squares_energy=21.97, amplitude_sum=41.32
+  width: samples_at_or_above_50%_of_peak=28, samples_at_or_above_80%_of_peak=10, contiguous_width50_around_global_peak=6, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[34:0.88, 69:1.00], max_sample_after_(global_peak_index+8)=94:0.36
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.29 0.65 0.42 0.34 0.00 0.00 0.00
+  segment_maxima(same bins): 0.56 0.88 1.00 0.60 0.00 0.00 0.00
+  slopes: max_up=+0.23@sample67, max_down=-0.36@sample95, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.61, middle(46-120)=0.39, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.56, 0.15, 0.42, 0.53, 0.80, 0.69, 0.35, 0.31, 0.34, 0.94, 0.30, 0.31, 0.34, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  training_retrieval: nearest3=[VEB(d=0.46), VEB(d=0.56), VEB(d=0.59)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+
+CASE case_0028
+  amplitude: max=1.00@sample0, min=0.00, mean=0.15, std=0.16, sum_of_squares_energy=9.33, amplitude_sum=28.74
+  width: samples_at_or_above_50%_of_peak=4, samples_at_or_above_80%_of_peak=2, contiguous_width50_around_global_peak=2, contiguous_width80_around_global_peak=1
+  peaks(idx:amplitude)=[105:0.40, 119:0.94], max_sample_after_(global_peak_index+8)=119:0.94
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.17 0.09 0.22 0.25 0.36 0.08 0.00
+  segment_maxima(same bins): 1.00 0.19 0.25 0.27 0.94 0.27 0.00
+  slopes: max_up=+0.33@sample117, max_down=-0.51@sample1, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.23, middle(46-120)=0.71, late(121-186)=0.06
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.06, 0.09, 0.07, 0.03, 0.14, 0.20, 0.21, 0.21, 0.24, 0.25, 0.25, 0.25, 0.28, 0.34, 0.32, 0.23, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  training_retrieval: nearest3=[VEB(d=0.55), Normal(d=0.62), Normal(d=0.70)]; knn11_weighted_votes: Normal=0.47, SVEB=0.00, VEB=0.45, Fusion=0.08
+
+CASE case_0029
+  amplitude: max=1.00@sample0, min=0.00, mean=0.10, std=0.17, sum_of_squares_energy=7.14, amplitude_sum=17.95
+  width: samples_at_or_above_50%_of_peak=6, samples_at_or_above_80%_of_peak=3, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[31:0.35, 48:0.31, 64:0.87, 70:0.14], max_sample_after_(global_peak_index+8)=64:0.87
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.16 0.26 0.29 0.03 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.35 0.87 0.13 0.00 0.00 0.00
+  slopes: max_up=+0.27@sample62, max_down=-0.36@sample65, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.57, middle(46-120)=0.43, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.05, 0.01, 0.18, 0.35, 0.24, 0.29, 0.22, 0.39, 0.12, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  training_retrieval: nearest3=[Fusion(d=0.02), Fusion(d=0.03), Fusion(d=0.04)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=0.11, Fusion=0.89
+
+CASE case_0030
+  amplitude: max=1.00@sample1, min=0.00, mean=0.09, std=0.18, sum_of_squares_energy=8.04, amplitude_sum=17.73
+  width: samples_at_or_above_50%_of_peak=13, samples_at_or_above_80%_of_peak=3, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[1:1.00, 55:0.72], max_sample_after_(global_peak_index+8)=55:0.72
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.24 0.15 0.35 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.19 0.72 0.02 0.00 0.00 0.00
+  slopes: max_up=+0.13@sample0, max_down=-0.43@sample2, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.43, middle(46-120)=0.57, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.87, 0.12, 0.09, 0.10, 0.19, 0.16, 0.19, 0.69, 0.37, 0.03, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  training_retrieval: nearest3=[Fusion(d=0.15), Fusion(d=0.15), Fusion(d=0.17)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=0.00, Fusion=1.00
+
+CASE case_0031
+  amplitude: max=1.00@sample20, min=0.00, mean=0.26, std=0.36, sum_of_squares_energy=37.46, amplitude_sum=48.69
+  width: samples_at_or_above_50%_of_peak=60, samples_at_or_above_80%_of_peak=20, contiguous_width50_around_global_peak=52, contiguous_width80_around_global_peak=20
+  peaks(idx:amplitude)=[20:1.00, 69:0.78], max_sample_after_(global_peak_index+8)=28:0.86
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.70 0.82 0.54 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 1.00 0.78 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.17@sample1, max_down=-0.78@sample69, sign_changes_across_0.1_threshold=4
+  energy_share: early(0-45)=0.77, middle(46-120)=0.23, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.00, 0.74, 0.92, 0.96, 0.82, 0.73, 0.69, 0.57, 0.51, 0.19, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  training_retrieval: nearest3=[SVEB(d=0.12), SVEB(d=0.12), SVEB(d=0.12)]; knn11_weighted_votes: Normal=0.00, SVEB=1.00, VEB=0.00, Fusion=0.00
+
+CASE case_0032
+  amplitude: max=1.00@sample0, min=0.00, mean=0.14, std=0.21, sum_of_squares_energy=12.04, amplitude_sum=26.31
+  width: samples_at_or_above_50%_of_peak=10, samples_at_or_above_80%_of_peak=5, contiguous_width50_around_global_peak=7, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[58:0.38, 75:0.96, 79:0.29, 89:0.29], max_sample_after_(global_peak_index+8)=75:0.96
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.36 0.16 0.31 0.28 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.28 0.38 0.96 0.00 0.00 0.00
+  slopes: max_up=+0.29@sample72, max_down=-0.60@sample75, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.51, middle(46-120)=0.49, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.33, 0.06, 0.02, 0.15, 0.26, 0.26, 0.33, 0.31, 0.27, 0.23, 0.27, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  training_retrieval: nearest3=[Normal(d=0.21), VEB(d=0.25), SVEB(d=0.33)]; knn11_weighted_votes: Normal=0.54, SVEB=0.26, VEB=0.20, Fusion=0.00
+
+Return ONLY JSON now; include all 8 case_ids exactly once.

@@ -1,0 +1,68 @@
+{
+  "batch_index": 7,
+  "cases": [
+    "case_0057",
+    "case_0058",
+    "case_0059",
+    "case_0060",
+    "case_0061",
+    "case_0062",
+    "case_0063",
+    "case_0064"
+  ],
+  "predictions": {
+    "case_0057": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Broad high-energy VEB; both retrievals strongly VEB."
+    },
+    "case_0058": {
+      "predicted_class": 0,
+      "confidence": 0.72,
+      "reason": "Weak waveform, summary near-unanimous Normal; multi-peaked Normal morphology."
+    },
+    "case_0059": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Typical narrow Normal; waveform retrieval unanimous Normal."
+    },
+    "case_0060": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Early peak plus later wave; both retrievals unanimous VEB."
+    },
+    "case_0061": {
+      "predicted_class": 0,
+      "confidence": 0.92,
+      "reason": "Both retrieval channels strongly favor Normal."
+    },
+    "case_0062": {
+      "predicted_class": 3,
+      "confidence": 0.93,
+      "reason": "Early sharp peak plus later peak; waveform strongly Fusion."
+    },
+    "case_0063": {
+      "predicted_class": 1,
+      "confidence": 0.94,
+      "reason": "Low-energy early SVEB; both retrievals strongly SVEB."
+    },
+    "case_0064": {
+      "predicted_class": 0,
+      "confidence": 0.75,
+      "reason": "Strong waveform Normal vote; multi-peaked moderate-energy Normal."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4891,
+    "output": 286,
+    "reasoning": 713
+  },
+  "cost": 0.0,
+  "time_sec": 8.024105310440063,
+  "sessions": [
+    "ses_d64d7da00ffeA639CTOznX1jCP"
+  ],
+  "prompt_chars": 31686
+}

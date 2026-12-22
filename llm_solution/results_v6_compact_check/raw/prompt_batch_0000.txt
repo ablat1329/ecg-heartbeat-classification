@@ -1,0 +1,307 @@
+You are an ECG beat annotator. Follow the deterministic evidence rule EXACTLY. Use ONLY this message; do NOT call tools, read files, or browse.
+
+Classes:
+0 = Normal/AAMI-N (normal sinus, bundle-branch block, escape beats; includes wide/high-energy and low-energy variants)
+1 = SVEB/AAMI-S (atrial/junctional/supraventricular premature; narrow or wide/aberrated)
+2 = VEB/AAMI-V (premature ventricular / ventricular escape; wide/bizarre, high energy)
+3 = Fusion/AAMI-F (fusion of ventricular and normal beat)
+
+This is the full natural-distribution test set (~89% Normal, 2.7% SVEB, 7.1% VEB, 0.8% Fusion), NOT a balanced set.
+
+Each case contains a 187-sample feature summary followed by TWO training-only retrieval lines:
+  waveform_retrieval: nearest3=[Class(d=...), ...]; knn11_weighted_votes: Normal=..., SVEB=..., VEB=..., Fusion=...
+  summary_retrieval: nearest3=[Class(d=...), ...]; knn11_weighted_votes: Normal=..., SVEB=..., VEB=..., Fusion=...
+waveform_retrieval = 11 nearest training beats by cosine distance on the raw normalized 187-sample waveform (PRIMARY).
+summary_retrieval = 11 nearest training beats by Euclidean distance on 10 standardized scalar features (SECONDARY).
+nearest3 lists the 3 closest training beats; knn11_weighted_votes are distance-weighted class fractions (sum ~1.00).
+
+DECISION RULE (deterministic - follow exactly):
+1. wave_top = class with highest waveform_retrieval vote; wave_max = that highest waveform vote; wave_margin = highest minus second-highest waveform vote.
+2. sum_top = class with highest summary_retrieval vote; sum_max = that highest summary vote.
+3. predicted_class = wave_top by default.
+4. ONLY EXCEPTION (summary rescue): if wave_max < 0.60 AND wave_margin < 0.25 AND sum_max >= 0.90, then predicted_class = sum_top.
+5. Do NOT override otherwise. Ignore morphology, exemplars, and class priors for the class decision; the decision is fully determined by steps 3-4.
+6. confidence: use 0.90-0.99 if both channels agree or wave_max >= 0.80; use 0.50-0.70 if waveform is weak/ambiguous. reason <= 12 words, citing waveform/summary retrieval.
+
+Return ONLY valid JSON (no markdown fences, no extra text):
+{"predictions":[{"case_id":"case_f00000","predicted_class":0,"confidence":0.0,"reason":"short reason"}]}
+Include EVERY case_id from the batch exactly once (count them before finalizing); predicted_class in {0,1,2,3}; confidence in [0,1].
+
+CASES:
+CASE case_0001
+  amplitude: max=1.00@sample44, min=0.00, mean=0.08, std=0.17, sum_of_squares_energy=6.87, amplitude_sum=15.40
+  width: samples_at_or_above_50%_of_peak=5, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[25:0.42, 44:1.00, 51:0.13], max_sample_after_(global_peak_index+8)=52:0.00
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.29 0.35 0.02 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 0.97 1.00 0.13 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.32@sample42, max_down=-0.61@sample1, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.99, middle(46-120)=0.01, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.97, 0.18, 0.28, 0.40, 0.23, 0.21, 0.03, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[SVEB(d=0.01), SVEB(d=0.02), SVEB(d=0.02)]; knn11_weighted_votes: Normal=0.00, SVEB=1.00, VEB=0.00, Fusion=0.00
+  summary_retrieval: nearest3=[Normal(d=0.15), SVEB(d=0.20), SVEB(d=0.22)]; knn11_weighted_votes: Normal=0.17, SVEB=0.83, VEB=0.00, Fusion=0.00
+
+CASE case_0002
+  amplitude: max=1.00@sample0, min=0.00, mean=0.15, std=0.21, sum_of_squares_energy=12.12, amplitude_sum=27.65
+  width: samples_at_or_above_50%_of_peak=11, samples_at_or_above_80%_of_peak=6, contiguous_width50_around_global_peak=8, contiguous_width80_around_global_peak=4
+  peaks(idx:amplitude)=[82:0.90], max_sample_after_(global_peak_index+8)=82:0.90
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.38 0.17 0.28 0.34 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.26 0.33 0.90 0.00 0.00 0.00
+  slopes: max_up=+0.31@sample80, max_down=-0.42@sample82, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.54, middle(46-120)=0.46, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.45, 0.08, 0.00, 0.20, 0.24, 0.26, 0.26, 0.28, 0.33, 0.26, 0.28, 0.27, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[VEB(d=0.01), VEB(d=0.01), VEB(d=0.01)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+  summary_retrieval: nearest3=[VEB(d=0.17), VEB(d=0.17), VEB(d=0.17)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+
+CASE case_0003
+  amplitude: max=1.00@sample0, min=0.00, mean=0.07, std=0.13, sum_of_squares_energy=4.08, amplitude_sum=13.08
+  width: samples_at_or_above_50%_of_peak=3, samples_at_or_above_80%_of_peak=2, contiguous_width50_around_global_peak=1, contiguous_width80_around_global_peak=1
+  peaks(idx:amplitude)=[20:0.25, 38:0.19, 65:0.81, 81:0.18], max_sample_after_(global_peak_index+8)=65:0.81
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.20 0.13 0.19 0.04 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.21 0.81 0.18 0.00 0.00 0.00
+  slopes: max_up=+0.35@sample64, max_down=-0.55@sample66, sign_changes_across_0.1_threshold=9
+  energy_share: early(0-45)=0.54, middle(46-120)=0.46, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.08, 0.14, 0.16, 0.06, 0.19, 0.06, 0.12, 0.26, 0.09, 0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[SVEB(d=0.09), Normal(d=0.10), Normal(d=0.10)]; knn11_weighted_votes: Normal=0.90, SVEB=0.10, VEB=0.00, Fusion=0.00
+  summary_retrieval: nearest3=[Normal(d=0.15), Normal(d=0.20), Fusion(d=0.24)]; knn11_weighted_votes: Normal=0.81, SVEB=0.00, VEB=0.00, Fusion=0.19
+
+CASE case_0004
+  amplitude: max=1.00@sample89, min=0.00, mean=0.22, std=0.23, sum_of_squares_energy=19.37, amplitude_sum=41.38
+  width: samples_at_or_above_50%_of_peak=19, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=4, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[36:0.69, 63:0.44, 89:1.00, 106:0.38], max_sample_after_(global_peak_index+8)=103:0.38
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.32 0.52 0.37 0.38 0.12 0.00 0.00
+  segment_maxima(same bins): 0.96 0.69 0.44 1.00 0.38 0.00 0.00
+  slopes: max_up=+0.28@sample88, max_down=-0.67@sample1, sign_changes_across_0.1_threshold=9
+  energy_share: early(0-45)=0.53, middle(46-120)=0.47, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.96, 0.18, 0.40, 0.42, 0.58, 0.62, 0.41, 0.32, 0.38, 0.35, 0.34, 0.37, 0.08, 0.27, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[SVEB(d=0.00), SVEB(d=0.00), SVEB(d=0.00)]; knn11_weighted_votes: Normal=0.00, SVEB=1.00, VEB=0.00, Fusion=0.00
+  summary_retrieval: nearest3=[SVEB(d=0.23), SVEB(d=0.37), SVEB(d=0.39)]; knn11_weighted_votes: Normal=0.00, SVEB=1.00, VEB=0.00, Fusion=0.00
+
+CASE case_0005
+  amplitude: max=1.00@sample2, min=0.00, mean=0.08, std=0.16, sum_of_squares_energy=5.90, amplitude_sum=14.20
+  width: samples_at_or_above_50%_of_peak=7, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=4, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[2:1.00, 65:0.84], max_sample_after_(global_peak_index+8)=65:0.84
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.22 0.12 0.26 0.01 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.17 0.84 0.23 0.00 0.00 0.00
+  slopes: max_up=+0.26@sample64, max_down=-0.42@sample2, sign_changes_across_0.1_threshold=9
+  energy_share: early(0-45)=0.59, middle(46-120)=0.41, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.80, 0.09, 0.00, 0.07, 0.10, 0.15, 0.15, 0.20, 0.20, 0.21, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[Fusion(d=0.04), Fusion(d=0.04), Fusion(d=0.05)]; knn11_weighted_votes: Normal=0.08, SVEB=0.00, VEB=0.00, Fusion=0.92
+  summary_retrieval: nearest3=[Fusion(d=0.21), Fusion(d=0.23), Normal(d=0.25)]; knn11_weighted_votes: Normal=0.26, SVEB=0.08, VEB=0.00, Fusion=0.66
+
+CASE case_0006
+  amplitude: max=1.00@sample0, min=0.00, mean=0.05, std=0.15, sum_of_squares_energy=4.87, amplitude_sum=10.10
+  width: samples_at_or_above_50%_of_peak=6, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=2, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[27:0.16, 81:0.95], max_sample_after_(global_peak_index+8)=81:0.95
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.15 0.06 0.03 0.19 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.16 0.06 0.95 0.00 0.00 0.00
+  slopes: max_up=+0.28@sample79, max_down=-0.50@sample1, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.46, middle(46-120)=0.54, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.06, 0.02, 0.09, 0.07, 0.01, 0.01, 0.04, 0.02, 0.02, 0.24, 0.10, 0.07, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[Normal(d=0.02), Normal(d=0.03), Normal(d=0.03)]; knn11_weighted_votes: Normal=0.89, SVEB=0.11, VEB=0.00, Fusion=0.00
+  summary_retrieval: nearest3=[SVEB(d=0.10), SVEB(d=0.14), SVEB(d=0.16)]; knn11_weighted_votes: Normal=0.43, SVEB=0.57, VEB=0.00, Fusion=0.00
+
+CASE case_0007
+  amplitude: max=1.00@sample166, min=0.00, mean=0.28, std=0.12, sum_of_squares_energy=17.48, amplitude_sum=52.35
+  width: samples_at_or_above_50%_of_peak=8, samples_at_or_above_80%_of_peak=3, contiguous_width50_around_global_peak=6, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[36:0.48, 166:1.00], max_sample_after_(global_peak_index+8)=174:0.28
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.24 0.37 0.26 0.24 0.24 0.25 0.35
+  segment_maxima(same bins): 0.63 0.48 0.28 0.25 0.25 0.27 1.00
+  slopes: max_up=+0.19@sample164, max_down=-0.31@sample167, sign_changes_across_0.1_threshold=2
+  energy_share: early(0-45)=0.29, middle(46-120)=0.26, late(121-186)=0.45
+  condensed_profile_25(samples evenly spaced 0..186)=0.63, 0.10, 0.24, 0.29, 0.41, 0.44, 0.28, 0.26, 0.25, 0.23, 0.24, 0.24, 0.25, 0.24, 0.24, 0.24, 0.23, 0.24, 0.25, 0.25, 0.25, 0.54, 0.43, 0.18, 0.15
+  waveform_retrieval: nearest3=[SVEB(d=0.01), VEB(d=0.03), VEB(d=0.03)]; knn11_weighted_votes: Normal=0.00, SVEB=0.19, VEB=0.81, Fusion=0.00
+  summary_retrieval: nearest3=[SVEB(d=0.37), VEB(d=0.40), VEB(d=0.46)]; knn11_weighted_votes: Normal=0.00, SVEB=0.19, VEB=0.81, Fusion=0.00
+
+CASE case_0008
+  amplitude: max=1.00@sample1, min=0.00, mean=0.18, std=0.23, sum_of_squares_energy=16.17, amplitude_sum=34.31
+  width: samples_at_or_above_50%_of_peak=12, samples_at_or_above_80%_of_peak=10, contiguous_width50_around_global_peak=9, contiguous_width80_around_global_peak=8
+  peaks(idx:amplitude)=[82:0.38, 97:1.00], max_sample_after_(global_peak_index+8)=97:1.00
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.46 0.14 0.27 0.32 0.26 0.00 0.00
+  segment_maxima(same bins): 1.00 0.24 0.29 0.39 1.00 0.00 0.00
+  slopes: max_up=+0.36@sample96, max_down=-0.46@sample98, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.52, middle(46-120)=0.48, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.92, 0.72, 0.08, 0.01, 0.13, 0.24, 0.25, 0.27, 0.29, 0.29, 0.30, 0.33, 0.31, 0.29, 0.33, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[VEB(d=0.00), VEB(d=0.00), VEB(d=0.01)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+  summary_retrieval: nearest3=[VEB(d=0.23), VEB(d=0.26), VEB(d=0.27)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+
+CASE case_0009
+  amplitude: max=1.00@sample0, min=0.00, mean=0.14, std=0.15, sum_of_squares_energy=7.96, amplitude_sum=26.98
+  width: samples_at_or_above_50%_of_peak=6, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[54:0.22, 140:0.27, 152:0.94, 158:0.13], max_sample_after_(global_peak_index+8)=152:0.94
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.17 0.12 0.18 0.14 0.14 0.17 0.11
+  segment_maxima(same bins): 1.00 0.17 0.22 0.15 0.15 0.27 0.94
+  slopes: max_up=+0.42@sample150, max_down=-0.52@sample153, sign_changes_across_0.1_threshold=9
+  energy_share: early(0-45)=0.35, middle(46-120)=0.22, late(121-186)=0.42
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.08, 0.04, 0.01, 0.14, 0.15, 0.18, 0.22, 0.18, 0.16, 0.14, 0.13, 0.12, 0.13, 0.14, 0.15, 0.15, 0.14, 0.27, 0.15, 0.00, 0.11, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[VEB(d=0.01), VEB(d=0.04), VEB(d=0.04)]; knn11_weighted_votes: Normal=0.05, SVEB=0.05, VEB=0.90, Fusion=0.00
+  summary_retrieval: nearest3=[SVEB(d=0.39), Normal(d=0.62), Normal(d=0.65)]; knn11_weighted_votes: Normal=0.51, SVEB=0.24, VEB=0.25, Fusion=0.00
+
+CASE case_0010
+  amplitude: max=1.00@sample1, min=0.00, mean=0.18, std=0.23, sum_of_squares_energy=15.83, amplitude_sum=33.06
+  width: samples_at_or_above_50%_of_peak=13, samples_at_or_above_80%_of_peak=9, contiguous_width50_around_global_peak=10, contiguous_width80_around_global_peak=7
+  peaks(idx:amplitude)=[90:0.97], max_sample_after_(global_peak_index+8)=90:0.97
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.49 0.14 0.29 0.38 0.10 0.00 0.00
+  segment_maxima(same bins): 1.00 0.28 0.31 0.97 0.32 0.00 0.00
+  slopes: max_up=+0.37@sample89, max_down=-0.51@sample91, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.54, middle(46-120)=0.46, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.95, 0.74, 0.11, 0.02, 0.07, 0.28, 0.27, 0.29, 0.31, 0.30, 0.33, 0.31, 0.32, 0.32, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[VEB(d=0.01), VEB(d=0.01), VEB(d=0.01)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+  summary_retrieval: nearest3=[VEB(d=0.24), VEB(d=0.27), VEB(d=0.27)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+
+CASE case_0011
+  amplitude: max=1.00@sample0, min=0.00, mean=0.21, std=0.20, sum_of_squares_energy=16.24, amplitude_sum=39.72
+  width: samples_at_or_above_50%_of_peak=13, samples_at_or_above_80%_of_peak=3, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[26:0.70, 70:0.56, 103:0.87, 122:0.55], max_sample_after_(global_peak_index+8)=103:0.87
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.41 0.39 0.22 0.19 0.38 0.05 0.00
+  segment_maxima(same bins): 1.00 0.70 0.56 0.30 0.87 0.55 0.00
+  slopes: max_up=+0.30@sample101, max_down=-0.42@sample123, sign_changes_across_0.1_threshold=11
+  energy_share: early(0-45)=0.52, middle(46-120)=0.44, late(121-186)=0.04
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.34, 0.34, 0.36, 0.37, 0.36, 0.27, 0.09, 0.24, 0.51, 0.13, 0.24, 0.25, 0.45, 0.31, 0.32, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[Normal(d=0.05), Normal(d=0.06), Normal(d=0.06)]; knn11_weighted_votes: Normal=1.00, SVEB=0.00, VEB=0.00, Fusion=0.00
+  summary_retrieval: nearest3=[Normal(d=0.63), SVEB(d=0.63), SVEB(d=0.70)]; knn11_weighted_votes: Normal=0.10, SVEB=0.90, VEB=0.00, Fusion=0.00
+
+CASE case_0012
+  amplitude: max=1.00@sample83, min=0.00, mean=0.20, std=0.22, sum_of_squares_energy=16.47, amplitude_sum=36.58
+  width: samples_at_or_above_50%_of_peak=9, samples_at_or_above_80%_of_peak=5, contiguous_width50_around_global_peak=6, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[65:0.46, 83:1.00], max_sample_after_(global_peak_index+8)=91:0.29
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.33 0.35 0.38 0.44 0.01 0.00 0.00
+  segment_maxima(same bins): 0.97 0.39 0.46 1.00 0.28 0.00 0.00
+  slopes: max_up=+0.19@sample79, max_down=-0.46@sample2, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.40, middle(46-120)=0.60, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.97, 0.21, 0.30, 0.30, 0.38, 0.35, 0.35, 0.35, 0.40, 0.41, 0.35, 0.52, 0.28, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[VEB(d=0.00), VEB(d=0.00), VEB(d=0.00)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+  summary_retrieval: nearest3=[VEB(d=0.11), VEB(d=0.11), VEB(d=0.13)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+
+CASE case_0013
+  amplitude: max=1.00@sample0, min=0.00, mean=0.10, std=0.19, sum_of_squares_energy=8.42, amplitude_sum=19.34
+  width: samples_at_or_above_50%_of_peak=14, samples_at_or_above_80%_of_peak=2, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[57:0.67], max_sample_after_(global_peak_index+8)=57:0.67
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.22 0.16 0.40 0.03 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.22 0.67 0.13 0.00 0.00 0.00
+  slopes: max_up=+0.08@sample52, max_down=-0.35@sample1, sign_changes_across_0.1_threshold=7
+  energy_share: early(0-45)=0.40, middle(46-120)=0.60, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.10, 0.07, 0.08, 0.19, 0.19, 0.19, 0.53, 0.57, 0.14, 0.03, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[Fusion(d=0.01), Fusion(d=0.01), Fusion(d=0.01)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=0.00, Fusion=1.00
+  summary_retrieval: nearest3=[Fusion(d=0.16), Fusion(d=0.22), Fusion(d=0.31)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=0.00, Fusion=1.00
+
+CASE case_0014
+  amplitude: max=1.00@sample1, min=0.00, mean=0.05, std=0.12, sum_of_squares_energy=3.32, amplitude_sum=9.07
+  width: samples_at_or_above_50%_of_peak=5, samples_at_or_above_80%_of_peak=2, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[1:1.00, 25:0.14, 64:0.67], max_sample_after_(global_peak_index+8)=64:0.67
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.17 0.09 0.13 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.14 0.67 0.03 0.00 0.00 0.00
+  slopes: max_up=+0.30@sample63, max_down=-0.50@sample1, sign_changes_across_0.1_threshold=7
+  energy_share: early(0-45)=0.70, middle(46-120)=0.30, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.86, 0.03, 0.06, 0.14, 0.08, 0.07, 0.08, 0.02, 0.13, 0.04, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[Fusion(d=0.04), Fusion(d=0.07), Normal(d=0.08)]; knn11_weighted_votes: Normal=0.32, SVEB=0.15, VEB=0.00, Fusion=0.53
+  summary_retrieval: nearest3=[Fusion(d=0.27), Fusion(d=0.31), SVEB(d=0.34)]; knn11_weighted_votes: Normal=0.26, SVEB=0.12, VEB=0.00, Fusion=0.61
+
+CASE case_0015
+  amplitude: max=1.00@sample61, min=0.00, mean=0.17, std=0.25, sum_of_squares_energy=17.11, amplitude_sum=31.14
+  width: samples_at_or_above_50%_of_peak=24, samples_at_or_above_80%_of_peak=7, contiguous_width50_around_global_peak=10, contiguous_width80_around_global_peak=7
+  peaks(idx:amplitude)=[23:0.63, 61:1.00], max_sample_after_(global_peak_index+8)=69:0.13
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.36 0.43 0.51 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 0.59 0.63 1.00 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.18@sample56, max_down=-0.25@sample66, sign_changes_across_0.1_threshold=2
+  energy_share: early(0-45)=0.49, middle(46-120)=0.51, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.00, 0.32, 0.49, 0.63, 0.43, 0.33, 0.29, 0.22, 0.97, 0.08, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[VEB(d=0.03), VEB(d=0.04), VEB(d=0.04)]; knn11_weighted_votes: Normal=0.07, SVEB=0.00, VEB=0.86, Fusion=0.07
+  summary_retrieval: nearest3=[Fusion(d=0.50), VEB(d=0.56), VEB(d=0.63)]; knn11_weighted_votes: Normal=0.09, SVEB=0.00, VEB=0.79, Fusion=0.12
+
+CASE case_0016
+  amplitude: max=1.00@sample101, min=0.00, mean=0.29, std=0.26, sum_of_squares_energy=28.82, amplitude_sum=54.80
+  width: samples_at_or_above_50%_of_peak=49, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=7, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[75:0.60, 101:1.00, 114:0.48, 118:0.48], max_sample_after_(global_peak_index+8)=114:0.48
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.37 0.45 0.51 0.53 0.40 0.00 0.00
+  segment_maxima(same bins): 0.93 0.52 0.53 0.60 1.00 0.00 0.00
+  slopes: max_up=+0.17@sample8, max_down=-0.54@sample1, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.33, middle(46-120)=0.67, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.93, 0.11, 0.46, 0.39, 0.41, 0.51, 0.50, 0.50, 0.51, 0.53, 0.57, 0.50, 0.49, 0.97, 0.10, 0.47, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[Normal(d=0.00), Normal(d=0.00), Normal(d=0.00)]; knn11_weighted_votes: Normal=0.93, SVEB=0.07, VEB=0.00, Fusion=0.00
+  summary_retrieval: nearest3=[Normal(d=0.22), Normal(d=0.25), Normal(d=0.25)]; knn11_weighted_votes: Normal=1.00, SVEB=0.00, VEB=0.00, Fusion=0.00
+
+CASE case_0017
+  amplitude: max=1.00@sample5, min=0.00, mean=0.13, std=0.22, sum_of_squares_energy=12.57, amplitude_sum=24.83
+  width: samples_at_or_above_50%_of_peak=12, samples_at_or_above_80%_of_peak=9, contiguous_width50_around_global_peak=8, contiguous_width80_around_global_peak=7
+  peaks(idx:amplitude)=[5:1.00, 75:0.99], max_sample_after_(global_peak_index+8)=75:0.99
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.42 0.14 0.24 0.26 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.23 0.30 0.99 0.00 0.00 0.00
+  slopes: max_up=+0.32@sample73, max_down=-0.37@sample75, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.63, middle(46-120)=0.37, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.88, 0.46, 0.08, 0.01, 0.13, 0.22, 0.22, 0.25, 0.25, 0.24, 0.27, 0.24, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[VEB(d=0.02), VEB(d=0.02), VEB(d=0.03)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+  summary_retrieval: nearest3=[VEB(d=0.28), VEB(d=0.32), VEB(d=0.34)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+
+CASE case_0018
+  amplitude: max=1.00@sample0, min=0.00, mean=0.29, std=0.15, sum_of_squares_energy=19.78, amplitude_sum=53.76
+  width: samples_at_or_above_50%_of_peak=10, samples_at_or_above_80%_of_peak=7, contiguous_width50_around_global_peak=7, contiguous_width80_around_global_peak=6
+  peaks(idx:amplitude)=[148:0.37, 164:0.82], max_sample_after_(global_peak_index+8)=164:0.82
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.46 0.11 0.26 0.27 0.28 0.30 0.34
+  segment_maxima(same bins): 1.00 0.25 0.27 0.28 0.29 0.37 0.82
+  slopes: max_up=+0.27@sample162, max_down=-0.34@sample165, sign_changes_across_0.1_threshold=2
+  energy_share: early(0-45)=0.35, middle(46-120)=0.28, late(121-186)=0.37
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.33, 0.20, 0.12, 0.04, 0.15, 0.25, 0.26, 0.26, 0.26, 0.27, 0.27, 0.27, 0.27, 0.28, 0.28, 0.29, 0.29, 0.29, 0.37, 0.30, 0.64, 0.30, 0.29, 0.30
+  waveform_retrieval: nearest3=[VEB(d=0.00), VEB(d=0.01), VEB(d=0.01)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+  summary_retrieval: nearest3=[VEB(d=0.09), VEB(d=0.15), VEB(d=0.22)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+
+CASE case_0019
+  amplitude: max=1.00@sample1, min=0.00, mean=0.15, std=0.22, sum_of_squares_energy=13.73, amplitude_sum=28.24
+  width: samples_at_or_above_50%_of_peak=10, samples_at_or_above_80%_of_peak=6, contiguous_width50_around_global_peak=7, contiguous_width80_around_global_peak=5
+  peaks(idx:amplitude)=[57:0.40, 73:0.93, 79:0.25], max_sample_after_(global_peak_index+8)=73:0.93
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.36 0.26 0.34 0.23 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.38 0.40 0.93 0.00 0.00 0.00
+  slopes: max_up=+0.25@sample71, max_down=-0.32@sample74, sign_changes_across_0.1_threshold=3
+  energy_share: early(0-45)=0.57, middle(46-120)=0.43, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.99, 0.30, 0.05, 0.03, 0.31, 0.37, 0.32, 0.37, 0.30, 0.32, 0.17, 0.24, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[VEB(d=0.00), VEB(d=0.00), VEB(d=0.00)]; knn11_weighted_votes: Normal=0.00, SVEB=0.00, VEB=1.00, Fusion=0.00
+  summary_retrieval: nearest3=[VEB(d=0.10), VEB(d=0.10), VEB(d=0.12)]; knn11_weighted_votes: Normal=0.07, SVEB=0.00, VEB=0.93, Fusion=0.00
+
+CASE case_0020
+  amplitude: max=1.00@sample0, min=0.00, mean=0.08, std=0.15, sum_of_squares_energy=5.64, amplitude_sum=15.11
+  width: samples_at_or_above_50%_of_peak=7, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[129:0.96], max_sample_after_(global_peak_index+8)=129:0.96
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.17 0.05 0.05 0.07 0.09 0.17 0.00
+  segment_maxima(same bins): 1.00 0.08 0.07 0.08 0.12 0.96 0.00
+  slopes: max_up=+0.25@sample127, max_down=-0.39@sample1, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.42, middle(46-120)=0.07, late(121-186)=0.50
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.05, 0.02, 0.00, 0.08, 0.06, 0.06, 0.06, 0.05, 0.06, 0.06, 0.07, 0.07, 0.08, 0.11, 0.09, 0.14, 0.19, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[SVEB(d=0.01), Normal(d=0.04), SVEB(d=0.04)]; knn11_weighted_votes: Normal=0.45, SVEB=0.50, VEB=0.05, Fusion=0.00
+  summary_retrieval: nearest3=[Normal(d=0.44), SVEB(d=0.50), Normal(d=0.58)]; knn11_weighted_votes: Normal=0.89, SVEB=0.11, VEB=0.00, Fusion=0.00
+
+CASE case_0021
+  amplitude: max=1.00@sample0, min=0.00, mean=0.06, std=0.14, sum_of_squares_energy=4.63, amplitude_sum=11.60
+  width: samples_at_or_above_50%_of_peak=5, samples_at_or_above_80%_of_peak=2, contiguous_width50_around_global_peak=2, contiguous_width80_around_global_peak=1
+  peaks(idx:amplitude)=[55:0.94], max_sample_after_(global_peak_index+8)=55:0.94
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.18 0.10 0.21 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 1.00 0.17 0.94 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.30@sample53, max_down=-0.45@sample1, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.47, middle(46-120)=0.53, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=1.00, 0.11, 0.08, 0.02, 0.15, 0.14, 0.15, 0.77, 0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[SVEB(d=0.01), SVEB(d=0.02), SVEB(d=0.03)]; knn11_weighted_votes: Normal=0.16, SVEB=0.79, VEB=0.05, Fusion=0.00
+  summary_retrieval: nearest3=[SVEB(d=0.17), Normal(d=0.18), SVEB(d=0.19)]; knn11_weighted_votes: Normal=0.35, SVEB=0.58, VEB=0.00, Fusion=0.07
+
+CASE case_0022
+  amplitude: max=1.00@sample95, min=0.00, mean=0.09, std=0.17, sum_of_squares_energy=6.64, amplitude_sum=16.34
+  width: samples_at_or_above_50%_of_peak=7, samples_at_or_above_80%_of_peak=5, contiguous_width50_around_global_peak=4, contiguous_width80_around_global_peak=3
+  peaks(idx:amplitude)=[95:1.00], max_sample_after_(global_peak_index+8)=103:0.06
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.17 0.08 0.11 0.25 0.07 0.00 0.00
+  segment_maxima(same bins): 0.96 0.14 0.13 1.00 0.89 0.00 0.00
+  slopes: max_up=+0.22@sample92, max_down=-0.50@sample96, sign_changes_across_0.1_threshold=9
+  energy_share: early(0-45)=0.36, middle(46-120)=0.64, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.93, 0.07, 0.05, 0.01, 0.12, 0.13, 0.10, 0.10, 0.11, 0.13, 0.17, 0.11, 0.70, 0.06, 0.04, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[SVEB(d=0.00), Normal(d=0.01), SVEB(d=0.01)]; knn11_weighted_votes: Normal=0.40, SVEB=0.60, VEB=0.00, Fusion=0.00
+  summary_retrieval: nearest3=[Normal(d=0.11), Normal(d=0.11), Normal(d=0.18)]; knn11_weighted_votes: Normal=0.78, SVEB=0.22, VEB=0.00, Fusion=0.00
+
+CASE case_0023
+  amplitude: max=1.00@sample45, min=0.00, mean=0.10, std=0.19, sum_of_squares_energy=8.52, amplitude_sum=18.71
+  width: samples_at_or_above_50%_of_peak=5, samples_at_or_above_80%_of_peak=4, contiguous_width50_around_global_peak=3, contiguous_width80_around_global_peak=2
+  peaks(idx:amplitude)=[26:0.41, 45:1.00, 52:0.26], max_sample_after_(global_peak_index+8)=53:0.00
+  segment_means(7 bins 0-20,21-45,46-70,71-95,96-120,121-150,151-186): 0.35 0.39 0.06 0.00 0.00 0.00 0.00
+  segment_maxima(same bins): 0.95 1.00 0.33 0.00 0.00 0.00 0.00
+  slopes: max_up=+0.35@sample43, max_down=-0.67@sample45, sign_changes_across_0.1_threshold=5
+  energy_share: early(0-45)=0.95, middle(46-120)=0.05, late(121-186)=0.00
+  condensed_profile_25(samples evenly spaced 0..186)=0.91, 0.27, 0.33, 0.39, 0.29, 0.26, 0.17, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+  waveform_retrieval: nearest3=[SVEB(d=0.01), SVEB(d=0.01), SVEB(d=0.01)]; knn11_weighted_votes: Normal=0.00, SVEB=1.00, VEB=0.00, Fusion=0.00
+  summary_retrieval: nearest3=[SVEB(d=0.06), SVEB(d=0.09), SVEB(d=0.12)]; knn11_weighted_votes: Normal=0.00, SVEB=1.00, VEB=0.00, Fusion=0.00
+
+Return ONLY JSON now; include all 23 case_ids exactly once.

@@ -1,0 +1,161 @@
+case_id,predicted_class,confidence,reason,valid
+case_0001,1,0.92,Both channels strongly favor SVEB; early multi-component morphology,1
+case_0002,2,0.95,Unanimous VEB from both waveform and summary retrieval,1
+case_0003,0,0.88,Both channels favor Normal; low-energy narrow beat,1
+case_0004,1,0.95,Unanimous SVEB across both retrieval channels,1
+case_0005,3,0.9,Both channels favor Fusion; early sharp peak plus later peak,1
+case_0006,0,0.82,Strong waveform Normal vote overrides weak split summary,1
+case_0007,2,0.82,Both channels strongly favor VEB; late peak morphology,1
+case_0008,2,0.95,Unanimous VEB from both retrieval channels,1
+case_0009,2,0.85,"Strong waveform VEB 0.90, nearest3 all VEB; summary weak split",1
+case_0010,2,0.95,"Both channels unanimous VEB 1.00, nearest3 all VEB",1
+case_0011,0,0.7,Strong waveform Normal 1.00 overrides weaker summary SVEB 0.90,1
+case_0012,2,0.95,"Both channels unanimous VEB 1.00, nearest3 all VEB",1
+case_0013,3,0.95,"Both channels unanimous Fusion 1.00, nearest3 all Fusion",1
+case_0014,3,0.6,Both weak channels lean Fusion; early peak plus later peak low energy,1
+case_0015,2,0.9,"Both channels agree VEB strongly, nearest3 all VEB",1
+case_0016,0,0.92,"Both channels strongly Normal, nearest3 all Normal",1
+case_0017,2,0.96,Both channels unanimous VEB; early sharp peak plus later wave matches VEB exemplar,1
+case_0018,2,0.96,Waveform and summary both unanimous VEB with near-zero distance,1
+case_0019,2,0.96,Both channels strongly VEB; matches VEB early-peak/later-wave pattern,1
+case_0020,0,0.6,"Waveform vote weak split; summary strongly Normal, low-energy noisy Normal morphology",1
+case_0021,1,0.9,"Both channels favor SVEB, waveform clear 0.79 and all nearest3 SVEB",1
+case_0022,1,0.55,Waveform vote SVEB at 0.60 with SVEB nearest3 despite strong summary Normal,1
+case_0023,1,0.96,Both channels unanimous SVEB with very close matches,1
+case_0024,2,0.96,Both channels unanimous VEB with nearest3 all VEB,1
+case_0025,3,0.72,"Waveform retrieval strongly Fusion, near-exact training match",1
+case_0026,3,0.98,"Unanimous Fusion retrieval, classic early-plus-late peak shape",1
+case_0027,2,0.96,"Both channels unanimous VEB, broad high-energy complex",1
+case_0028,2,0.88,"Strong waveform VEB vote, early peak plus later wave",1
+case_0029,3,0.97,"Both channels near-unanimous Fusion, exact waveform match",1
+case_0030,3,0.97,"Both channels unanimous Fusion, early peak plus later peak",1
+case_0031,1,0.99,"Both channels unanimous SVEB, wide aberrated broad complex",1
+case_0032,2,0.92,"Strong waveform VEB vote, early peak plus later wave",1
+case_0033,3,0.97,Both retrieval channels unanimous Fusion; early sharp plus late peak,1
+case_0034,1,0.95,Both retrieval channels unanimous SVEB with close exemplars,1
+case_0035,2,0.98,Unanimous VEB retrieval; wide high-energy broad complex,1
+case_0036,0,0.55,Waveform Normal margin over summary; low-energy late-peak variant,1
+case_0037,3,0.97,Both retrieval channels unanimous Fusion; classic early-plus-late peak,1
+case_0038,2,0.45,Both channels weakly favor VEB; very low-energy narrow early peak,1
+case_0039,3,0.97,Both retrieval channels unanimous Fusion; early peak plus later wave,1
+case_0040,0,0.9,Both channels favor Normal; high-energy multi-peaked structured beat,1
+case_0041,2,0.96,Both retrieval channels unanimous VEB with close waveform matches,1
+case_0042,1,0.96,Both channels unanimous SVEB with very close waveform matches,1
+case_0043,1,0.97,Both channels strongly favor SVEB; near-exact waveform neighbors,1
+case_0044,2,0.96,Unanimous VEB retrieval; broad plateau and high energy,1
+case_0045,0,0.95,Both channels mostly Normal; low-amplitude variant morphology,1
+case_0046,2,0.96,Both channels unanimous VEB with exact-like waveform neighbors,1
+case_0047,0,0.96,Both channels unanimous Normal; typical low-energy multi-peaked beat,1
+case_0048,0,0.94,Strong waveform Normal vote despite split summary retrieval,1
+case_0049,1,0.96,"Both channels strongly SVEB, morphology multi-component early beat",1
+case_0050,2,0.95,"Unanimous VEB retrieval, early peak with later wave",1
+case_0051,3,0.94,"Strong Fusion retrieval, early sharp peak plus later peak",1
+case_0052,2,0.97,"Both channels unanimous VEB, broad high-energy complex",1
+case_0053,0,0.88,"Waveform Normal 1.00, typical narrow low-energy beat",1
+case_0054,2,0.85,"Both retrieval favor VEB, early sharp peak with later component",1
+case_0055,3,0.9,"Strong Fusion waveform vote, early plus distinct later peak",1
+case_0056,2,0.92,"Unanimous VEB retrieval, early sharp peak and low energy profile",1
+case_0057,2,0.96,Broad high-energy VEB; both retrievals strongly VEB.,1
+case_0058,0,0.72,"Weak waveform, summary near-unanimous Normal; multi-peaked Normal morphology.",1
+case_0059,0,0.95,Typical narrow Normal; waveform retrieval unanimous Normal.,1
+case_0060,2,0.95,Early peak plus later wave; both retrievals unanimous VEB.,1
+case_0061,0,0.92,Both retrieval channels strongly favor Normal.,1
+case_0062,3,0.93,Early sharp peak plus later peak; waveform strongly Fusion.,1
+case_0063,1,0.94,Low-energy early SVEB; both retrievals strongly SVEB.,1
+case_0064,0,0.75,Strong waveform Normal vote; multi-peaked moderate-energy Normal.,1
+case_0065,3,0.68,Early sharp peak plus distinct later peak; retrieval favors Fusion,1
+case_0066,3,0.95,Both channels unanimous Fusion; classic early and later peaks,1
+case_0067,0,0.92,Both channels strongly Normal; low-energy noisy normal morphology,1
+case_0068,3,0.85,Both channels strongly Fusion with near-exact waveform matches,1
+case_0069,1,0.95,Both channels unanimous SVEB; broad multi-component SVEB morphology,1
+case_0070,2,0.72,Strong waveform VEB retrieval overrides conflicting summary Normal vote,1
+case_0071,0,0.85,Both channels favor Normal; low-energy normal variant,1
+case_0072,1,0.85,Waveform unanimous SVEB and summary favors SVEB; subtle low-energy SVEB,1
+case_0073,2,0.93,Both retrieval channels unanimous VEB; early peak plus late wave matches VEB exemplar.,1
+case_0074,3,0.95,Both channels unanimous Fusion; early sharp peak plus later dominant peak.,1
+case_0075,1,0.94,Both channels strongly SVEB; multi-peaked high-energy morphology matches SVEB exemplars.,1
+case_0076,0,0.9,Both channels clearly Normal; structured narrow beat without SVEB evidence.,1
+case_0077,1,0.95,Both channels unanimous SVEB; matches high-energy multi-component SVEB exemplar.,1
+case_0078,0,0.82,Both channels favor Normal; wide high-energy BBB-type AAMI-N beat.,1
+case_0079,3,0.96,Both channels unanimous Fusion; classic early-peak plus distinct later peak.,1
+case_0080,3,0.88,Strong waveform Fusion vote; early peak plus later dominant peak matches Fusion.,1
+case_0081,0,0.62,"Single narrow dominant QRS, low energy; summary Normal nearest3 all Normal",1
+case_0082,3,0.9,Both channels Fusion 1.00; early sharp peak plus distinct later QRS matches Fusion pattern A,1
+case_0083,0,0.9,Wide high-energy multi-peaked BBB-like beat; both channels unanimously Normal AAMI-N,1
+case_0084,3,0.9,Both channels Fusion 1.00; early peak at 0 plus later peak at 67 matches Fusion example,1
+case_0085,2,0.55,"Extreme energy/width, late dominant peak; summary VEB 0.73 with VEB nearest3",1
+case_0086,2,0.82,Waveform VEB 0.66 with VEB nearest3 and summary VEB 1.00,1
+case_0087,1,0.75,Clear waveform SVEB 0.72 with SVEB nearest3 at d=0.01; split summary not overturned,1
+case_0088,0,0.5,"Very low-energy narrow early beat; summary slightly favors Normal, likely low-amplitude variant",1
+case_0089,3,0.97,"Both channels unanimous Fusion, exact waveform match; early peak plus later wave",1
+case_0090,0,0.96,"Unanimous Normal waveform match, low-energy narrow beat",1
+case_0091,0,0.95,Strong Normal waveform vote and typical Normal morphology,1
+case_0092,1,0.97,"Both unanimous SVEB, matches wide aberrated SVEB exemplar",1
+case_0093,2,0.94,"Unanimous VEB waveform retrieval, exact match, summary favors VEB",1
+case_0094,1,0.96,Both unanimous SVEB with near-identical waveform and summary,1
+case_0095,1,0.97,Both unanimous SVEB with exact waveform retrieval match,1
+case_0096,1,0.96,"Both unanimous SVEB, exact waveform and close summary match",1
+case_0097,2,0.72,"Summary unanimous VEB, waveform split VEB/Normal; broad plateau morphology",1
+case_0098,2,0.95,"Both channels unanimous VEB, exact VEB nearest; wide high-energy complex",1
+case_0099,1,0.65,Strong waveform SVEB vote and nearest3 over weak summary VEB; narrow low-energy beat,1
+case_0100,0,0.95,Both channels unanimous Normal with exact matches,1
+case_0101,1,0.75,Strong waveform SVEB vote with nearest3 SVEB despite split summary,1
+case_0102,1,0.92,"Both channels unanimous SVEB, exact waveform matches",1
+case_0103,0,0.92,Both channels near-unanimous Normal; low-energy narrow beat,1
+case_0104,2,0.88,Strong waveform VEB plus unanimous summary VEB; early dominant VEB pattern,1
+case_0105,0,0.95,Both channels unanimous Normal; low-energy narrow typical beat,1
+case_0106,2,0.85,Waveform unanimous VEB at tiny distance; wide high-energy complex,1
+case_0107,3,0.9,Waveform Fusion 0.93 near-exact match; early+later peak pattern,1
+case_0108,0,0.68,"Waveform weak split; summary near-unanimous Normal, low-energy beat",1
+case_0109,1,0.55,"Waveform SVEB 0.70 clear; summary Normal conflict, ambiguous morphology",1
+case_0110,2,0.9,Both channels unanimous VEB; broad plateau with late peak,1
+case_0111,1,0.7,Waveform SVEB 0.72 near-exact match; resembles subtle SVEB exemplar,1
+case_0112,3,0.92,Both channels unanimous Fusion; early peak plus distinct later wave,1
+case_0113,0,0.97,Both channels unanimous Normal; typical narrow low-energy beat,1
+case_0114,2,0.96,Both channels unanimous VEB; broad abnormal complex high energy,1
+case_0115,2,0.95,Both channels unanimous VEB; early peak plus later wave,1
+case_0116,1,0.95,Both channels strongly SVEB; multi-peaked high-energy morphology,1
+case_0117,0,0.96,Waveform unanimous Normal; typical structured narrow morphology,1
+case_0118,3,0.88,Both channels favor Fusion; early sharp peak plus later dominant peak,1
+case_0119,1,0.65,Clear waveform SVEB vote overrides split summary channel,1
+case_0120,0,0.96,Both channels strongly Normal; typical narrow single-peak beat,1
+case_0121,2,0.95,Both channels unanimously VEB with near-zero waveform distance,1
+case_0122,1,0.95,"Waveform and summary both strongly SVEB, exact nearest matches",1
+case_0123,2,0.85,Waveform VEB unanimous with tiny distance despite split summary,1
+case_0124,1,0.6,Waveform SVEB 0.62 and nearest3 all SVEB; summary slightly Normal,1
+case_0125,3,0.9,Both channels unanimously Fusion with exact waveform matches,1
+case_0126,0,0.85,"Strong waveform Normal (0.84), nearest3 Normal; summary split",1
+case_0127,0,0.95,Both channels strongly Normal with close nearest neighbors,1
+case_0128,2,0.9,Both channels unanimously VEB; wide high-energy complex,1
+case_0129,3,0.95,Early sharp peak plus later peak; both channels strongly Fusion,1
+case_0130,0,0.78,Strong waveform Normal vote; low-energy multi-peaked Normal variant,1
+case_0131,2,0.88,Both channels favor VEB; narrow peak but abnormal morphology,1
+case_0132,1,0.93,Both channels strongly SVEB; high-energy multi-peaked aberrated pattern,1
+case_0133,3,0.95,Both channels near-unanimous Fusion; early plus late peak pattern,1
+case_0134,2,0.95,Both channels unanimous VEB; low-energy but abnormal morphology,1
+case_0135,0,0.78,Both channels favor Normal; high-energy multi-peaked AAMI-N variant,1
+case_0136,2,0.97,Both channels unanimous VEB; classic wide high-energy complex,1
+case_0137,2,0.96,Both retrievals strongly VEB; broad early peak and late dominant wave,1
+case_0138,0,0.91,Both retrievals favor Normal; low-energy narrow beat,1
+case_0139,0,0.95,Both retrievals strongly Normal; modest narrow structured complex,1
+case_0140,3,0.95,Both retrievals unanimously Fusion; early sharp plus later dominant peak,1
+case_0141,2,0.97,Both channels unanimous VEB; broad high-energy complex,1
+case_0142,2,0.95,Both channels unanimous VEB; early peak with late wave,1
+case_0143,0,0.95,Both retrievals strongly Normal; modest narrow beat,1
+case_0144,0,0.62,Waveform retrieval favors Normal; high-energy multi-peaked BBB-like complex,1
+case_0145,0,0.97,Both channels unanimous Normal; low-energy narrow typical beat,1
+case_0146,3,0.68,Both retrieval channels favor Fusion; early peak plus later peak,1
+case_0147,3,0.95,Unanimous Fusion both channels; classic early peak plus later peak,1
+case_0148,2,0.95,Both channels unanimous VEB; early sharp plus late dominant wave,1
+case_0149,3,0.92,Strong Fusion agreement; early peak plus later peak pattern,1
+case_0150,2,0.93,Unanimous VEB; high-energy broad wide-complex morphology,1
+case_0151,2,0.94,Strong VEB agreement; very high energy broad complex,1
+case_0152,0,0.84,Both channels favor Normal; multi-peaked but Normal morphology,1
+case_0153,0,0.97,Strong waveform and summary Normal agreement; organized narrow QRS morphology.,1
+case_0154,0,0.7,Both channels favor Normal; waveform leads SVEB 0.55 to 0.27.,1
+case_0155,1,0.98,Waveform and summary retrieval both strongly and unanimously indicate SVEB.,1
+case_0156,3,0.97,Both channels strongly indicate Fusion; early peak plus later component.,1
+case_0157,0,0.95,"Strong Normal retrieval; high-energy wide BBB-like beat, not VEB.",1
+case_0158,0,0.78,Strong waveform Normal vote overrides summary VEB lean; morphology matches Normal.,1
+case_0159,0,0.55,Weak split waveform; summary and nearest3 favor low-energy noisy Normal.,1
+case_0160,1,0.98,Waveform and summary retrieval both strongly and unanimously indicate SVEB.,1

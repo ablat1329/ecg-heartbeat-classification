@@ -1,0 +1,68 @@
+{
+  "batch_index": 18,
+  "cases": [
+    "case_0145",
+    "case_0146",
+    "case_0147",
+    "case_0148",
+    "case_0149",
+    "case_0150",
+    "case_0151",
+    "case_0152"
+  ],
+  "predictions": {
+    "case_0145": {
+      "predicted_class": 0,
+      "confidence": 0.98,
+      "reason": "Both wave and summary retrieval unanimous Normal."
+    },
+    "case_0146": {
+      "predicted_class": 3,
+      "confidence": 0.6,
+      "reason": "Wave favors Fusion 0.62; summary agrees Fusion 0.67."
+    },
+    "case_0147": {
+      "predicted_class": 3,
+      "confidence": 0.98,
+      "reason": "Both retrieval channels unanimous Fusion."
+    },
+    "case_0148": {
+      "predicted_class": 2,
+      "confidence": 0.98,
+      "reason": "Both retrieval channels unanimous VEB."
+    },
+    "case_0149": {
+      "predicted_class": 3,
+      "confidence": 0.95,
+      "reason": "Wave and summary strongly agree Fusion."
+    },
+    "case_0150": {
+      "predicted_class": 2,
+      "confidence": 0.98,
+      "reason": "Both retrieval channels unanimous VEB."
+    },
+    "case_0151": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Wave VEB 1.00, summary VEB 0.93."
+    },
+    "case_0152": {
+      "predicted_class": 0,
+      "confidence": 0.97,
+      "reason": "Wave Normal 1.00, summary Normal 0.93."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4868,
+    "output": 273,
+    "reasoning": 363
+  },
+  "cost": 0.0,
+  "time_sec": 3.4101743698120117,
+  "sessions": [
+    "ses_d64d58dfaffeaasiMI5dCxc83D"
+  ],
+  "prompt_chars": 31743
+}

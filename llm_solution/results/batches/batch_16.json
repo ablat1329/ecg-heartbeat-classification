@@ -1,0 +1,67 @@
+{
+  "batch_index": 16,
+  "cases": [
+    "case_0129",
+    "case_0130",
+    "case_0131",
+    "case_0132",
+    "case_0133",
+    "case_0134",
+    "case_0135",
+    "case_0136"
+  ],
+  "predictions": {
+    "case_0129": {
+      "predicted_class": 3,
+      "confidence": 0.55,
+      "reason": "Start spike plus distinct mid-beat component matches fusion prototype"
+    },
+    "case_0130": {
+      "predicted_class": 0,
+      "confidence": 0.65,
+      "reason": "Narrow normal QRS, quiet baseline, late beat normal"
+    },
+    "case_0131": {
+      "predicted_class": 1,
+      "confidence": 0.6,
+      "reason": "Medium energy, narrow QRS, elevated mid-beat T-like wave"
+    },
+    "case_0132": {
+      "predicted_class": 1,
+      "confidence": 0.55,
+      "reason": "Narrow QRS with broad elevated early-mid activity, SVEB-like"
+    },
+    "case_0133": {
+      "predicted_class": 3,
+      "confidence": 0.65,
+      "reason": "Narrow start spike with distinct mid-beat peak, fusion morphology"
+    },
+    "case_0134": {
+      "predicted_class": 0,
+      "confidence": 0.45,
+      "reason": "Narrow QRS, low energy, smooth plateau T wave; likely normal"
+    },
+    "case_0135": {
+      "predicted_class": 2,
+      "confidence": 0.6,
+      "reason": "Wide QRS width 9 with broad high early deflection, VEB-like"
+    },
+    "case_0136": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Very wide bizarre QRS, huge energy and broad plateau"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3367,
+    "output": 306,
+    "reasoning": 45073
+  },
+  "cost": 0.0,
+  "time_sec": 248.9581561088562,
+  "sessions": [
+    "ses_d65129ee1ffezCv2HS7iNFpPi0"
+  ]
+}

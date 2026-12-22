@@ -1,0 +1,68 @@
+{
+  "batch_index": 19,
+  "cases": [
+    "case_0153",
+    "case_0154",
+    "case_0155",
+    "case_0156",
+    "case_0157",
+    "case_0158",
+    "case_0159",
+    "case_0160"
+  ],
+  "predictions": {
+    "case_0153": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "Wide high-energy beat, elevated above-80% count, broad mid-beat peak"
+    },
+    "case_0154": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "High-energy sustained plateau with late broad peak, VEB-like wide morphology"
+    },
+    "case_0155": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "Matches high-energy SVEB exemplar with multi-component early/mid shape"
+    },
+    "case_0156": {
+      "predicted_class": 3,
+      "confidence": 0.8,
+      "reason": "Closely matches Fusion pattern A: early sharp plus distinct later peak"
+    },
+    "case_0157": {
+      "predicted_class": 2,
+      "confidence": 0.7,
+      "reason": "Very wide sustained plateau, 60 above-50% samples, high energy VEB"
+    },
+    "case_0158": {
+      "predicted_class": 1,
+      "confidence": 0.5,
+      "reason": "Premature multi-component beat, early and late peaks, SVEB-like"
+    },
+    "case_0159": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Low-energy noisy normal variant matching low-energy Normal exemplar"
+    },
+    "case_0160": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "Matches high-energy SVEB exemplar with multiple early/mid components"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3899,
+    "output": 314,
+    "reasoning": 2144
+  },
+  "cost": 0.0,
+  "time_sec": 9.78061318397522,
+  "sessions": [
+    "ses_d64e98b28ffeeS6tuDiEa7beoG"
+  ],
+  "prompt_chars": 24440
+}

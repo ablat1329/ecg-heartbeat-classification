@@ -1,0 +1,67 @@
+{
+  "batch_index": 12,
+  "cases": [
+    "case_0097",
+    "case_0098",
+    "case_0099",
+    "case_0100",
+    "case_0101",
+    "case_0102",
+    "case_0103",
+    "case_0104"
+  ],
+  "predictions": {
+    "case_0097": {
+      "predicted_class": 1,
+      "confidence": 0.72,
+      "reason": "Broad elevated morphology; energy and area match SVEB prototype"
+    },
+    "case_0098": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Very wide broad QRS with high energy and area; classic VEB"
+    },
+    "case_0099": {
+      "predicted_class": 0,
+      "confidence": 0.58,
+      "reason": "Narrow QRS, moderate energy; closest to Normal prototype"
+    },
+    "case_0100": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Two-peaked early/mid morphology closely matches labeled Fusion example"
+    },
+    "case_0101": {
+      "predicted_class": 1,
+      "confidence": 0.74,
+      "reason": "Sustained elevated early/mid profile with narrow peaks; SVEB-like"
+    },
+    "case_0102": {
+      "predicted_class": 2,
+      "confidence": 0.78,
+      "reason": "High energy, sustained broad plateau, abnormal repolarization; likely VEB"
+    },
+    "case_0103": {
+      "predicted_class": 0,
+      "confidence": 0.8,
+      "reason": "Low energy, narrow sharp peaks, normal-like morphology"
+    },
+    "case_0104": {
+      "predicted_class": 3,
+      "confidence": 0.68,
+      "reason": "Wider mixed two-component QRS, intermediate between Normal and VEB"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9221,
+    "output": 303,
+    "reasoning": 24761
+  },
+  "cost": 0.0,
+  "time_sec": 102.24799513816833,
+  "sessions": [
+    "ses_d651591b0ffe0p6sqjz4jbVCtE"
+  ]
+}

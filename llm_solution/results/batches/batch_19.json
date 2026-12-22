@@ -1,0 +1,67 @@
+{
+  "batch_index": 19,
+  "cases": [
+    "case_0153",
+    "case_0154",
+    "case_0155",
+    "case_0156",
+    "case_0157",
+    "case_0158",
+    "case_0159",
+    "case_0160"
+  ],
+  "predictions": {
+    "case_0153": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Very wide QRS-like width 11/8 and broad early deflection; ventricular ectopic."
+    },
+    "case_0154": {
+      "predicted_class": 2,
+      "confidence": 0.7,
+      "reason": "Sustained broad abnormal activity with large late peak and high area; VEB."
+    },
+    "case_0155": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Nearly identical morphology to SVEB example: narrow QRS, elevated early/mid activity."
+    },
+    "case_0156": {
+      "predicted_class": 3,
+      "confidence": 0.8,
+      "reason": "Early peak plus distinct mid-beat component matches fusion example pattern."
+    },
+    "case_0157": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "High energy and broad multiphasic complex with large delayed peak; VEB."
+    },
+    "case_0158": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "Mean, energy, narrow width and early/mid elevation closely match SVEB example."
+    },
+    "case_0159": {
+      "predicted_class": 0,
+      "confidence": 0.65,
+      "reason": "Low-energy narrow beat with normal P-QRS-like profile; matches Normal example."
+    },
+    "case_0160": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Matches SVEB example: narrow QRS with elevated early/mid segments."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 2884,
+    "output": 323,
+    "reasoning": 21818
+  },
+  "cost": 0.0,
+  "time_sec": 85.05253005027771,
+  "sessions": [
+    "ses_d650f2ac9ffe3yInsSecN2VJwD"
+  ]
+}

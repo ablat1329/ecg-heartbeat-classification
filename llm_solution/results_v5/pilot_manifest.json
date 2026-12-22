@@ -1,0 +1,30 @@
+{
+  "n_cases": 160,
+  "n_per_class": 40,
+  "seed": 42,
+  "note": "Same 160 blind cases as v1-v4. v5 adds waveform-cosine and summary-feature training-only kNN retrieval lines; no test labels.",
+  "waveform_retrieval": {
+    "metric": "cosine",
+    "k": 11,
+    "space": "raw normalized 187 samples"
+  },
+  "summary_retrieval": {
+    "metric": "euclidean",
+    "k": 11,
+    "features": [
+      "energy",
+      "amp_sum",
+      "width50",
+      "above50",
+      "above80",
+      "thr_cross",
+      "late_peak_val",
+      "early",
+      "mid",
+      "late"
+    ],
+    "standardized": true
+  },
+  "training_pool_size": 10864,
+  "training_pool_source": "official training CSV only"
+}

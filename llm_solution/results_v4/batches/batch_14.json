@@ -1,0 +1,68 @@
+{
+  "batch_index": 14,
+  "cases": [
+    "case_0113",
+    "case_0114",
+    "case_0115",
+    "case_0116",
+    "case_0117",
+    "case_0118",
+    "case_0119",
+    "case_0120"
+  ],
+  "predictions": {
+    "case_0113": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Narrow low-energy beat matching Normal exemplar; unanimous Normal retrieval."
+    },
+    "case_0114": {
+      "predicted_class": 2,
+      "confidence": 0.88,
+      "reason": "Wide plateau with late dominant peak; unanimous VEB retrieval."
+    },
+    "case_0115": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Broad early component plus late peak; very close VEB neighbors."
+    },
+    "case_0116": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Multi-peaked high-energy beat matching SVEB exemplar; strong SVEB retrieval."
+    },
+    "case_0117": {
+      "predicted_class": 0,
+      "confidence": 0.8,
+      "reason": "Typical narrow Normal with early and late peaks; Normal nearest neighbors."
+    },
+    "case_0118": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Hybrid early sharp peak and later peak; very close Fusion neighbors."
+    },
+    "case_0119": {
+      "predicted_class": 0,
+      "confidence": 0.68,
+      "reason": "Low-energy Normal pattern; three nearest Normal neighbors, retrieval favors Normal."
+    },
+    "case_0120": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Matches typical narrow Normal exemplar closely; Normal retrieval dominant."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13211,
+    "output": 302,
+    "reasoning": 3697
+  },
+  "cost": 0.0,
+  "time_sec": 24.190162897109985,
+  "sessions": [
+    "ses_d64e08af5ffep0SuLYtjX35Tm6"
+  ],
+  "prompt_chars": 30053
+}

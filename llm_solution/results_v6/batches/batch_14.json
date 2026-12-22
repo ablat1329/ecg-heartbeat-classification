@@ -1,0 +1,68 @@
+{
+  "batch_index": 14,
+  "cases": [
+    "case_0113",
+    "case_0114",
+    "case_0115",
+    "case_0116",
+    "case_0117",
+    "case_0118",
+    "case_0119",
+    "case_0120"
+  ],
+  "predictions": {
+    "case_0113": {
+      "predicted_class": 0,
+      "confidence": 0.99,
+      "reason": "waveform Normal=1.00 and summary Normal=1.00 agree"
+    },
+    "case_0114": {
+      "predicted_class": 2,
+      "confidence": 0.99,
+      "reason": "waveform VEB=1.00 and summary VEB=1.00 agree"
+    },
+    "case_0115": {
+      "predicted_class": 2,
+      "confidence": 0.99,
+      "reason": "waveform VEB=1.00 and summary VEB=1.00 agree"
+    },
+    "case_0116": {
+      "predicted_class": 1,
+      "confidence": 0.99,
+      "reason": "waveform SVEB=1.00 and summary SVEB=0.93 agree"
+    },
+    "case_0117": {
+      "predicted_class": 0,
+      "confidence": 0.99,
+      "reason": "waveform Normal=1.00, summary Normal=0.65"
+    },
+    "case_0118": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "waveform Fusion=0.68 and summary Fusion=0.77 agree"
+    },
+    "case_0119": {
+      "predicted_class": 1,
+      "confidence": 0.75,
+      "reason": "waveform SVEB=0.74 margin 0.48; no summary rescue"
+    },
+    "case_0120": {
+      "predicted_class": 0,
+      "confidence": 0.99,
+      "reason": "waveform Normal=1.00, summary Normal=0.67"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 18231,
+    "output": 325,
+    "reasoning": 327
+  },
+  "cost": 0.0,
+  "time_sec": 4.197092533111572,
+  "sessions": [
+    "ses_d64d5a427ffemAM62k0g9efTQK"
+  ],
+  "prompt_chars": 31753
+}

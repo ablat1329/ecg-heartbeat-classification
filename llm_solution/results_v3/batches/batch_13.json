@@ -1,0 +1,68 @@
+{
+  "batch_index": 13,
+  "cases": [
+    "case_0105",
+    "case_0106",
+    "case_0107",
+    "case_0108",
+    "case_0109",
+    "case_0110",
+    "case_0111",
+    "case_0112"
+  ],
+  "predictions": {
+    "case_0105": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Low-energy narrow normal with boundary peak and delayed QRS, matches class-0 variant"
+    },
+    "case_0106": {
+      "predicted_class": 2,
+      "confidence": 0.62,
+      "reason": "Broad multi-peaked high-energy complex with wide above-50% span, VEB morphology"
+    },
+    "case_0107": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Early sharp QRS plus distinct late peak, matches classic Fusion pattern A"
+    },
+    "case_0108": {
+      "predicted_class": 1,
+      "confidence": 0.48,
+      "reason": "Low-energy beat with abnormal early/late contour, subtle SVEB-like pattern"
+    },
+    "case_0109": {
+      "predicted_class": 0,
+      "confidence": 0.65,
+      "reason": "Low-energy single narrow QRS with modest pre-peak, normal morphology"
+    },
+    "case_0110": {
+      "predicted_class": 2,
+      "confidence": 0.68,
+      "reason": "Early spike then sustained low plateau/late peak, matches VEB exemplar"
+    },
+    "case_0111": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Multiple early/mid peaks with dominant late QRS, closely matches SVEB example"
+    },
+    "case_0112": {
+      "predicted_class": 3,
+      "confidence": 0.72,
+      "reason": "Early sharp QRS plus distinct later peak with quiet mid, Fusion pattern B"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 15168,
+    "output": 323,
+    "reasoning": 18294
+  },
+  "cost": 0.0,
+  "time_sec": 109.93538212776184,
+  "sessions": [
+    "ses_d64ee9346ffeIjXvqt7TXrvdBI"
+  ],
+  "prompt_chars": 24363
+}

@@ -1,0 +1,68 @@
+{
+  "batch_index": 14,
+  "cases": [
+    "case_0113",
+    "case_0114",
+    "case_0115",
+    "case_0116",
+    "case_0117",
+    "case_0118",
+    "case_0119",
+    "case_0120"
+  ],
+  "predictions": {
+    "case_0113": {
+      "predicted_class": 0,
+      "confidence": 0.97,
+      "reason": "Both channels unanimous Normal; typical narrow low-energy beat"
+    },
+    "case_0114": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous VEB; broad abnormal complex high energy"
+    },
+    "case_0115": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Both channels unanimous VEB; early peak plus later wave"
+    },
+    "case_0116": {
+      "predicted_class": 1,
+      "confidence": 0.95,
+      "reason": "Both channels strongly SVEB; multi-peaked high-energy morphology"
+    },
+    "case_0117": {
+      "predicted_class": 0,
+      "confidence": 0.96,
+      "reason": "Waveform unanimous Normal; typical structured narrow morphology"
+    },
+    "case_0118": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Both channels favor Fusion; early sharp peak plus later dominant peak"
+    },
+    "case_0119": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "Clear waveform SVEB vote overrides split summary channel"
+    },
+    "case_0120": {
+      "predicted_class": 0,
+      "confidence": 0.96,
+      "reason": "Both channels strongly Normal; typical narrow single-peak beat"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4876,
+    "output": 286,
+    "reasoning": 481
+  },
+  "cost": 0.0,
+  "time_sec": 5.109129428863525,
+  "sessions": [
+    "ses_d64d786bbffenS4BbCGZehTv1m"
+  ],
+  "prompt_chars": 31669
+}

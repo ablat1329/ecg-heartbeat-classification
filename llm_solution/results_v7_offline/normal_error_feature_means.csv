@@ -1,0 +1,5 @@
+group,energy,amp_sum,width50,above50,above80,argmax,thr_cross,late_peak,early,mid
+Normal_correct,13.35,29.73,6.59,14.4,4.75,43.8,7.14,0.6,0.45,0.5
+Normal_to_Fusion,7.58,17.79,3.19,6.87,3.41,15.05,5.09,0.6,0.56,0.44
+Normal_to_SVEB,13.21,31.45,3.47,11.13,3.27,41.77,5.44,0.55,0.52,0.41
+Normal_to_VEB,23.09,43.5,15.95,31.98,8.09,61.27,4.47,0.56,0.41,0.51

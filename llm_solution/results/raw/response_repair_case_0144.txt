@@ -1,0 +1,1 @@
+{"predictions":[{"case_id":"case_0144","predicted_class":2,"confidence":0.72,"reason":"High-energy broad bizarre complex with elevated plateau; favors ventricular ectopic."}]}

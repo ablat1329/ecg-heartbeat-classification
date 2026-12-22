@@ -1,0 +1,6 @@
+{
+  "n_cases": 160,
+  "n_per_class": 40,
+  "seed": 42,
+  "note": "Same 160 blind cases as v1 (results/), regenerated with v2 features."
+}

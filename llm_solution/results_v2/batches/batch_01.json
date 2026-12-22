@@ -1,0 +1,68 @@
+{
+  "batch_index": 1,
+  "cases": [
+    "case_0009",
+    "case_0010",
+    "case_0011",
+    "case_0012",
+    "case_0013",
+    "case_0014",
+    "case_0015",
+    "case_0016"
+  ],
+  "predictions": {
+    "case_0009": {
+      "predicted_class": 0,
+      "confidence": 0.48,
+      "reason": "Low-energy multi-peak narrow complex resembles Normal variant."
+    },
+    "case_0010": {
+      "predicted_class": 2,
+      "confidence": 0.65,
+      "reason": "Broad high-energy complex with elevated plateau and abnormal repolarization."
+    },
+    "case_0011": {
+      "predicted_class": 1,
+      "confidence": 0.75,
+      "reason": "Multiple narrow early/mid peaks, high-energy SVEB-like morphology."
+    },
+    "case_0012": {
+      "predicted_class": 1,
+      "confidence": 0.55,
+      "reason": "Early sharp peak plus narrow QRS resembles SVEB exemplar."
+    },
+    "case_0013": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Early sharp QRS plus distinct later peak, fusion pattern."
+    },
+    "case_0014": {
+      "predicted_class": 3,
+      "confidence": 0.5,
+      "reason": "Subtle early-plus-later sharp peak, low-energy fusion pattern."
+    },
+    "case_0015": {
+      "predicted_class": 2,
+      "confidence": 0.7,
+      "reason": "Broad elevated early deflection with wide high-energy complex."
+    },
+    "case_0016": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Very broad high-energy plateau with wide abnormal complex."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 12026,
+    "output": 288,
+    "reasoning": 20719
+  },
+  "cost": 0.0,
+  "time_sec": 134.28649282455444,
+  "sessions": [
+    "ses_d6502c696ffejEBLfD7JkGCsYy"
+  ],
+  "prompt_chars": 16270
+}

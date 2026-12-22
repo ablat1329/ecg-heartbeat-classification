@@ -1,0 +1,31 @@
+{
+  "n_cases": 160,
+  "n_per_class": 40,
+  "seed": 42,
+  "note": "Identical blind cases/retrieval/exemplars as v5; v6 prompt makes waveform_retrieval authoritative and allows summary override only when waveform max<0.60, margin<0.25, summary max>=0.90.",
+  "waveform_retrieval": {
+    "metric": "cosine",
+    "k": 11,
+    "space": "raw normalized 187 samples"
+  },
+  "summary_retrieval": {
+    "metric": "euclidean",
+    "k": 11,
+    "features": [
+      "energy",
+      "amp_sum",
+      "width50",
+      "above50",
+      "above80",
+      "thr_cross",
+      "late_peak_val",
+      "early",
+      "mid",
+      "late"
+    ],
+    "standardized": true
+  },
+  "training_pool_size": 10864,
+  "training_pool_source": "official training CSV only",
+  "prompt_version": "v6"
+}

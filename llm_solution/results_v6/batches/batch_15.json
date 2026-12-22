@@ -1,0 +1,68 @@
+{
+  "batch_index": 15,
+  "cases": [
+    "case_0121",
+    "case_0122",
+    "case_0123",
+    "case_0124",
+    "case_0125",
+    "case_0126",
+    "case_0127",
+    "case_0128"
+  ],
+  "predictions": {
+    "case_0121": {
+      "predicted_class": 2,
+      "confidence": 0.99,
+      "reason": "Waveform and summary both unanimous VEB"
+    },
+    "case_0122": {
+      "predicted_class": 1,
+      "confidence": 0.98,
+      "reason": "Waveform unanimous SVEB, summary 0.90 SVEB"
+    },
+    "case_0123": {
+      "predicted_class": 2,
+      "confidence": 0.93,
+      "reason": "Waveform VEB 1.00, summary weak VEB"
+    },
+    "case_0124": {
+      "predicted_class": 1,
+      "confidence": 0.55,
+      "reason": "Waveform SVEB 0.62, summary split Normal/SVEB"
+    },
+    "case_0125": {
+      "predicted_class": 3,
+      "confidence": 0.99,
+      "reason": "Waveform and summary both unanimous Fusion"
+    },
+    "case_0126": {
+      "predicted_class": 0,
+      "confidence": 0.93,
+      "reason": "Waveform Normal 0.84, summary disagrees SVEB"
+    },
+    "case_0127": {
+      "predicted_class": 0,
+      "confidence": 0.98,
+      "reason": "Waveform Normal 0.94, summary Normal 0.84"
+    },
+    "case_0128": {
+      "predicted_class": 2,
+      "confidence": 0.99,
+      "reason": "Waveform and summary both unanimous VEB"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 4928,
+    "output": 290,
+    "reasoning": 395
+  },
+  "cost": 0.0,
+  "time_sec": 4.459291696548462,
+  "sessions": [
+    "ses_d64d59f6cffe475wbU7HwmYVcx"
+  ],
+  "prompt_chars": 31730
+}

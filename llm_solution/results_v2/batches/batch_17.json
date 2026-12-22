@@ -1,0 +1,68 @@
+{
+  "batch_index": 17,
+  "cases": [
+    "case_0137",
+    "case_0138",
+    "case_0139",
+    "case_0140",
+    "case_0141",
+    "case_0142",
+    "case_0143",
+    "case_0144"
+  ],
+  "predictions": {
+    "case_0137": {
+      "predicted_class": 2,
+      "confidence": 0.62,
+      "reason": "High energy/area, broad elevated late segment with large late peak"
+    },
+    "case_0138": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Low-energy noisy variant, narrow peaks resembling Normal late-peak example"
+    },
+    "case_0139": {
+      "predicted_class": 3,
+      "confidence": 0.55,
+      "reason": "Early sharp complex plus distinct late peak, Fusion pattern A"
+    },
+    "case_0140": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Nearly identical to Fusion exemplar early spike plus later peak"
+    },
+    "case_0141": {
+      "predicted_class": 2,
+      "confidence": 0.95,
+      "reason": "Very broad high-energy QRS, 92 samples above 50% peak"
+    },
+    "case_0142": {
+      "predicted_class": 2,
+      "confidence": 0.6,
+      "reason": "High energy/area broad elevated segment with late secondary peak"
+    },
+    "case_0143": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "Matches SVEB exemplar with early and mid/late narrow peaks"
+    },
+    "case_0144": {
+      "predicted_class": 2,
+      "confidence": 0.8,
+      "reason": "High energy/area, broad multi-peak abnormal complex, elevated plateau"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 8159,
+    "output": 300,
+    "reasoning": 1484
+  },
+  "cost": 0.0,
+  "time_sec": 10.793014764785767,
+  "sessions": [
+    "ses_d64fc1db1ffeDn3mPFuFk8Vujj"
+  ],
+  "prompt_chars": 16312
+}

@@ -1,0 +1,68 @@
+{
+  "batch_index": 2,
+  "cases": [
+    "case_0017",
+    "case_0018",
+    "case_0019",
+    "case_0020",
+    "case_0021",
+    "case_0022",
+    "case_0023",
+    "case_0024"
+  ],
+  "predictions": {
+    "case_0017": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous VEB; early sharp peak plus later wave matches VEB exemplar"
+    },
+    "case_0018": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Waveform and summary both unanimous VEB with near-zero distance"
+    },
+    "case_0019": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Both channels strongly VEB; matches VEB early-peak/later-wave pattern"
+    },
+    "case_0020": {
+      "predicted_class": 0,
+      "confidence": 0.6,
+      "reason": "Waveform vote weak split; summary strongly Normal, low-energy noisy Normal morphology"
+    },
+    "case_0021": {
+      "predicted_class": 1,
+      "confidence": 0.9,
+      "reason": "Both channels favor SVEB, waveform clear 0.79 and all nearest3 SVEB"
+    },
+    "case_0022": {
+      "predicted_class": 1,
+      "confidence": 0.55,
+      "reason": "Waveform vote SVEB at 0.60 with SVEB nearest3 despite strong summary Normal"
+    },
+    "case_0023": {
+      "predicted_class": 1,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous SVEB with very close matches"
+    },
+    "case_0024": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous VEB with nearest3 all VEB"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13845,
+    "output": 316,
+    "reasoning": 928
+  },
+  "cost": 0.0,
+  "time_sec": 8.708075046539307,
+  "sessions": [
+    "ses_d64d80947ffe5K7xmTTtVepkO2"
+  ],
+  "prompt_chars": 31544
+}

@@ -1,0 +1,161 @@
+case_id,test_filtered_index,true_class,true_label,predicted_class,confidence,reason,valid,knn_pred,knn_max_vote,knn_margin,correct
+case_0001,18602,1,Supraventricular ectopic (SVEB),1,0.78,Strong SVEB retrieval; low-energy early multi-component beat,1,1,0.8314,0.6628,1
+case_0002,19592,2,Ventricular ectopic (VEB),2,0.88,Unanimous VEB retrieval; early peak with later broad wave,1,2,1.0,1.0,1
+case_0003,3073,0,Normal,0,0.8,Normal retrieval; low-energy noisy two-peak normal variant,1,0,0.8066,0.6133,1
+case_0004,18538,1,Supraventricular ectopic (SVEB),1,0.85,Unanimous SVEB retrieval; high-energy multi-peaked beat,1,1,1.0,1.0,1
+case_0005,20215,3,Fusion,3,0.8,Fusion retrieval; early sharp peak plus later peak,1,3,0.6576,0.3972,1
+case_0006,12879,0,Normal,1,0.58,Nearest SVEB beats; subtle low-energy two-component morphology,1,1,0.5664,0.1327,0
+case_0007,19118,2,Ventricular ectopic (VEB),2,0.75,VEB retrieval; broad low-sign-change plateau with late peak,1,2,0.8066,0.6131,1
+case_0008,19230,2,Ventricular ectopic (VEB),2,0.88,Unanimous VEB retrieval; early peak plus later dominant wave,1,2,1.0,1.0,1
+case_0009,19309,2,Ventricular ectopic (VEB),0,0.55,Retrieval favors Normal; low-energy narrow beat with late wave like Normal variant,1,0,0.5113,0.2626,0
+case_0010,19521,2,Ventricular ectopic (VEB),2,0.9,Unanimous VEB retrieval; early sharp peak plus distinct later plateau wave,1,2,1.0,1.0,1
+case_0011,6013,0,Normal,1,0.8,Strong SVEB retrieval; multi-component moderate-energy narrow beat,1,1,0.8954,0.7907,0
+case_0012,18766,2,Ventricular ectopic (VEB),2,0.92,Near-unanimous VEB retrieval; broad early plateau and later dominant peak,1,2,1.0,1.0,1
+case_0013,20236,3,Fusion,3,0.88,Unanimous Fusion retrieval; low-energy early peak plus broad later peak,1,3,1.0,1.0,1
+case_0014,20154,3,Fusion,3,0.7,Fusion retrieval majority; very low energy early peak plus late second peak,1,3,0.6133,0.3502,1
+case_0015,20142,3,Fusion,2,0.85,VEB retrieval majority; wide broad high-energy complex with two components,1,2,0.7942,0.6753,0
+case_0016,6074,0,Normal,0,0.85,Unanimous Normal retrieval; high-energy multi-peaked but structured Normal beat,1,0,1.0,1.0,1
+case_0017,19459,2,Ventricular ectopic (VEB),2,0.9,Early sharp peak plus later wave matches VEB; retrieval strongly VEB,1,2,1.0,1.0,1
+case_0018,19114,2,Ventricular ectopic (VEB),2,0.86,Broad plateau and late wave; retrieval unanimously VEB,1,2,1.0,1.0,1
+case_0019,20279,3,Fusion,2,0.9,Matches VEB early-peak/later-wave pattern; retrieval strongly VEB,1,2,0.9317,0.8634,0
+case_0020,18341,1,Supraventricular ectopic (SVEB),0,0.72,Narrow low-energy dual spike without hybrid broad morphology; retrieval Normal,1,0,0.8934,0.7867,0
+case_0021,18328,1,Supraventricular ectopic (SVEB),1,0.56,"Low-energy subtle beat; retrieval favors SVEB, morphology not contradictory",1,1,0.5788,0.224,1
+case_0022,18375,1,Supraventricular ectopic (SVEB),0,0.76,Low-energy noisy multispike Normal variant; nearest retrieval all Normal,1,0,0.7823,0.5646,0
+case_0023,18360,1,Supraventricular ectopic (SVEB),1,0.9,Narrow early complex with preceding component; retrieval unanimously SVEB,1,1,1.0,1.0,1
+case_0024,18985,2,Ventricular ectopic (VEB),2,0.92,Narrow global peak with early wave matches VEB exemplar; retrieval VEB,1,2,1.0,1.0,1
+case_0025,20281,3,Fusion,1,0.42,Very low-energy narrow early spike; retrieval favors SVEB over Fusion,1,1,0.5546,0.1092,0
+case_0026,20214,3,Fusion,3,0.85,Early sharp QRS plus distinct later peak; unanimous Fusion retrieval,1,3,1.0,1.0,1
+case_0027,19563,2,Ventricular ectopic (VEB),2,0.8,"Broad high-energy multi-peaked complex, unanimous VEB retrieval",1,2,1.0,1.0,1
+case_0028,18471,1,Supraventricular ectopic (SVEB),0,0.4,Narrow low-energy two-peak pattern; retrieval split Normal/VEB near tie,1,0,0.4747,0.0268,0
+case_0029,20176,3,Fusion,3,0.9,Early sharp peak plus later peak matching Fusion exemplar; strong Fusion votes,1,3,0.8873,0.7746,1
+case_0030,20273,3,Fusion,3,0.85,Early peak plus distinct mid-late wave; unanimous Fusion retrieval,1,3,1.0,1.0,1
+case_0031,18625,1,Supraventricular ectopic (SVEB),1,0.88,Wide high-energy broad complex matching aberrated SVEB exemplar; unanimous SVEB,1,1,1.0,1.0,1
+case_0032,19643,2,Ventricular ectopic (VEB),2,0.5,Nearly identical to labeled VEB early-plus-later-wave exemplar despite Normal retrieval,1,0,0.5441,0.2867,1
+case_0033,20225,3,Fusion,3,0.94,early sharp peak plus distinct later peak; unanimous Fusion retrieval,1,3,1.0,1.0,1
+case_0034,18261,1,Supraventricular ectopic (SVEB),1,0.94,multi-component narrow high-energy beat; unanimous SVEB retrieval,1,1,1.0,1.0,1
+case_0035,19030,2,Ventricular ectopic (VEB),2,0.93,broad high-energy plateau morphology; unanimous VEB retrieval,1,2,1.0,1.0,1
+case_0036,4750,0,Normal,1,0.78,low-energy early spike and late dominant peak; retrieval favors SVEB,1,1,0.7876,0.6589,0
+case_0037,20282,3,Fusion,3,0.95,early sharp peak and later distinct wave; unanimous Fusion retrieval,1,3,1.0,1.0,1
+case_0038,20164,3,Fusion,0,0.48,very low-energy narrow spike with tiny later bump; favors Normal,1,2,0.4382,0.1044,0
+case_0039,20199,3,Fusion,3,0.96,classic early sharp QRS plus later peak; unanimous Fusion retrieval,1,3,1.0,1.0,1
+case_0040,17803,0,Normal,0,0.84,moderate-energy multi-peaked broad complex; retrieval favors Normal,1,0,0.7178,0.4355,1
+case_0041,18699,2,Ventricular ectopic (VEB),2,0.7,Unanimous VEB retrieval; wide two-peak high-energy complex,1,2,1.0,1.0,1
+case_0042,18142,1,Supraventricular ectopic (SVEB),1,0.85,Near-exact SVEB retrieval match; low-energy double-peak early beat,1,1,1.0,1.0,1
+case_0043,18497,1,Supraventricular ectopic (SVEB),1,0.85,Strong SVEB votes and morphology matching case_0042,1,1,0.9276,0.8552,1
+case_0044,20047,2,Ventricular ectopic (VEB),2,0.65,"Unanimous VEB retrieval; broad plateau with late peak, high energy",1,2,1.0,1.0,1
+case_0045,14259,0,Normal,0,0.8,Normal retrieval strong; low-energy variant with late narrow peak,1,0,0.9177,0.8354,1
+case_0046,19286,2,Ventricular ectopic (VEB),2,0.75,Very close VEB retrieval match; multi-component mid-peak complex,1,2,1.0,1.0,1
+case_0047,6098,0,Normal,0,0.85,Unanimous Normal retrieval; typical low-energy narrow beat,1,0,1.0,1.0,1
+case_0048,16664,0,Normal,0,0.5,Retrieval favors Normal; typical narrow two-peak Normal profile,1,0,0.5528,0.3753,1
+case_0049,18495,1,Supraventricular ectopic (SVEB),1,0.93,Retrieval strongly SVEB; high-energy multi-component morphology matches SVEB exemplar,1,1,0.9242,0.8483,1
+case_0050,19681,2,Ventricular ectopic (VEB),2,0.88,Retrieval unanimous VEB; early peak plus later distinct VEB wave,1,2,1.0,1.0,1
+case_0051,20144,3,Fusion,3,0.87,Retrieval strongly Fusion; early peak plus later dominant peak classic pattern,1,3,0.8337,0.6674,1
+case_0052,18815,2,Ventricular ectopic (VEB),2,0.93,Retrieval unanimous VEB; broad high-energy plateau classic wide VEB,1,2,1.0,1.0,1
+case_0053,18214,1,Supraventricular ectopic (SVEB),0,0.62,Retrieval favors Normal; low-energy narrow beat with normal morphology,1,0,0.5865,0.3238,0
+case_0054,20231,3,Fusion,2,0.78,Closest retrieval VEB; early sharp peak plus later wave VEB pattern,1,2,0.8345,0.6689,0
+case_0055,20267,3,Fusion,3,0.86,Retrieval strongly Fusion; pattern A early peak plus later dominant wave,1,3,0.7001,0.5479,1
+case_0056,19490,2,Ventricular ectopic (VEB),2,0.86,Retrieval unanimous VEB; broad early peak with later ventricular wave,1,2,1.0,1.0,1
+case_0057,19706,2,Ventricular ectopic (VEB),0,0.5,Broad multi-peak plateau matches wide BBB Normal exemplar; retrieval tied,1,2,0.5186,0.0372,0
+case_0058,15399,0,Normal,0,0.85,"Narrow single QRS, retrieval strongly Normal",1,0,0.9179,0.8358,1
+case_0059,14459,0,Normal,0,0.65,Profile nearly identical to narrow Normal exemplar,1,0,0.4495,0.0936,1
+case_0060,19078,2,Ventricular ectopic (VEB),2,0.85,"Early sharp peak plus later wave matching VEB exemplar, retrieval VEB",1,2,1.0,1.0,1
+case_0061,12393,0,Normal,0,0.85,"Single structured QRS, retrieval strongly Normal",1,0,0.872,0.7439,1
+case_0062,20204,3,Fusion,3,0.6,Exact match to Fusion pattern A exemplar despite split retrieval,1,0,0.4649,0.0411,1
+case_0063,18133,1,Supraventricular ectopic (SVEB),1,0.8,"Low-energy early-only SVEB, retrieval unanimous SVEB",1,1,1.0,1.0,1
+case_0064,18652,1,Supraventricular ectopic (SVEB),1,0.65,"Multi-peaked moderate-energy beat, retrieval strongly SVEB",1,1,0.8201,0.7289,1
+case_0065,20123,3,Fusion,3,0.58,Early sharp peak plus distinct late peak; retrieval favors Fusion,1,3,0.5048,0.1276,1
+case_0066,20190,3,Fusion,3,0.92,Classic early peak plus later peak; retrieval unanimously Fusion,1,3,1.0,1.0,1
+case_0067,5617,0,Normal,0,0.85,Low-energy two-peak pattern matches Normal exemplar; retrieval Normal,1,0,0.8368,0.735,1
+case_0068,20202,3,Fusion,3,0.7,Very low-energy early peak; nearest training match is Fusion,1,3,0.8576,0.7152,1
+case_0069,18299,1,Supraventricular ectopic (SVEB),1,0.9,High-energy multi-peaked SVEB morphology; unanimous SVEB retrieval,1,1,1.0,1.0,1
+case_0070,18304,1,Supraventricular ectopic (SVEB),0,0.9,Typical narrow Normal beat; unanimous Normal retrieval,1,0,1.0,1.0,0
+case_0071,8941,0,Normal,0,0.65,Narrow separated beats; retrieval favors Normal over SVEB/VEB,1,0,0.6612,0.4817,1
+case_0072,18395,1,Supraventricular ectopic (SVEB),1,0.58,Low-energy subtle early beat; retrieval favors SVEB,1,1,0.588,0.2405,1
+case_0073,18961,2,Ventricular ectopic (VEB),2,0.85,Unanimous VEB retrieval; early peak with broad plateau and high energy,1,2,1.0,1.0,1
+case_0074,20141,3,Fusion,3,0.9,Unanimous Fusion retrieval; classic early sharp peak plus distinct later peak,1,3,1.0,1.0,1
+case_0075,18377,1,Supraventricular ectopic (SVEB),1,0.85,Strong SVEB retrieval; high-energy narrow multi-component waveform matching SVEB exemplar,1,1,0.9255,0.851,1
+case_0076,18041,0,Normal,0,0.7,"Normal retrieval dominant; narrow single dominant peak, modest width",1,0,0.7858,0.5716,1
+case_0077,18455,1,Supraventricular ectopic (SVEB),1,0.9,Unanimous SVEB retrieval; multi-peaked high-energy pattern near SVEB exemplar,1,1,1.0,1.0,1
+case_0078,6842,0,Normal,0,0.75,Wide high-energy BBB-like beat; Normal retrieval dominant over VEB,1,0,0.8215,0.643,1
+case_0079,20173,3,Fusion,3,0.95,Near-exact Fusion exemplar match; early peak plus later dominant peak,1,3,1.0,1.0,1
+case_0080,20147,3,Fusion,3,0.65,"Fusion vote max; early sharp peak plus later distinct wave, low energy",1,3,0.54,0.1577,1
+case_0081,18252,1,Supraventricular ectopic (SVEB),0,0.85,"Narrow typical single-peak beat; all nearest neighbors Normal, votes Normal 0.70",1,0,0.7027,0.4054,0
+case_0082,20263,3,Fusion,3,0.85,"Early sharp QRS plus distinct late peak; Fusion votes 1.00, nearest all Fusion",1,3,1.0,1.0,1
+case_0083,13974,0,Normal,0,0.82,"Wide high-energy BBB-type beat; retrieval Normal 1.00, matches wide AAMI-N exemplar",1,0,1.0,1.0,1
+case_0084,20178,3,Fusion,3,0.9,"Early sharp QRS plus later peak, low energy; near-identical Fusion exemplar, votes 1.00",1,3,1.0,1.0,1
+case_0085,20124,3,Fusion,2,0.75,Very wide high-energy plateau beat with broad late peak; retrieval leans VEB 0.73,1,2,0.7322,0.4644,0
+case_0086,20234,3,Fusion,2,0.78,"Multi-component wide beat; nearest3 all VEB, votes VEB 1.00",1,2,1.0,1.0,0
+case_0087,18118,1,Supraventricular ectopic (SVEB),3,0.4,"Two comparable early/late peaks, late cutoff; split votes but Fusion exemplar-like morphology",1,1,0.4073,0.1079,0
+case_0088,19822,2,Ventricular ectopic (VEB),1,0.38,"Very low-amplitude narrow beat; split votes, nearest neighbor SVEB",1,0,0.4572,0.0413,0
+case_0089,20175,3,Fusion,3,0.94,Early sharp peak plus distinct dominant later wave; unanimous Fusion retrieval.,1,3,1.0,1.0,1
+case_0090,12631,0,Normal,0,0.84,Very low-energy isolated QRS; nearest Normal and strong Normal votes.,1,0,0.7232,0.4464,1
+case_0091,15875,0,Normal,0,0.82,Low-energy late peak resembles Normal variant; strong Normal retrieval margin.,1,0,0.7788,0.5575,1
+case_0092,18235,1,Supraventricular ectopic (SVEB),1,0.94,Wide high-energy beat matches aberrated SVEB exemplar; unanimous SVEB retrieval.,1,1,1.0,1.0,1
+case_0093,18767,2,Ventricular ectopic (VEB),2,0.72,Early sharp plus later dominant wave matches VEB exemplar; VEB retrieval.,1,2,0.5136,0.2587,1
+case_0094,18212,1,Supraventricular ectopic (SVEB),1,0.9,Multi-peaked moderate-energy morphology; unanimous SVEB retrieval and closest neighbors.,1,1,1.0,1.0,1
+case_0095,18563,1,Supraventricular ectopic (SVEB),1,0.94,Broad high-energy complex matches aberrated SVEB exemplar; unanimous SVEB retrieval.,1,1,1.0,1.0,1
+case_0096,18128,1,Supraventricular ectopic (SVEB),1,0.92,Early and late components match SVEB exemplar; unanimous SVEB retrieval.,1,1,1.0,1.0,1
+case_0097,20207,3,Fusion,2,0.9,"Broad plateau-like early/dominant complex, low sign changes, unanimous VEB retrieval",1,2,1.0,1.0,0
+case_0098,19638,2,Ventricular ectopic (VEB),2,0.93,"Wide high-energy broad plateau QRS, unanimous close VEB retrieval",1,2,1.0,1.0,1
+case_0099,18401,1,Supraventricular ectopic (SVEB),2,0.7,"Early sharp peak plus late wave, low sign changes, strong VEB retrieval",1,2,0.842,0.7573,0
+case_0100,3991,0,Normal,0,0.6,Multi-peak normal variant; retrieval unanimously Normal with very close neighbors,1,0,1.0,1.0,1
+case_0101,1576,0,Normal,0,0.5,"Borderline high-energy multiphasic beat; retrieval slightly favors Normal, nearest3 Normal",1,0,0.5625,0.125,1
+case_0102,18143,1,Supraventricular ectopic (SVEB),1,0.75,"Elevated multiphasic signal, unanimous SVEB retrieval with close neighbors",1,1,1.0,1.0,1
+case_0103,16454,0,Normal,0,0.85,Low-energy Normal variant matching noisy Normal exemplar; strong Normal retrieval,1,0,0.9462,0.8923,1
+case_0104,19272,2,Ventricular ectopic (VEB),2,0.8,"Early sharp peak plus distinct later wave, low sign changes, unanimous VEB retrieval",1,2,1.0,1.0,1
+case_0105,4336,0,Normal,0,0.88,Retrieval Normal unanimous; low-energy narrow beat matches Normal variant exemplar,1,0,1.0,1.0,1
+case_0106,19629,2,Ventricular ectopic (VEB),1,0.72,Retrieval strongly favors SVEB; wide multi-peak aberrated beat fits S group,1,1,0.8086,0.6172,0
+case_0107,20194,3,Fusion,3,0.54,Retrieval split Normal/Fusion; profile and later 0.84 peak match Fusion pattern A exemplar,1,0,0.5149,0.0298,1
+case_0108,7324,0,Normal,0,0.86,Retrieval Normal 0.92; low-energy two-peak pattern matches Normal low-energy exemplar,1,0,0.923,0.846,1
+case_0109,18346,1,Supraventricular ectopic (SVEB),0,0.86,"Retrieval Normal unanimous; very low energy narrow beat with tail, classic Normal",1,0,0.9163,0.8327,0
+case_0110,19043,2,Ventricular ectopic (VEB),2,0.84,"Retrieval VEB unanimous; broad abnormal plateau with late wave, high amplitude_sum",1,2,1.0,1.0,1
+case_0111,18339,1,Supraventricular ectopic (SVEB),0,0.75,Retrieval Normal 0.73; structured peak at 90 with early tail like Normal exemplar,1,0,0.7311,0.5459,0
+case_0112,20137,3,Fusion,3,0.85,Retrieval Fusion unanimous; early peak plus later 0.78 peak fits Fusion ranges,1,3,1.0,1.0,1
+case_0113,5357,0,Normal,0,0.95,Narrow low-energy beat matching Normal exemplar; unanimous Normal retrieval.,1,0,1.0,1.0,1
+case_0114,18890,2,Ventricular ectopic (VEB),2,0.88,Wide plateau with late dominant peak; unanimous VEB retrieval.,1,2,1.0,1.0,1
+case_0115,18996,2,Ventricular ectopic (VEB),2,0.9,Broad early component plus late peak; very close VEB neighbors.,1,2,1.0,1.0,1
+case_0116,18319,1,Supraventricular ectopic (SVEB),1,0.85,Multi-peaked high-energy beat matching SVEB exemplar; strong SVEB retrieval.,1,1,0.9252,0.8504,1
+case_0117,14554,0,Normal,0,0.8,Typical narrow Normal with early and late peaks; Normal nearest neighbors.,1,0,0.6524,0.365,1
+case_0118,20200,3,Fusion,3,0.9,Hybrid early sharp peak and later peak; very close Fusion neighbors.,1,3,0.7664,0.5327,1
+case_0119,18225,1,Supraventricular ectopic (SVEB),0,0.68,"Low-energy Normal pattern; three nearest Normal neighbors, retrieval favors Normal.",1,0,0.6596,0.3998,0
+case_0120,326,0,Normal,0,0.85,Matches typical narrow Normal exemplar closely; Normal retrieval dominant.,1,0,0.6717,0.435,1
+case_0121,20094,2,Ventricular ectopic (VEB),2,0.8,"Unanimous VEB retrieval; broad plateau with late dominant peak, low sign changes",1,2,1.0,1.0,1
+case_0122,18541,1,Supraventricular ectopic (SVEB),1,0.85,SVEB retrieval strong; matches high-energy SVEB two-component profile,1,1,0.9037,0.8074,1
+case_0123,20027,2,Ventricular ectopic (VEB),2,0.45,"Retrieval split VEB/SVEB; early sharp peak plus later wave, low sign changes",1,2,0.4785,0.042,1
+case_0124,18616,1,Supraventricular ectopic (SVEB),1,0.48,"Votes near tie; nearest SVEB, high energy and multi-peak SVEB-like profile",1,0,0.5221,0.0442,1
+case_0125,20203,3,Fusion,3,0.85,"Unanimous Fusion retrieval; early sharp peak plus distinct later peak, low energy",1,3,1.0,1.0,1
+case_0126,18416,1,Supraventricular ectopic (SVEB),1,0.45,Split votes; matches subtle low-energy SVEB exemplar with twin peaks,1,1,0.3576,0.01,1
+case_0127,17205,0,Normal,0,0.82,Strong Normal retrieval; moderate-energy structured multi-peak beat,1,0,0.8423,0.7634,1
+case_0128,18745,2,Ventricular ectopic (VEB),2,0.78,"Unanimous VEB retrieval; wide high-energy broad complex, only 2 sign changes",1,2,1.0,1.0,1
+case_0129,20170,3,Fusion,3,0.9,"Early sharp QRS plus late 0.88 peak; retrieval strongly Fusion, matches pattern A",1,3,0.8508,0.7015,1
+case_0130,15131,0,Normal,0,0.6,"Two narrow normal-looking peaks, retrieval Normal 0.62; late boundary beat",1,0,0.6211,0.4161,1
+case_0131,251,0,Normal,2,0.62,Sustained broad mid elevation then late peak; VEB retrieval 0.64,1,2,0.6402,0.3701,0
+case_0132,18353,1,Supraventricular ectopic (SVEB),1,0.8,"High-energy narrow multi-peaked, matches SVEB exemplar and retrieval 0.70",1,1,0.7016,0.4032,1
+case_0133,20253,3,Fusion,3,0.9,"Early sharp QRS plus mid 0.86 peak; Fusion retrieval 0.92, all nearest Fusion",1,3,0.9247,0.8494,1
+case_0134,18971,2,Ventricular ectopic (VEB),2,0.8,"Early sharp peak, plateau, late sharp peak; VEB retrieval 1.00",1,2,1.0,1.0,1
+case_0135,7199,0,Normal,0,0.75,"High-energy multi-peaked narrow complex, matches Normal exemplar c0_04; Normal 0.64",1,0,0.636,0.435,1
+case_0136,19477,2,Ventricular ectopic (VEB),2,0.95,"Very wide high-energy classic VEB, matches exemplar; VEB retrieval 1.00",1,2,1.0,1.0,1
+case_0137,19401,2,Ventricular ectopic (VEB),2,0.75,Early sharp peak plus late wave; VEB retrieval 0.81,1,2,0.8097,0.6195,1
+case_0138,16231,0,Normal,0,0.7,"Low-energy narrow beat, Normal retrieval 0.67",1,0,0.6669,0.3338,1
+case_0139,10365,0,Normal,0,0.85,"Moderate-energy multi-peaked, Normal retrieval 0.92",1,0,0.9171,0.8342,1
+case_0140,20276,3,Fusion,3,0.95,"Classic Fusion pattern A, matches Fusion exemplar closely",1,3,0.8598,0.7196,1
+case_0141,18919,2,Ventricular ectopic (VEB),2,0.85,"Wide high-energy 92-sample complex, unanimous VEB retrieval",1,2,1.0,1.0,1
+case_0142,19278,2,Ventricular ectopic (VEB),2,0.85,"Early peak plus late dominant wave, unanimous VEB retrieval",1,2,1.0,1.0,1
+case_0143,2616,0,Normal,0,0.85,"Narrow typical beat, Normal retrieval 0.92",1,0,0.9231,0.8463,1
+case_0144,5980,0,Normal,1,0.65,"High-energy multi-peaked beat, SVEB retrieval 0.66",1,1,0.6618,0.3235,0
+case_0145,1020,0,Normal,0,0.95,"Narrow low-energy beat, retrieval Normal 1.00, typical AAMI-N",1,0,1.0,1.0,1
+case_0146,20187,3,Fusion,3,0.62,"Early peak plus distinct late peak, Fusion votes 0.67 with Fusion nearest neighbors",1,3,0.6651,0.3302,1
+case_0147,20136,3,Fusion,3,0.93,"Classic early sharp peak plus later peak, Fusion 1.00, matches Fusion exemplar",1,3,1.0,1.0,1
+case_0148,19386,2,Ventricular ectopic (VEB),2,0.78,"Early dominant beat with long abnormal plateau and late wave, VEB 1.00",1,2,1.0,1.0,1
+case_0149,20230,3,Fusion,3,0.85,"Low-energy early peak plus distinct later peak, Fusion 0.91",1,3,0.9067,0.8135,1
+case_0150,19025,2,Ventricular ectopic (VEB),2,0.95,"Wide high-energy broad plateau beat, VEB 1.00, matches VEB exemplar",1,2,1.0,1.0,1
+case_0151,19883,2,Ventricular ectopic (VEB),2,0.85,"Very wide high-energy beat with abnormal plateau, VEB retrieval 0.93",1,2,0.9296,0.8591,1
+case_0152,14275,0,Normal,0,0.78,"Multi-peaked moderate-energy structured beat, Normal 0.93, resembles Normal exemplar",1,0,0.93,0.86,1
+case_0153,11306,0,Normal,0,0.75,"Structured peak, retrieval unanimous Normal",1,0,1.0,1.0,1
+case_0154,6156,0,Normal,0,0.55,"Multi-component but retrieval leans Normal, nearest3 all Normal",1,0,0.6082,0.2164,1
+case_0155,18649,1,Supraventricular ectopic (SVEB),1,0.85,Retrieval unanimous SVEB; multi-peak early/mid morphology,1,1,0.9377,0.8755,1
+case_0156,20223,3,Fusion,3,0.9,"Low-energy early peak plus later peak, matches Fusion pattern A",1,3,1.0,1.0,1
+case_0157,11106,0,Normal,0,0.8,"Wide high-energy BBB-like beat, retrieval unanimous Normal",1,0,1.0,1.0,1
+case_0158,18473,1,Supraventricular ectopic (SVEB),2,0.5,Retrieval strongly VEB; early deflection plus late dominant peak,1,2,0.7984,0.5968,0
+case_0159,18368,1,Supraventricular ectopic (SVEB),0,0.7,"Low-energy noisy Normal variant, retrieval Normal-dominant",1,0,0.6612,0.3869,0
+case_0160,18282,1,Supraventricular ectopic (SVEB),1,0.9,Retrieval unanimous SVEB; morphology matches SVEB exemplar,1,1,1.0,1.0,1

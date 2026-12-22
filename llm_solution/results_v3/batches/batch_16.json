@@ -1,0 +1,68 @@
+{
+  "batch_index": 16,
+  "cases": [
+    "case_0129",
+    "case_0130",
+    "case_0131",
+    "case_0132",
+    "case_0133",
+    "case_0134",
+    "case_0135",
+    "case_0136"
+  ],
+  "predictions": {
+    "case_0129": {
+      "predicted_class": 3,
+      "confidence": 0.8,
+      "reason": "Early sharp QRS plus distinct late peak, matches Fusion pattern A"
+    },
+    "case_0130": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Dual-wave pattern with low energy, likely Normal beat"
+    },
+    "case_0131": {
+      "predicted_class": 1,
+      "confidence": 0.55,
+      "reason": "Multiple mid components, elevated energy; SVEB-type morphology"
+    },
+    "case_0132": {
+      "predicted_class": 1,
+      "confidence": 0.65,
+      "reason": "High energy, multi-peak early/mid activity, resembles SVEB example"
+    },
+    "case_0133": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Two-peak early/late pattern matching Fusion exemplar"
+    },
+    "case_0134": {
+      "predicted_class": 0,
+      "confidence": 0.5,
+      "reason": "Ambig: early peak plus late peak; mild, no clear VEB"
+    },
+    "case_0135": {
+      "predicted_class": 1,
+      "confidence": 0.6,
+      "reason": "Broad multi-component early/mid QRS, SVEB-like morphology"
+    },
+    "case_0136": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Classic wide-complex VEB with high energy, broad plateau"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 10830,
+    "output": 301,
+    "reasoning": 1
+  },
+  "cost": 0.0,
+  "time_sec": 3.6831839084625244,
+  "sessions": [
+    "ses_d64ec5b20ffeXSleN76prx4dle"
+  ],
+  "prompt_chars": 24409
+}

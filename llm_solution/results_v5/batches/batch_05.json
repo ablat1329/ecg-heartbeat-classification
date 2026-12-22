@@ -1,0 +1,68 @@
+{
+  "batch_index": 5,
+  "cases": [
+    "case_0041",
+    "case_0042",
+    "case_0043",
+    "case_0044",
+    "case_0045",
+    "case_0046",
+    "case_0047",
+    "case_0048"
+  ],
+  "predictions": {
+    "case_0041": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Both retrieval channels unanimous VEB with close waveform matches"
+    },
+    "case_0042": {
+      "predicted_class": 1,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous SVEB with very close waveform matches"
+    },
+    "case_0043": {
+      "predicted_class": 1,
+      "confidence": 0.97,
+      "reason": "Both channels strongly favor SVEB; near-exact waveform neighbors"
+    },
+    "case_0044": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Unanimous VEB retrieval; broad plateau and high energy"
+    },
+    "case_0045": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Both channels mostly Normal; low-amplitude variant morphology"
+    },
+    "case_0046": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous VEB with exact-like waveform neighbors"
+    },
+    "case_0047": {
+      "predicted_class": 0,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous Normal; typical low-energy multi-peaked beat"
+    },
+    "case_0048": {
+      "predicted_class": 0,
+      "confidence": 0.94,
+      "reason": "Strong waveform Normal vote despite split summary retrieval"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 14342,
+    "output": 284,
+    "reasoning": 607
+  },
+  "cost": 0.0,
+  "time_sec": 7.386784553527832,
+  "sessions": [
+    "ses_d64d7e785ffer1UTC7wfdaUTDa"
+  ],
+  "prompt_chars": 31624
+}

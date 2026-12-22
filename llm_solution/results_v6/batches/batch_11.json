@@ -1,0 +1,68 @@
+{
+  "batch_index": 11,
+  "cases": [
+    "case_0089",
+    "case_0090",
+    "case_0091",
+    "case_0092",
+    "case_0093",
+    "case_0094",
+    "case_0095",
+    "case_0096"
+  ],
+  "predictions": {
+    "case_0089": {
+      "predicted_class": 3,
+      "confidence": 0.98,
+      "reason": "Both channels strongly vote Fusion; waveform margin maximal"
+    },
+    "case_0090": {
+      "predicted_class": 0,
+      "confidence": 0.98,
+      "reason": "Both channels vote Normal; waveform unanimous"
+    },
+    "case_0091": {
+      "predicted_class": 0,
+      "confidence": 0.95,
+      "reason": "Waveform strongly Normal; summary also favors Normal"
+    },
+    "case_0092": {
+      "predicted_class": 1,
+      "confidence": 0.98,
+      "reason": "Both channels unanimously vote SVEB"
+    },
+    "case_0093": {
+      "predicted_class": 2,
+      "confidence": 0.94,
+      "reason": "Waveform unanimously VEB; summary top VEB"
+    },
+    "case_0094": {
+      "predicted_class": 1,
+      "confidence": 0.98,
+      "reason": "Both channels unanimously vote SVEB"
+    },
+    "case_0095": {
+      "predicted_class": 1,
+      "confidence": 0.98,
+      "reason": "Both channels unanimously vote SVEB"
+    },
+    "case_0096": {
+      "predicted_class": 1,
+      "confidence": 0.98,
+      "reason": "Both channels unanimously vote SVEB"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13536,
+    "output": 258,
+    "reasoning": 159
+  },
+  "cost": 0.0,
+  "time_sec": 4.217059135437012,
+  "sessions": [
+    "ses_d64d5b74dffePBUuiaXd0Zi7Ij"
+  ],
+  "prompt_chars": 31680
+}

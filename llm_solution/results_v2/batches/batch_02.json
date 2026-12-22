@@ -1,0 +1,68 @@
+{
+  "batch_index": 2,
+  "cases": [
+    "case_0017",
+    "case_0018",
+    "case_0019",
+    "case_0020",
+    "case_0021",
+    "case_0022",
+    "case_0023",
+    "case_0024"
+  ],
+  "predictions": {
+    "case_0017": {
+      "predicted_class": 1,
+      "confidence": 0.58,
+      "reason": "Early and late high peaks with elevated plateau; SVEB abnormal morphology."
+    },
+    "case_0018": {
+      "predicted_class": 2,
+      "confidence": 0.88,
+      "reason": "Broad elevated plateau across beat, high energy/area, late abnormal peak."
+    },
+    "case_0019": {
+      "predicted_class": 1,
+      "confidence": 0.56,
+      "reason": "Early sharp peak plus late high peak and plateau; SVEB variant."
+    },
+    "case_0020": {
+      "predicted_class": 0,
+      "confidence": 0.66,
+      "reason": "Low-energy two-peak beat resembles Normal exemplar; no broad abnormality."
+    },
+    "case_0021": {
+      "predicted_class": 3,
+      "confidence": 0.6,
+      "reason": "Early sharp QRS plus distinct later peak; low-energy fusion pattern."
+    },
+    "case_0022": {
+      "predicted_class": 0,
+      "confidence": 0.72,
+      "reason": "Low-energy two-peak variant matches Normal exemplar; narrow baseline."
+    },
+    "case_0023": {
+      "predicted_class": 3,
+      "confidence": 0.54,
+      "reason": "Mixed early and mid-beat elevated complex; subtle fusion morphology."
+    },
+    "case_0024": {
+      "predicted_class": 2,
+      "confidence": 0.82,
+      "reason": "Broad high-area plateau with late peak, low zero-crossings; VEB."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 11809,
+    "output": 307,
+    "reasoning": 17981
+  },
+  "cost": 0.0,
+  "time_sec": 79.18996691703796,
+  "sessions": [
+    "ses_d6502c69affeh86VrplGWjZRNI"
+  ],
+  "prompt_chars": 16211
+}

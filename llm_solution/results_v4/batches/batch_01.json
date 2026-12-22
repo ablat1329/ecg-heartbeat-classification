@@ -1,0 +1,68 @@
+{
+  "batch_index": 1,
+  "cases": [
+    "case_0009",
+    "case_0010",
+    "case_0011",
+    "case_0012",
+    "case_0013",
+    "case_0014",
+    "case_0015",
+    "case_0016"
+  ],
+  "predictions": {
+    "case_0009": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Retrieval favors Normal; low-energy narrow beat with late wave like Normal variant"
+    },
+    "case_0010": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Unanimous VEB retrieval; early sharp peak plus distinct later plateau wave"
+    },
+    "case_0011": {
+      "predicted_class": 1,
+      "confidence": 0.8,
+      "reason": "Strong SVEB retrieval; multi-component moderate-energy narrow beat"
+    },
+    "case_0012": {
+      "predicted_class": 2,
+      "confidence": 0.92,
+      "reason": "Near-unanimous VEB retrieval; broad early plateau and later dominant peak"
+    },
+    "case_0013": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Unanimous Fusion retrieval; low-energy early peak plus broad later peak"
+    },
+    "case_0014": {
+      "predicted_class": 3,
+      "confidence": 0.7,
+      "reason": "Fusion retrieval majority; very low energy early peak plus late second peak"
+    },
+    "case_0015": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "VEB retrieval majority; wide broad high-energy complex with two components"
+    },
+    "case_0016": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Unanimous Normal retrieval; high-energy multi-peaked but structured Normal beat"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13666,
+    "output": 312,
+    "reasoning": 1121
+  },
+  "cost": 0.0,
+  "time_sec": 9.103185892105103,
+  "sessions": [
+    "ses_d64e1b0ceffesfPMJHsFeGfqrc"
+  ],
+  "prompt_chars": 30031
+}

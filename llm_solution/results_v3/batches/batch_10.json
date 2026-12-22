@@ -1,0 +1,68 @@
+{
+  "batch_index": 10,
+  "cases": [
+    "case_0081",
+    "case_0082",
+    "case_0083",
+    "case_0084",
+    "case_0085",
+    "case_0086",
+    "case_0087",
+    "case_0088"
+  ],
+  "predictions": {
+    "case_0081": {
+      "predicted_class": 1,
+      "confidence": 0.6,
+      "reason": "Early boundary peak with dominant late QRS; widths/energy match SVEB exemplar"
+    },
+    "case_0082": {
+      "predicted_class": 3,
+      "confidence": 0.82,
+      "reason": "Early sharp peak plus mid hump closely matches Fusion exemplar B"
+    },
+    "case_0083": {
+      "predicted_class": 0,
+      "confidence": 0.62,
+      "reason": "Sustained wide plateau with multiple structured peaks like wide BBB Normal"
+    },
+    "case_0084": {
+      "predicted_class": 3,
+      "confidence": 0.85,
+      "reason": "Early spike plus late broad hump matches Fusion exemplar A"
+    },
+    "case_0085": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Very broad sustained high-energy plateau, structured like class-0 wide BBB beat"
+    },
+    "case_0086": {
+      "predicted_class": 2,
+      "confidence": 0.55,
+      "reason": "Broad early deflection with plateau then sharp late peak, VEB-like profile"
+    },
+    "case_0087": {
+      "predicted_class": 0,
+      "confidence": 0.72,
+      "reason": "Matches normal exemplar: early spike, small bump, dominant late QRS"
+    },
+    "case_0088": {
+      "predicted_class": 0,
+      "confidence": 0.65,
+      "reason": "Very low-amplitude beat with normal narrow early QRS and small later wave"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 3843,
+    "output": 315,
+    "reasoning": 9613
+  },
+  "cost": 0.0,
+  "time_sec": 43.200522899627686,
+  "sessions": [
+    "ses_d64ef3c1dffeVgEsw5XCLfE791"
+  ],
+  "prompt_chars": 24362
+}

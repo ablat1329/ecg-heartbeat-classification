@@ -1,0 +1,68 @@
+{
+  "batch_index": 5,
+  "cases": [
+    "case_0041",
+    "case_0042",
+    "case_0043",
+    "case_0044",
+    "case_0045",
+    "case_0046",
+    "case_0047",
+    "case_0048"
+  ],
+  "predictions": {
+    "case_0041": {
+      "predicted_class": 2,
+      "confidence": 0.7,
+      "reason": "Unanimous VEB retrieval; wide two-peak high-energy complex"
+    },
+    "case_0042": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Near-exact SVEB retrieval match; low-energy double-peak early beat"
+    },
+    "case_0043": {
+      "predicted_class": 1,
+      "confidence": 0.85,
+      "reason": "Strong SVEB votes and morphology matching case_0042"
+    },
+    "case_0044": {
+      "predicted_class": 2,
+      "confidence": 0.65,
+      "reason": "Unanimous VEB retrieval; broad plateau with late peak, high energy"
+    },
+    "case_0045": {
+      "predicted_class": 0,
+      "confidence": 0.8,
+      "reason": "Normal retrieval strong; low-energy variant with late narrow peak"
+    },
+    "case_0046": {
+      "predicted_class": 2,
+      "confidence": 0.75,
+      "reason": "Very close VEB retrieval match; multi-component mid-peak complex"
+    },
+    "case_0047": {
+      "predicted_class": 0,
+      "confidence": 0.85,
+      "reason": "Unanimous Normal retrieval; typical low-energy narrow beat"
+    },
+    "case_0048": {
+      "predicted_class": 0,
+      "confidence": 0.5,
+      "reason": "Retrieval favors Normal; typical narrow two-peak Normal profile"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13155,
+    "output": 302,
+    "reasoning": 866
+  },
+  "cost": 0.0,
+  "time_sec": 9.335745334625244,
+  "sessions": [
+    "ses_d64e15281ffeZ6wX8ZRur80pEV"
+  ],
+  "prompt_chars": 30019
+}

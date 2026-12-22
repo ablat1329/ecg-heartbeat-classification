@@ -1,0 +1,68 @@
+{
+  "batch_index": 3,
+  "cases": [
+    "case_0025",
+    "case_0026",
+    "case_0027",
+    "case_0028",
+    "case_0029",
+    "case_0030",
+    "case_0031",
+    "case_0032"
+  ],
+  "predictions": {
+    "case_0025": {
+      "predicted_class": 3,
+      "confidence": 0.72,
+      "reason": "Waveform retrieval strongly Fusion, near-exact training match"
+    },
+    "case_0026": {
+      "predicted_class": 3,
+      "confidence": 0.98,
+      "reason": "Unanimous Fusion retrieval, classic early-plus-late peak shape"
+    },
+    "case_0027": {
+      "predicted_class": 2,
+      "confidence": 0.96,
+      "reason": "Both channels unanimous VEB, broad high-energy complex"
+    },
+    "case_0028": {
+      "predicted_class": 2,
+      "confidence": 0.88,
+      "reason": "Strong waveform VEB vote, early peak plus later wave"
+    },
+    "case_0029": {
+      "predicted_class": 3,
+      "confidence": 0.97,
+      "reason": "Both channels near-unanimous Fusion, exact waveform match"
+    },
+    "case_0030": {
+      "predicted_class": 3,
+      "confidence": 0.97,
+      "reason": "Both channels unanimous Fusion, early peak plus later peak"
+    },
+    "case_0031": {
+      "predicted_class": 1,
+      "confidence": 0.99,
+      "reason": "Both channels unanimous SVEB, wide aberrated broad complex"
+    },
+    "case_0032": {
+      "predicted_class": 2,
+      "confidence": 0.92,
+      "reason": "Strong waveform VEB vote, early peak plus later wave"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 13628,
+    "output": 287,
+    "reasoning": 18
+  },
+  "cost": 0.0,
+  "time_sec": 3.5262885093688965,
+  "sessions": [
+    "ses_d64d7f535ffeQztnAfZJ7Ca7t8"
+  ],
+  "prompt_chars": 31639
+}

@@ -1,0 +1,68 @@
+{
+  "batch_index": 12,
+  "cases": [
+    "case_0097",
+    "case_0098",
+    "case_0099",
+    "case_0100",
+    "case_0101",
+    "case_0102",
+    "case_0103",
+    "case_0104"
+  ],
+  "predictions": {
+    "case_0097": {
+      "predicted_class": 2,
+      "confidence": 0.56,
+      "reason": "Broad plateau with late dominant peak and high above-80 width; VEB-like."
+    },
+    "case_0098": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Classic wide high-energy ventricular plateau matching VEB morphology."
+    },
+    "case_0099": {
+      "predicted_class": 0,
+      "confidence": 0.55,
+      "reason": "Modest-energy single dominant mid-beat QRS with normal-like contour."
+    },
+    "case_0100": {
+      "predicted_class": 3,
+      "confidence": 0.72,
+      "reason": "Early sharp QRS plus distinct later peak; fusion-like energy profile."
+    },
+    "case_0101": {
+      "predicted_class": 1,
+      "confidence": 0.52,
+      "reason": "Sustained multi-peak high-energy contour resembling SVEB exemplar."
+    },
+    "case_0102": {
+      "predicted_class": 2,
+      "confidence": 0.6,
+      "reason": "Broad sustained plateau, very high amplitude_sum, low threshold sign changes."
+    },
+    "case_0103": {
+      "predicted_class": 0,
+      "confidence": 0.7,
+      "reason": "Low-energy sparse noisy variant with late narrow QRS; Normal."
+    },
+    "case_0104": {
+      "predicted_class": 3,
+      "confidence": 0.62,
+      "reason": "Bifid sharp early component plus broad late peak; hybrid fusion morphology."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 10795,
+    "output": 306,
+    "reasoning": 18307
+  },
+  "cost": 0.0,
+  "time_sec": 125.42251253128052,
+  "sessions": [
+    "ses_d64eec0caffeNRO7Y6gVgAZYQe"
+  ],
+  "prompt_chars": 24349
+}

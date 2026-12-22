@@ -1,0 +1,67 @@
+{
+  "batch_index": 7,
+  "cases": [
+    "case_0057",
+    "case_0058",
+    "case_0059",
+    "case_0060",
+    "case_0061",
+    "case_0062",
+    "case_0063",
+    "case_0064"
+  ],
+  "predictions": {
+    "case_0057": {
+      "predicted_class": 2,
+      "confidence": 0.9,
+      "reason": "Wide QRS, high energy, sustained broad deflection typical of VEB"
+    },
+    "case_0058": {
+      "predicted_class": 1,
+      "confidence": 0.42,
+      "reason": "Narrow QRS with elevated mid-beat and multiple peaks, favors SVEB"
+    },
+    "case_0059": {
+      "predicted_class": 1,
+      "confidence": 0.38,
+      "reason": "Narrow beat with elevated early/mid activity and high zero crossings"
+    },
+    "case_0060": {
+      "predicted_class": 1,
+      "confidence": 0.45,
+      "reason": "Premature narrow beat with early/mid peaks resembling SVEB"
+    },
+    "case_0061": {
+      "predicted_class": 2,
+      "confidence": 0.5,
+      "reason": "Wide QRS with broad early deflection and little later activity"
+    },
+    "case_0062": {
+      "predicted_class": 0,
+      "confidence": 0.42,
+      "reason": "Narrow low-energy beat with mostly preserved morphology"
+    },
+    "case_0063": {
+      "predicted_class": 0,
+      "confidence": 0.58,
+      "reason": "Narrow normal-appearing beat, low energy and normal peaks"
+    },
+    "case_0064": {
+      "predicted_class": 1,
+      "confidence": 0.55,
+      "reason": "Narrow beat with early peak, elevated mid, resembles SVEB example"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 9149,
+    "output": 303,
+    "reasoning": 16992
+  },
+  "cost": 0.0,
+  "time_sec": 165.38756227493286,
+  "sessions": [
+    "ses_d6519cd23fferLvFkddt2musSm"
+  ]
+}

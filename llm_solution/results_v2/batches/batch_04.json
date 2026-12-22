@@ -1,0 +1,68 @@
+{
+  "batch_index": 4,
+  "cases": [
+    "case_0033",
+    "case_0034",
+    "case_0035",
+    "case_0036",
+    "case_0037",
+    "case_0038",
+    "case_0039",
+    "case_0040"
+  ],
+  "predictions": {
+    "case_0033": {
+      "predicted_class": 3,
+      "confidence": 0.84,
+      "reason": "Early sharp peak plus distinct later mid-beat peak, subtle hybrid morphology"
+    },
+    "case_0034": {
+      "predicted_class": 1,
+      "confidence": 0.78,
+      "reason": "Narrow spike with elevated multiple early-mid components, moderate-high energy"
+    },
+    "case_0035": {
+      "predicted_class": 2,
+      "confidence": 0.97,
+      "reason": "Very broad high-energy plateau with many samples above thresholds, classic VEB"
+    },
+    "case_0036": {
+      "predicted_class": 0,
+      "confidence": 0.68,
+      "reason": "Low-energy narrow dual-peak morphology, closely resembles Normal exemplar"
+    },
+    "case_0037": {
+      "predicted_class": 3,
+      "confidence": 0.84,
+      "reason": "Early sharp QRS with distinct later peak, classic Fusion pattern A"
+    },
+    "case_0038": {
+      "predicted_class": 0,
+      "confidence": 0.9,
+      "reason": "Very low-energy narrow beat with only minor fluctuation, Normal variant"
+    },
+    "case_0039": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Early spike plus later peak with intermediate activity, matches Fusion exemplar"
+    },
+    "case_0040": {
+      "predicted_class": 1,
+      "confidence": 0.77,
+      "reason": "High-energy narrow QRS with elevated multiple early and mid components"
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 12019,
+    "output": 304,
+    "reasoning": 3172
+  },
+  "cost": 0.0,
+  "time_sec": 20.450193405151367,
+  "sessions": [
+    "ses_d6500badcffef8guuEFqhV7upV"
+  ],
+  "prompt_chars": 16257
+}

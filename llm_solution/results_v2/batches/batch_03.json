@@ -1,0 +1,68 @@
+{
+  "batch_index": 3,
+  "cases": [
+    "case_0025",
+    "case_0026",
+    "case_0027",
+    "case_0028",
+    "case_0029",
+    "case_0030",
+    "case_0031",
+    "case_0032"
+  ],
+  "predictions": {
+    "case_0025": {
+      "predicted_class": 0,
+      "confidence": 0.78,
+      "reason": "Very low energy, flat trace; low-amplitude Normal variant."
+    },
+    "case_0026": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Classic Fusion pattern: early sharp QRS plus later peak."
+    },
+    "case_0027": {
+      "predicted_class": 2,
+      "confidence": 0.85,
+      "reason": "Broad elevated complex with high energy and area; VEB."
+    },
+    "case_0028": {
+      "predicted_class": 0,
+      "confidence": 0.52,
+      "reason": "Multi-peaked moderate-energy waveform resembling Normal variant."
+    },
+    "case_0029": {
+      "predicted_class": 3,
+      "confidence": 0.9,
+      "reason": "Classic Fusion early-spike plus later-peak morphology."
+    },
+    "case_0030": {
+      "predicted_class": 3,
+      "confidence": 0.88,
+      "reason": "Fusion pattern with early spike and distinct mid-beat peak."
+    },
+    "case_0031": {
+      "predicted_class": 2,
+      "confidence": 0.93,
+      "reason": "Very broad high-energy complex with wide high-amplitude plateau; VEB."
+    },
+    "case_0032": {
+      "predicted_class": 3,
+      "confidence": 0.72,
+      "reason": "Early sharp QRS plus distinct later peak; Fusion morphology."
+    }
+  },
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "tokens": {
+    "input": 12033,
+    "output": 293,
+    "reasoning": 15930
+  },
+  "cost": 0.0,
+  "time_sec": 99.13132190704346,
+  "sessions": [
+    "ses_d65019175ffe0DIM7O6D8lKZc2"
+  ],
+  "prompt_chars": 16262
+}
