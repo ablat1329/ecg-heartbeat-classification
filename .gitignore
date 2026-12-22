@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# Raw datasets: download separately (see data/README.md); do not commit CSVs.
+# ---------------------------------------------------------------------------
+/data/*
+!/data/README.md
+
+# Third-party downloads / extracted code / archives (large, separate licenses).
+# Keep the provenance README only.
+/external_sources/*
+!/external_sources/README.md
+
+# Legacy/large model artifacts. Final deployable models stay in deploy/models/.
+/models/
+
+# Large preprocessed caches (rebuildable from the CSV files).
+/solution_outputs/cache/
+
+# LLM full-test raw prompt/response logs and giant case dump (generated; can be
+# archived separately); keep evaluation summaries, predictions and batch JSONs.
+/llm_solution/results_fulltest_v6_llm/raw/
+/llm_solution/results_fulltest_v6_llm/pilot_cases.txt
+/llm_solution/results_fulltest_v6_llm/batches/
+
+# Runtime/scratch
+/llm_solution/_call_cwd/
+*.log
+
+# Elementary original code (omitted from the public repo; final pipeline only).
+# Files remain locally on disk but are not staged/pushed.
+/code/HeartBeat_*.py
+/code/test.py
+/code/test2.py
+/notebooks/
+/reports/
+
+# Python / notebook junk
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
