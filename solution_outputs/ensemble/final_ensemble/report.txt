@@ -1,0 +1,10 @@
+                            precision    recall  f1-score   support
+
+                  0:Normal       0.99      0.99      0.99     18118
+1:Supraventricular ectopic       0.88      0.79      0.83       556
+     2:Ventricular ectopic       0.96      0.96      0.96      1448
+                  3:Fusion       0.83      0.83      0.83       162
+
+                  accuracy                           0.99     20284
+                 macro avg       0.92      0.90      0.91     20284
+              weighted avg       0.99      0.99      0.99     20284

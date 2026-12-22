@@ -1,0 +1,10 @@
+{
+  "align": "none",
+  "r0_window": 45,
+  "center": 93,
+  "channels": "raw",
+  "scale_mode": "per_beat_zscore",
+  "info": {
+    "align_mode": "none"
+  }
+}

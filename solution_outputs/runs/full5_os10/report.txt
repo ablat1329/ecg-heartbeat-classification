@@ -1,0 +1,20 @@
+tag=full5_os10
+best_epoch=24
+params=42453
+accuracy=0.9870
+balanced_accuracy=0.9310
+macro_f1=0.9313
+weighted_f1=0.9869
+macro_ovr_auc=0.9964112558149933
+
+                            precision    recall  f1-score   support
+
+                  0:Normal       0.99      0.99      0.99      7248
+1:Supraventricular ectopic       0.89      0.84      0.87       222
+     2:Ventricular ectopic       0.96      0.97      0.97       579
+                  3:Fusion       0.82      0.86      0.84        64
+                 4:Unknown       0.99      0.99      0.99       643
+
+                  accuracy                           0.99      8756
+                 macro avg       0.93      0.93      0.93      8756
+              weighted avg       0.99      0.99      0.99      8756

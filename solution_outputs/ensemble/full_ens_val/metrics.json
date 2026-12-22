@@ -1,0 +1,75 @@
+{
+  "checkpoints": [
+    "D:\\HeartBeat_project\\solution_outputs\\runs\\full_os10\\model.pt",
+    "D:\\HeartBeat_project\\solution_outputs\\runs\\full_os15\\model.pt"
+  ],
+  "val_base": {
+    "accuracy": 0.9882903981264637,
+    "balanced_accuracy": 0.9189027897598299,
+    "macro_f1": 0.921444258096203,
+    "weighted_f1": 0.9881994846247621,
+    "per_class": {
+      "0": {
+        "precision": 0.9940706012134584,
+        "recall": 0.9946192052980133,
+        "f1": 0.9943448275862069,
+        "support": 7248
+      },
+      "1": {
+        "precision": 0.9303482587064676,
+        "recall": 0.8423423423423423,
+        "f1": 0.8841607565011821,
+        "support": 222
+      },
+      "2": {
+        "precision": 0.9561551433389545,
+        "recall": 0.9792746113989638,
+        "f1": 0.9675767918088737,
+        "support": 579
+      },
+      "3": {
+        "precision": 0.8208955223880597,
+        "recall": 0.859375,
+        "f1": 0.8396946564885496,
+        "support": 64
+      }
+    },
+    "minority_macro_recall": 0.8936639845804354,
+    "confusion_matrix": [
+      [
+        7209,
+        14,
+        18,
+        7
+      ],
+      [
+        32,
+        187,
+        3,
+        0
+      ],
+      [
+        7,
+        0,
+        567,
+        5
+      ],
+      [
+        4,
+        0,
+        5,
+        55
+      ]
+    ],
+    "classification_report": "                            precision    recall  f1-score   support\n\n                  0:Normal       0.99      0.99      0.99      7248\n1:Supraventricular ectopic       0.93      0.84      0.88       222\n     2:Ventricular ectopic       0.96      0.98      0.97       579\n                  3:Fusion       0.82      0.86      0.84        64\n\n                  accuracy                           0.99      8113\n                 macro avg       0.93      0.92      0.92      8113\n              weighted avg       0.99      0.99      0.99      8113\n",
+    "n_samples": 8113,
+    "macro_ovr_auc": 0.9937851731790647
+  },
+  "val_tuned": null,
+  "multipliers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ]
+}

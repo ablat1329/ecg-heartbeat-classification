@@ -1,0 +1,62 @@
+{
+  "accuracy": 0.9848156182212582,
+  "balanced_accuracy": 0.88592335095724,
+  "macro_f1": 0.9005233093815894,
+  "weighted_f1": 0.9844749740641424,
+  "per_class": {
+    "0": {
+      "precision": 0.9906547193667198,
+      "recall": 0.9946462081907496,
+      "f1": 0.9926464512930678,
+      "support": 18118
+    },
+    "1": {
+      "precision": 0.8964059196617337,
+      "recall": 0.762589928057554,
+      "f1": 0.8241010689990281,
+      "support": 556
+    },
+    "2": {
+      "precision": 0.9581905414667581,
+      "recall": 0.9654696132596685,
+      "f1": 0.9618163054695562,
+      "support": 1448
+    },
+    "3": {
+      "precision": 0.8260869565217391,
+      "recall": 0.8209876543209876,
+      "f1": 0.8235294117647058,
+      "support": 162
+    }
+  },
+  "minority_macro_recall": 0.8496823985460701,
+  "confusion_matrix": [
+    [
+      18021,
+      47,
+      41,
+      9
+    ],
+    [
+      126,
+      424,
+      5,
+      1
+    ],
+    [
+      31,
+      1,
+      1398,
+      18
+    ],
+    [
+      13,
+      1,
+      15,
+      133
+    ]
+  ],
+  "classification_report": "                            precision    recall  f1-score   support\n\n                  0:Normal       0.99      0.99      0.99     18118\n1:Supraventricular ectopic       0.90      0.76      0.82       556\n     2:Ventricular ectopic       0.96      0.97      0.96      1448\n                  3:Fusion       0.83      0.82      0.82       162\n\n                  accuracy                           0.98     20284\n                 macro avg       0.92      0.89      0.90     20284\n              weighted avg       0.98      0.98      0.98     20284\n",
+  "n_samples": 20284,
+  "macro_ovr_auc": 0.9885068959354295
+}

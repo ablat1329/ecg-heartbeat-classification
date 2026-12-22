@@ -1,0 +1,20 @@
+checkpoint=D:\HeartBeat_project\solution_outputs\runs\full_os15\model.pt
+input=D:\HeartBeat_project\data\mitbih_test.csv
+rows=20284
+classes=[0, 1, 2, 3]
+accuracy=0.9848
+balanced_accuracy=0.8859
+macro_f1=0.9005
+weighted_f1=0.9845
+macro_ovr_auc=0.9885068959354295
+
+                            precision    recall  f1-score   support
+
+                  0:Normal       0.99      0.99      0.99     18118
+1:Supraventricular ectopic       0.90      0.76      0.82       556
+     2:Ventricular ectopic       0.96      0.97      0.96      1448
+                  3:Fusion       0.83      0.82      0.82       162
+
+                  accuracy                           0.98     20284
+                 macro avg       0.92      0.89      0.90     20284
+              weighted avg       0.98      0.98      0.98     20284

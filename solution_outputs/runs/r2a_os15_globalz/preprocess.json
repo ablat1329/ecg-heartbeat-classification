@@ -1,0 +1,16 @@
+{
+  "align": "none",
+  "r0_window": 45,
+  "center": 93,
+  "channels": "raw",
+  "scale_mode": "global_zscore",
+  "info": {
+    "align_mode": "none"
+  },
+  "global_mean": [
+    0.16719044744968414
+  ],
+  "global_std": [
+    0.22145819664001465
+  ]
+}

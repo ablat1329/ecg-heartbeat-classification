@@ -1,0 +1,19 @@
+tag=r2a_pow035_os15
+best_epoch=6
+params=42388
+accuracy=0.9690
+balanced_accuracy=0.8130
+macro_f1=0.8217
+weighted_f1=0.9687
+macro_ovr_auc=0.9670831751206537
+
+                            precision    recall  f1-score   support
+
+                  0:Normal       0.98      0.99      0.98     18118
+1:Supraventricular ectopic       0.69      0.64      0.66       556
+     2:Ventricular ectopic       0.92      0.91      0.92      1448
+                  3:Fusion       0.74      0.71      0.72       162
+
+                  accuracy                           0.97     20284
+                 macro avg       0.83      0.81      0.82     20284
+              weighted avg       0.97      0.97      0.97     20284

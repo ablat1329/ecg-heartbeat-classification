@@ -1,0 +1,266 @@
+{
+  "args": {
+    "data_dir": "D:\\HeartBeat_project\\data",
+    "out_dir": "D:\\HeartBeat_project\\solution_outputs",
+    "tag": "r2a_pow015_os15",
+    "include_class4": false,
+    "seed": 42,
+    "val_frac": 0.1,
+    "max_train": 15000,
+    "align": "none",
+    "r0_window": 45,
+    "channels": "raw",
+    "scale": "raw",
+    "arch": "smallcnn",
+    "loss": "ce",
+    "focal_gamma": 2.0,
+    "weighting": "none",
+    "weight_power": 0.15,
+    "oversample_ratio": 0.15,
+    "augment": false,
+    "aug_shift": 4,
+    "aug_noise": 0.01,
+    "aug_scale": 0.05,
+    "epochs": 8,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 6,
+    "lr_patience": 2,
+    "eval_test": true,
+    "full_train": false
+  },
+  "n_params": 42388,
+  "best_epoch": 8,
+  "best_val_macro_f1": 0.8291710789963219,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5793079907968985,
+      "train_accuracy": 0.8177045805455482,
+      "val_loss": 0.1893439143896103,
+      "val_accuracy": 0.9515592259336867,
+      "val_balanced_accuracy": 0.8015120710496209,
+      "val_macro_f1": 0.7345992126559007,
+      "val_weighted_f1": 0.9530461426872391,
+      "val_minority_recall": 0.7436735634598328,
+      "lr": 0.001,
+      "epoch_sec": 5.26113224029541
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.30427441556184975,
+      "train_accuracy": 0.9078744209984559,
+      "val_loss": 0.1768985390663147,
+      "val_accuracy": 0.9467521262171823,
+      "val_balanced_accuracy": 0.8447387620105179,
+      "val_macro_f1": 0.7580586681899295,
+      "val_weighted_f1": 0.951036562235328,
+      "val_minority_recall": 0.806414007919837,
+      "lr": 0.001,
+      "epoch_sec": 5.233908653259277
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.22913509876502278,
+      "train_accuracy": 0.9286670097786928,
+      "val_loss": 0.13357363641262054,
+      "val_accuracy": 0.9619129791692346,
+      "val_balanced_accuracy": 0.8507754979870925,
+      "val_macro_f1": 0.8024630150038988,
+      "val_weighted_f1": 0.962586537595083,
+      "val_minority_recall": 0.8088522460284118,
+      "lr": 0.001,
+      "epoch_sec": 6.152451753616333
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.18536430707587695,
+      "train_accuracy": 0.9425630468347915,
+      "val_loss": 0.10873723775148392,
+      "val_accuracy": 0.9707876247997042,
+      "val_balanced_accuracy": 0.8120656236446532,
+      "val_macro_f1": 0.8144861207576229,
+      "val_weighted_f1": 0.9698406944458613,
+      "val_minority_recall": 0.7531000073908105,
+      "lr": 0.001,
+      "epoch_sec": 10.465092658996582
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.16216258952222531,
+      "train_accuracy": 0.9497683993823983,
+      "val_loss": 0.1207207664847374,
+      "val_accuracy": 0.9649944533464809,
+      "val_balanced_accuracy": 0.8385344938580278,
+      "val_macro_f1": 0.7896332857635727,
+      "val_weighted_f1": 0.9657768651427794,
+      "val_minority_recall": 0.7914731441285845,
+      "lr": 0.001,
+      "epoch_sec": 8.691103458404541
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.13815473663211789,
+      "train_accuracy": 0.9560473494595986,
+      "val_loss": 0.10990497469902039,
+      "val_accuracy": 0.9696782940958955,
+      "val_balanced_accuracy": 0.8357748426773632,
+      "val_macro_f1": 0.8129566614439051,
+      "val_weighted_f1": 0.9694710827097123,
+      "val_minority_recall": 0.7854941243056528,
+      "lr": 0.001,
+      "epoch_sec": 7.03799843788147
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.11681164424412041,
+      "train_accuracy": 0.9628409675759135,
+      "val_loss": 0.11467993259429932,
+      "val_accuracy": 0.9645014174781216,
+      "val_balanced_accuracy": 0.8540766853520989,
+      "val_macro_f1": 0.7970508782511488,
+      "val_weighted_f1": 0.9658552373315994,
+      "val_minority_recall": 0.8130698703885232,
+      "lr": 0.0005,
+      "epoch_sec": 8.338396787643433
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.08363710497604224,
+      "train_accuracy": 0.9742665980442614,
+      "val_loss": 0.10315043479204178,
+      "val_accuracy": 0.9720202144706027,
+      "val_balanced_accuracy": 0.8550872278254819,
+      "val_macro_f1": 0.8291710789963219,
+      "val_weighted_f1": 0.9724617442375818,
+      "val_minority_recall": 0.811887826946117,
+      "lr": 0.0005,
+      "epoch_sec": 8.166417360305786
+    }
+  ],
+  "val": {
+    "accuracy": 0.9720202144706027,
+    "balanced_accuracy": 0.8550872278254819,
+    "macro_f1": 0.8291710789963219,
+    "weighted_f1": 0.9724617442375818,
+    "per_class": {
+      "0": {
+        "precision": 0.9876833656241351,
+        "recall": 0.9846854304635762,
+        "f1": 0.9861821196628437,
+        "support": 7248
+      },
+      "1": {
+        "precision": 0.7030567685589519,
+        "recall": 0.7252252252252253,
+        "f1": 0.7139689578713969,
+        "support": 222
+      },
+      "2": {
+        "precision": 0.9340277777777778,
+        "recall": 0.9291882556131261,
+        "f1": 0.9316017316017317,
+        "support": 579
+      },
+      "3": {
+        "precision": 0.6097560975609756,
+        "recall": 0.78125,
+        "f1": 0.684931506849315,
+        "support": 64
+      }
+    },
+    "minority_macro_recall": 0.811887826946117,
+    "confusion_matrix": [
+      [
+        7137,
+        67,
+        26,
+        18
+      ],
+      [
+        55,
+        161,
+        4,
+        2
+      ],
+      [
+        28,
+        1,
+        538,
+        12
+      ],
+      [
+        6,
+        0,
+        8,
+        50
+      ]
+    ],
+    "classification_report": "                            precision    recall  f1-score   support\n\n                  0:Normal       0.99      0.98      0.99      7248\n1:Supraventricular ectopic       0.70      0.73      0.71       222\n     2:Ventricular ectopic       0.93      0.93      0.93       579\n                  3:Fusion       0.61      0.78      0.68        64\n\n                  accuracy                           0.97      8113\n                 macro avg       0.81      0.86      0.83      8113\n              weighted avg       0.97      0.97      0.97      8113\n",
+    "n_samples": 8113,
+    "macro_ovr_auc": 0.9770805438565568
+  },
+  "test": {
+    "accuracy": 0.9700256359692369,
+    "balanced_accuracy": 0.838392010222049,
+    "macro_f1": 0.8229966991590645,
+    "weighted_f1": 0.9701139061796962,
+    "per_class": {
+      "0": {
+        "precision": 0.9850391962018329,
+        "recall": 0.984821724252125,
+        "f1": 0.9849304482225657,
+        "support": 18118
+      },
+      "1": {
+        "precision": 0.6808905380333952,
+        "recall": 0.6600719424460432,
+        "f1": 0.6703196347031963,
+        "support": 556
+      },
+      "2": {
+        "precision": 0.9337517433751743,
+        "recall": 0.9247237569060773,
+        "f1": 0.9292158223455933,
+        "support": 1448
+      },
+      "3": {
+        "precision": 0.6446700507614214,
+        "recall": 0.7839506172839507,
+        "f1": 0.7075208913649025,
+        "support": 162
+      }
+    },
+    "minority_macro_recall": 0.789582105545357,
+    "confusion_matrix": [
+      [
+        17843,
+        168,
+        68,
+        39
+      ],
+      [
+        172,
+        367,
+        11,
+        6
+      ],
+      [
+        81,
+        3,
+        1339,
+        25
+      ],
+      [
+        18,
+        1,
+        16,
+        127
+      ]
+    ],
+    "classification_report": "                            precision    recall  f1-score   support\n\n                  0:Normal       0.99      0.98      0.98     18118\n1:Supraventricular ectopic       0.68      0.66      0.67       556\n     2:Ventricular ectopic       0.93      0.92      0.93      1448\n                  3:Fusion       0.64      0.78      0.71       162\n\n                  accuracy                           0.97     20284\n                 macro avg       0.81      0.84      0.82     20284\n              weighted avg       0.97      0.97      0.97     20284\n",
+    "n_samples": 20284,
+    "macro_ovr_auc": 0.9681615855669933
+  }
+}

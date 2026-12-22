@@ -1,0 +1,171 @@
+{
+  "checkpoints": [
+    "D:\\HeartBeat_project\\solution_outputs\\runs\\full5_os10\\model.pt"
+  ],
+  "val_base": {
+    "accuracy": 0.98698035632709,
+    "balanced_accuracy": 0.931001702856674,
+    "macro_f1": 0.9313232889584798,
+    "weighted_f1": 0.9869120219229187,
+    "per_class": {
+      "0": {
+        "precision": 0.9928295642581357,
+        "recall": 0.9933774834437086,
+        "f1": 0.993103448275862,
+        "support": 7248
+      },
+      "1": {
+        "precision": 0.8942307692307693,
+        "recall": 0.8378378378378378,
+        "f1": 0.8651162790697674,
+        "support": 222
+      },
+      "2": {
+        "precision": 0.9623287671232876,
+        "recall": 0.9706390328151986,
+        "f1": 0.9664660361134996,
+        "support": 579
+      },
+      "3": {
+        "precision": 0.8208955223880597,
+        "recall": 0.859375,
+        "f1": 0.8396946564885496,
+        "support": 64
+      },
+      "4": {
+        "precision": 0.9906976744186047,
+        "recall": 0.9937791601866252,
+        "f1": 0.9922360248447205,
+        "support": 643
+      }
+    },
+    "minority_macro_recall": 0.9154077577099154,
+    "confusion_matrix": [
+      [
+        7200,
+        22,
+        12,
+        8,
+        6
+      ],
+      [
+        32,
+        186,
+        4,
+        0,
+        0
+      ],
+      [
+        13,
+        0,
+        562,
+        4,
+        0
+      ],
+      [
+        4,
+        0,
+        5,
+        55,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        0,
+        639
+      ]
+    ],
+    "classification_report": "                            precision    recall  f1-score   support\n\n                  0:Normal       0.99      0.99      0.99      7248\n1:Supraventricular ectopic       0.89      0.84      0.87       222\n     2:Ventricular ectopic       0.96      0.97      0.97       579\n                  3:Fusion       0.82      0.86      0.84        64\n                 4:Unknown       0.99      0.99      0.99       643\n\n                  accuracy                           0.99      8756\n                 macro avg       0.93      0.93      0.93      8756\n              weighted avg       0.99      0.99      0.99      8756\n",
+    "n_samples": 8756,
+    "macro_ovr_auc": 0.9964112558149933
+  },
+  "val_tuned": null,
+  "multipliers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "test_base": {
+    "accuracy": 0.9852914306596017,
+    "balanced_accuracy": 0.9220125058648809,
+    "macro_f1": 0.9228614511653983,
+    "weighted_f1": 0.9851703555552026,
+    "per_class": {
+      "0": {
+        "precision": 0.9914647577092511,
+        "recall": 0.9937631085108731,
+        "f1": 0.9926126026793097,
+        "support": 18118
+      },
+      "1": {
+        "precision": 0.8585271317829457,
+        "recall": 0.7967625899280576,
+        "f1": 0.8264925373134329,
+        "support": 556
+      },
+      "2": {
+        "precision": 0.9645340751043116,
+        "recall": 0.9578729281767956,
+        "f1": 0.9611919611919612,
+        "support": 1448
+      },
+      "3": {
+        "precision": 0.815028901734104,
+        "recall": 0.8703703703703703,
+        "f1": 0.8417910447761194,
+        "support": 162
+      },
+      "4": {
+        "precision": 0.9931464174454828,
+        "recall": 0.9912935323383084,
+        "f1": 0.9922191098661687,
+        "support": 1608
+      }
+    },
+    "minority_macro_recall": 0.9040748552033829,
+    "confusion_matrix": [
+      [
+        18005,
+        67,
+        26,
+        12,
+        8
+      ],
+      [
+        103,
+        443,
+        10,
+        0,
+        0
+      ],
+      [
+        33,
+        6,
+        1387,
+        19,
+        3
+      ],
+      [
+        8,
+        0,
+        13,
+        141,
+        0
+      ],
+      [
+        11,
+        0,
+        2,
+        1,
+        1594
+      ]
+    ],
+    "classification_report": "                            precision    recall  f1-score   support\n\n                  0:Normal       0.99      0.99      0.99     18118\n1:Supraventricular ectopic       0.86      0.80      0.83       556\n     2:Ventricular ectopic       0.96      0.96      0.96      1448\n                  3:Fusion       0.82      0.87      0.84       162\n                 4:Unknown       0.99      0.99      0.99      1608\n\n                  accuracy                           0.99     21892\n                 macro avg       0.92      0.92      0.92     21892\n              weighted avg       0.99      0.99      0.99     21892\n",
+    "n_samples": 21892,
+    "macro_ovr_auc": 0.9923397594404371
+  }
+}

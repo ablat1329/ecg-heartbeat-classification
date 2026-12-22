@@ -1,0 +1,19 @@
+tag=dev_baseline_ce
+best_epoch=6
+params=42388
+accuracy=0.9679
+balanced_accuracy=0.6938
+macro_f1=0.7617
+weighted_f1=0.9647
+macro_ovr_auc=0.9611576168009167
+
+                            precision    recall  f1-score   support
+
+                  0:Normal       0.97      1.00      0.98     18118
+1:Supraventricular ectopic       0.84      0.48      0.61       556
+     2:Ventricular ectopic       0.95      0.88      0.91      1448
+                  3:Fusion       0.74      0.43      0.54       162
+
+                  accuracy                           0.97     20284
+                 macro avg       0.88      0.69      0.76     20284
+              weighted avg       0.97      0.97      0.96     20284

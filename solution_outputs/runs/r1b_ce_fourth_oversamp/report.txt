@@ -1,0 +1,19 @@
+tag=r1b_ce_fourth_oversamp
+best_epoch=8
+params=42388
+accuracy=0.9685
+balanced_accuracy=0.8437
+macro_f1=0.8313
+weighted_f1=0.9689
+macro_ovr_auc=0.9681070471446751
+
+                            precision    recall  f1-score   support
+
+                  0:Normal       0.99      0.98      0.98     18118
+1:Supraventricular ectopic       0.65      0.67      0.66       556
+     2:Ventricular ectopic       0.91      0.93      0.92      1448
+                  3:Fusion       0.74      0.78      0.76       162
+
+                  accuracy                           0.97     20284
+                 macro avg       0.82      0.84      0.83     20284
+              weighted avg       0.97      0.97      0.97     20284

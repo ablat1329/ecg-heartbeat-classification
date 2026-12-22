@@ -1,0 +1,19 @@
+tag=r1_focal_inv
+best_epoch=5
+params=42388
+accuracy=0.8337
+balanced_accuracy=0.8218
+macro_f1=0.5602
+weighted_f1=0.8769
+macro_ovr_auc=0.9366195734116715
+
+                            precision    recall  f1-score   support
+
+                  0:Normal       0.98      0.83      0.90     18118
+1:Supraventricular ectopic       0.19      0.68      0.30       556
+     2:Ventricular ectopic       0.82      0.90      0.86      1448
+                  3:Fusion       0.10      0.87      0.18       162
+
+                  accuracy                           0.83     20284
+                 macro avg       0.52      0.82      0.56     20284
+              weighted avg       0.94      0.83      0.88     20284

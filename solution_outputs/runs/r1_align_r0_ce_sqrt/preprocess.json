@@ -1,0 +1,13 @@
+{
+  "align": "r0",
+  "r0_window": 45,
+  "center": 93,
+  "channels": "raw",
+  "scale_mode": "raw",
+  "info": {
+    "align_mode": "r0",
+    "r0_window": 45,
+    "target": 0,
+    "median_peak_idx": 0.0
+  }
+}

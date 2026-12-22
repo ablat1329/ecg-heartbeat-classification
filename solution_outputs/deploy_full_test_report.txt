@@ -1,0 +1,15 @@
+input=D:\HeartBeat_project\data\mitbih_test.csv
+rows=21892
+output=D:\HeartBeat_project\solution_outputs\deploy_full_test_predictions.csv
+
+metrics on 20284 rows with true labels in [0, 1, 2, 3] (excluded 1608 rows with other labels such as class 4):
+
+Accuracy: 0.9854
+Macro F1: 0.9059
+Balanced accuracy: 0.8964
+
+Class                            Precision   Recall       F1  Support
+0 Normal                             0.992    0.994    0.993    18118
+1 Supraventricular ectopic (SVEB)     0.880    0.793    0.834      556
+2 Ventricular ectopic (VEB)          0.961    0.965    0.963     1448
+3 Fusion                             0.833    0.833    0.833      162

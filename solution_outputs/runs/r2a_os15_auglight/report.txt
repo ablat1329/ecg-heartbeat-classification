@@ -1,0 +1,19 @@
+tag=r2a_os15_auglight
+best_epoch=8
+params=42388
+accuracy=0.9609
+balanced_accuracy=0.8446
+macro_f1=0.7965
+weighted_f1=0.9614
+macro_ovr_auc=0.9685788337655286
+
+                            precision    recall  f1-score   support
+
+                  0:Normal       0.99      0.98      0.98     18118
+1:Supraventricular ectopic       0.70      0.62      0.66       556
+     2:Ventricular ectopic       0.83      0.92      0.88      1448
+                  3:Fusion       0.55      0.86      0.67       162
+
+                  accuracy                           0.96     20284
+                 macro avg       0.77      0.84      0.80     20284
+              weighted avg       0.96      0.96      0.96     20284
