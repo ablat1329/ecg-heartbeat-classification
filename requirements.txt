@@ -1,0 +1,26 @@
+# Core data / ML stack
+# (versions tested in the local Anaconda environment: numpy 1.26.4, pandas 2.2.2,
+#  matplotlib 3.9.2, seaborn 0.13.2, scipy 1.13.1, scikit-learn 1.6.1, joblib 1.4.2,
+#  xgboost 3.0.2, shap 0.48.0, streamlit 1.37.1, torch 2.9.0+cpu, tensorflow 2.19.0,
+#  keras 3.10.0, imblearn 0.13.0)
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn
+joblib
+xgboost
+shap
+streamlit
+torch            # used by code\ecg_deep_solution.py, ecg_ensemble_eval.py, ecg_dl_predict.py
+imbalanced-learn # used by the original notebooks/scripts (SMOTE/ADASYN etc.)
+
+# Deep learning notebooks (LSTM / CNN / DNN)
+tensorflow
+keras
+
+# Notebooks
+jupyter
+ipykernel
+ipywidgets
